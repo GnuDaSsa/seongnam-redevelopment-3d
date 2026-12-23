@@ -30,6 +30,8 @@ export type Action =
   | { do: 'procedure'; type: ProjectType; step?: StepId }
   | { do: 'sheet'; sheet: SheetSize }
   | { do: 'clear' }
+  /** 주소에서 읽은 화면 */
+  | { do: 'restore'; view: Partial<Ui> }
 
 export function reduce(ui: Ui, action: Action): Ui {
   switch (action.do) {
@@ -44,5 +46,9 @@ export function reduce(ui: Ui, action: Action): Ui {
     case 'procedure': return { ...ui, procedure: action.type }
     case 'sheet': return { ...ui, sheet: action.sheet }
     case 'clear': return { ...ui, selectedId: null, dong: null }
+    case 'restore': {
+      const next = { ...ui, ...action.view }
+      return next.selectedId !== ui.selectedId ? { ...next, sheet: 'mid' } : next
+    }
   }
 }

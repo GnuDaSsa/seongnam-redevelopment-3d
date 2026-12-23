@@ -71,7 +71,7 @@ for (const p of [...projects, ...normalized.projects]) {
 }
 
 rule('1.4 원천끼리 다른 값')
-for (const [id, field] of [['c-27033', 'units.planned'], ['c-27003', 'units.planned'], ['c-27002', 'area'], ['c-27028', 'location'], ['c-27030', 'location'], ['c-27006', 'completion']]) {
+for (const [id, field] of [['c-27033', 'units.planned'], ['c-27003', 'units.planned'], ['c-27002', 'area'], ['c-27029', 'location'], ['c-27030', 'location'], ['c-27006', 'completion']]) {
   const found = projects.find((p) => p.id === id)?.conflicts.find((c) => c.field === field)
   check(found && found.values.length >= 2 && found.values.every((v) => v.source && v.asOf && v.text), `${id}: 충돌 ${field} 이 없거나 모양이 틀렸다`)
 }
@@ -164,6 +164,34 @@ projects.forEach((p) => p.location.anchor && coords(p.location.anchor, p.id))
 dongs.forEach((d) => coords(d.point, `동 ${d.dong}`))
 shapes.forEach((s) => coords(s.geometry.coordinates, String(s.id ?? s.properties?.id)))
 
+rule('2.9 같은 원천 주소와 동 대조')
+const addressOwner = new Map()
+for (const p of projects) {
+  for (const value of [p.location.address.road, p.location.address.lot].filter(Boolean).flatMap((v) => v.split(', '))) {
+    const owner = addressOwner.get(value)
+    check(!owner || owner === p.id, `${p.id}: ${owner} 와 같은 원천 주소를 쓴다`)
+    addressOwner.set(value, p.id)
+  }
+}
+// 점이 말한 법정동의 지번점(지번 좌표 자료)에서 250m 넘게 떨어지면 다른 곳을 찍은 것이다.
+const lotPoints = new Map()
+for (const line of read('data/source/jibun-location/lot-points.csv').trim().split('\n').slice(1)) {
+  const [dong, , , , , lon, lat] = line.split(',')
+  if (!lotPoints.has(dong)) lotPoints.set(dong, [])
+  lotPoints.get(dong).push([Number(lon), Number(lat)])
+}
+const metres = (a, b) => Math.hypot((a[0] - b[0]) * 88500, (a[1] - b[1]) * 111000)
+const unchecked = new Set()
+let compared = 0
+for (const p of projects.filter((p) => p.location.anchor)) {
+  const points = lotPoints.get(p.location.dong)
+  if (!points) { unchecked.add(p.location.dong); continue }
+  compared++
+  const nearest = Math.min(...points.map((q) => metres(p.location.anchor, q)))
+  check(nearest <= 250, `${p.id}: 점이 ${p.location.dong} 지번점에서 ${Math.round(nearest)}m 떨어져 있다`)
+}
+if (unchecked.size) skipped.push(`2.9 동 대조: 지번점이 없는 동(${[...unchecked].join('·')})의 점·윤곽. 대조한 것 ${compared}곳`)
+
 // ── 4·5. 개인정보와 공개 저장소 ──
 /** 전화·이메일·담당자 이름·비밀값. 걸린 값은 찍지 않는다. */
 const PRIVATE = [
@@ -243,9 +271,10 @@ const KEYS = {
   'data/curated/texts.json': TEXTS,
   'data/curated/policies.json': `checkedOn ${POLICY}`,
   'data/curated/location-links.json': 'links projectId method dong lot evidence road namePrefix osm poi direction note conflicts',
-  'data/curated/project-overrides.json': 'projects id name type track gu dong subtype adminDong g m',
+  'data/curated/project-overrides.json': 'projects id name type track gu dong subtype adminDong g m addressFrom',
+  'data/curated/added-events.json': 'checkedOn events projectId kind date party source url',
   'data/curated/extra-projects.json': 'checkedOn projects id officialName name type gu dong source url events kind date unitsUnspecified reportedOn result',
-  'data/normalized/projects.json': `stats lines skipped split deduped events projects id officialName address lot road landmark direction addressSources areaM2 ${MAYBE} ${UNITS} builtYear farLimit developerKind publicDeveloper sourceStages ${EVENT} links url checkedOn gLot text lifeZonePlan`,
+  'data/normalized/projects.json': `stats lines skipped split deduped events projects id officialName address lot road landmark direction addressSources areaM2 ${MAYBE} ${UNITS} builtYear farLimit developerKind publicDeveloper sourceStages ${EVENT} links url checkedOn gLot cityAddress text lifeZonePlan`,
 }
 for (const f of dataFiles) {
   if (!check(f in KEYS && parsed.has(f), `${f}: 허용 목록에 없는 자료 파일`)) continue

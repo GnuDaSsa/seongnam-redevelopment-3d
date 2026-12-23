@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { ProjectFile } from '../model/types.ts'
-import { buildProjectSources, DIMMED, placeBadges } from './ProjectLayers.ts'
+import { buildProjectSources, DIMMED, overlapping, placeBadges } from './ProjectLayers.ts'
 
 const load = (name: string) => JSON.parse(readFileSync(new URL(`../../public/data/${name}`, import.meta.url), 'utf8'))
 const file = load('projects.json') as ProjectFile
@@ -18,10 +18,10 @@ describe('buildProjectSources', () => {
     expect(all.areas.features).toHaveLength(31)
     expect(new Set(ids(all.areas.features)).size).toBe(19)
     expect(ids(all.areas.features).every((id) => byId.get(id)!.location.grade === 'outline')).toBe(true)
-    expect(all.points.features).toHaveLength(47)
-    expect(all.points.features.filter((f) => f.properties.hollow)).toHaveLength(13)
+    expect(all.points.features).toHaveLength(48)
+    expect(all.points.features.filter((f) => f.properties.hollow)).toHaveLength(14)
     expect(ids(all.points.features).every((id) => byId.get(id)!.location.grade === 'point')).toBe(true)
-    expect(all.badges.features.map((f) => f.properties.text)).toEqual(['금광동 1곳', '산성동 1곳', '양지동 1곳', '중앙동 1곳'])
+    expect(all.badges.features.map((f) => f.properties.text)).toEqual(['금광동 1곳', '양지동 1곳', '중앙동 1곳'])
   })
 
   it('동 단위 사업은 면·원·이름표에 없다', () => {
@@ -56,7 +56,7 @@ describe('buildProjectSources', () => {
   })
 
   it('도형이 없는 동 단위 사업을 골라도 다른 도형을 흐리게 하지 않는다', () => {
-    expect(build(null, 'c-27028').points.features.every((f) => f.properties.alpha === 1)).toBe(true)
+    expect(build(null, 'c-26018').points.features.every((f) => f.properties.alpha === 1)).toBe(true)
   })
 })
 
@@ -72,5 +72,21 @@ describe('placeBadges', () => {
     const outside = Math.hypot(Math.max(Math.abs(dx) - 35, 0), Math.max(Math.abs(dy) - 10.5, 0))
     expect(outside).toBeGreaterThanOrEqual(12)
     expect(100 + dy + 10.5).toBeLessThan(110)
+  })
+})
+
+describe('overlapping', () => {
+  const dot = (id: string, x: number, y: number) => ({ id, x, y })
+
+  it('겹쳐 이어진 점은 가까운 순으로 함께', () => {
+    expect(overlapping({ x: 0, y: 0 }, [dot('b', 14, 0), dot('a', 2, 0)], 17)).toEqual(['a', 'b'])
+  })
+
+  it('22px 안이어도 서로 떨어져 있으면 가까운 하나', () => {
+    expect(overlapping({ x: 0, y: 0 }, [dot('a', -8, 0), dot('b', 18, 0)], 17)).toEqual(['a'])
+  })
+
+  it('22px 밖은 고르지 않는다', () => {
+    expect(overlapping({ x: 0, y: 0 }, [dot('a', 30, 0)], 17)).toEqual([])
   })
 })

@@ -2,6 +2,7 @@
 import { areaCheck, decide, EVIDENCE, LOT_NEAR_LIMIT_M, type LocationLink } from '../../src/model/location.ts'
 import type { ProjectLocation, SourceId } from '../../src/model/types.ts'
 import { areaM2, dist, readGz, type Pt, type Ring } from '../lib/geo.ts'
+import { estimateLot } from './lots.ts'
 import { parseCsv, readJson, readText, type NormalProject, type Override } from './shared.ts'
 
 interface Way { type: string; id: number; tags?: Record<string, string>; geometry?: { lat: number; lon: number }[] }
@@ -92,7 +93,8 @@ export function createLocator() {
       case 'lot':
       case 'lot-near': {
         const lot = `${link.dong} ${link.lot}`
-        const row = lots.find((r) => r.id === o.id && r.dong === link.dong && r.lot === link.lot)
+        // 조사표에 없는 지번은 lot-points.csv 에서 같은 방법(location-sources.md 2·3절)으로 구한다.
+        const row = lots.find((r) => r.id === o.id && r.dong === link.dong && r.lot === link.lot) ?? estimateLot(link.dong, link.lot)
         if (!row?.lon) throw new Error(`지번 좌표 후보가 없습니다: ${o.id} ${lot}`)
         if ((row.match === '같은 필지') !== (link.method === 'lot')) throw new Error(`지번 일치 종류가 연결표와 다릅니다: ${o.id} ${row.match}`)
         if (link.method === 'lot-near') {
@@ -102,7 +104,7 @@ export function createLocator() {
         anchor = [+Number(row.lon).toFixed(6), +Number(row.lat).toFixed(6)]
         if (!address.lot) address = { ...address, lot }
         // 지번을 읽은 원천(C·G·R·A). 「A추정」은 A 에서 고른 추정이다.
-        extraSources.push(...(row.lot_from.match(/[CGRA]/g) as SourceId[] | null ?? []))
+        extraSources.push(...((row.lot_from ?? '').match(/[CGRA]/g) as SourceId[] | null ?? []))
         break
       }
     }

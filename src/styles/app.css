@@ -1,5 +1,5 @@
 /* 패널·시트·대화상자. 색은 tokens.css 의 토큰만 쓴다. */
-.app { position: relative; height: 100%; overflow: clip; background: var(--map-ground); }
+.app { --panel-w: min(25rem, 45vw); position: relative; height: 100%; overflow: clip; background: var(--map-ground); }
 .app button, .app input, .app select { font: inherit; color: inherit; }
 .app button { cursor: pointer; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; border: 0; }
@@ -33,7 +33,7 @@
   top: 12px;
   bottom: 12px;
   left: 12px;
-  width: 400px;
+  width: var(--panel-w);
   display: flex;
   flex-direction: column;
   overflow: clip;
@@ -55,9 +55,9 @@
 .notice { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border-radius: var(--radius); background: var(--gold-soft); }
 .search { width: 100%; padding: 0 14px; flex: none; }
 .filters { display: flex; flex-direction: column; gap: 8px; }
-.filters__row { display: flex; gap: 8px; }
-.filters__toggle { flex: 1; }
-.filters__toggle[aria-expanded='true'] { border-color: var(--navy); background: var(--navy-soft); }
+.filters__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters__toggle { flex: 1; gap: 2px; padding: 0 6px; white-space: nowrap; }
+.filters__toggle[aria-pressed='true'], .filters__toggle[aria-expanded='true'] { border-color: var(--navy); background: var(--navy-soft); }
 .filters__options { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
 .filters__chosen { display: flex; flex-wrap: wrap; gap: 8px; }
 .check { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; }
@@ -80,6 +80,9 @@
 .card:hover { border-color: var(--navy); background: var(--surface-2); }
 .card__name { font: var(--text-card-title); }
 .card__place, .card__note { color: var(--ink-2); font: var(--text-note); }
+.card__recent { color: var(--ink-2); font: var(--text-note); }
+.card__differ { margin-top: 2px; color: var(--warn); font: var(--text-note); font-weight: 600; }
+.card--seen { border-color: var(--navy); background: var(--navy-soft); box-shadow: inset 4px 0 0 var(--navy); }
 .card__phase { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 600; }
 .dot { width: 14px; height: 14px; border: 1.5px solid var(--navy); border-radius: 50%; }
 
@@ -111,7 +114,7 @@
 .detail > section:not(.now) { padding-top: 16px; border-top: 1px solid var(--line); }
 .detail .now { gap: 8px; padding: 16px; border-left: 8px solid var(--tone); border-radius: var(--radius); background: var(--surface-2); }
 .now__label { color: var(--ink-2); font-weight: 600; }
-.app .now__step { font: 700 28px/1.3 var(--font-sans); color: var(--navy); }
+.app .now__step { font: 700 1.75rem/1.3 var(--font-sans); color: var(--navy); }
 .now__bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-top: 4px; }
 .now__bar span { height: 12px; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--surface); }
 .now__bar span.is-on { border-color: var(--navy); background: var(--tone); }
@@ -171,27 +174,41 @@
 .age-table th:first-child { text-align: left; }
 .age-table thead th { background: var(--surface-2); font-weight: 600; }
 
-/* ── 범례·조작 단추 자리 ── */
-.app__legend { position: absolute; left: 424px; bottom: max(12px, env(safe-area-inset-bottom)); }
+/* ── 범례·조작 단추·지도 출처 자리 ── */
 .app__controls { position: absolute; top: 12px; right: 12px; }
+/* 범례는 모든 너비에서 접을 수 있다. */
+.app .legend-toggle { display: block; }
+.app .legend[data-open='false'] .legend-body { display: none; }
+.app .legend[data-open='true'] .legend-body { display: block; padding-top: 4px; }
+.app .legend { overflow-y: auto; overscroll-behavior: contain; }
 
-/* ── 지도 출처 ── */
-.app .credit {
+.dock {
   position: absolute;
   right: 8px;
   bottom: max(8px, env(safe-area-inset-bottom));
+  left: calc(var(--panel-w) + 24px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+.dock > * { pointer-events: auto; }
+.dock .legend { max-height: calc(100dvh - var(--credit-h) - 24px); max-width: calc(100vw - var(--panel-w) - 160px); }
+.legend li { overflow-wrap: anywhere; }
+.app .credit {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
-  max-width: calc(100% - 16px);
   padding: 2px 2px 2px 10px;
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow);
   color: var(--ink-2);
   font: var(--text-note);
 }
+.credit .button { flex: none; white-space: nowrap; }
+.dock .credit { flex: 1 1 18rem; max-width: max-content; margin-left: auto; box-shadow: var(--shadow); }
 
 /* ── 대화상자 ── */
 .dialog { width: min(880px, calc(100% - 24px)); max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: var(--radius); color: var(--ink); box-shadow: var(--shadow); }
@@ -210,11 +227,11 @@
 .source-table td:not([data-label='이용 조건']) { white-space: nowrap; }
 
 /* ── 휴대전화 ── */
-.topbar { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 44px; padding-left: 14px; background: var(--navy); color: var(--on-navy); }
-.app .topbar h1 { font: 700 18px/1.3 var(--font-sans); }
+.topbar { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding-left: 14px; background: var(--navy); color: var(--on-navy); }
+.app .topbar h1 { font: 700 1.125rem/1.3 var(--font-sans); }
 .app .topbar .icon-button { border: 0; background: none; color: var(--on-navy); }
 .sheet { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; overflow: clip; border-radius: var(--radius) var(--radius) 0 0; background: var(--surface); box-shadow: var(--shadow); }
-.sheet__handle { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 44px; padding: 0 12px; border: 0; background: var(--surface); touch-action: none; }
+.sheet__handle { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 0 12px; border: 0; background: var(--surface); touch-action: none; }
 .sheet__handle:focus-visible { outline-offset: -3px; }
 .sheet__grip { width: 44px; height: 5px; border-radius: var(--radius-chip); background: var(--line-strong); }
 .app .sheet__title { max-width: 100%; overflow: hidden; color: var(--navy); font-weight: 700; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
@@ -222,7 +239,7 @@
 .app .sheet .panel__foot { padding: 6px 14px; }
 
 /* 낮은 시트: 건수(손잡이) + 필터 칩 + 안내 문장 */
-.app .sheet--low .panel__foot { padding: 0 12px; border: 0; font: 400 13px/1.2 var(--font-sans); }
+.app .sheet--low .panel__foot { padding: 0 12px; border: 0; font: 400 0.8125rem/1.2 var(--font-sans); }
 .sheet--low .tabs, .sheet--low .search, .sheet--low .list__bar, .sheet--low .notice, .sheet--low .filters__chosen, .sheet--low .cards { display: none; }
 .sheet--low .panel__body { overflow: hidden; padding-block: 0; }
 .sheet--low .detail > :not(.detail__bar), .sheet--low .policies { display: none; }
@@ -232,14 +249,9 @@
 .sheet--mid .detail { gap: 8px; }
 .app .sheet--mid .panel__body { padding-top: 0; }
 .sheet--mid .detail .now { gap: 4px; padding: 10px 14px; }
-.app .sheet--mid .now__step { font-size: 24px; }
+.app .sheet--mid .now__step { font-size: 1.5rem; }
 .sheet--mid .now__bar, .sheet--mid .now__ends { display: none; }
 
-@media (max-width: 959.98px) {
-  .app__legend { top: 52px; bottom: auto; left: 8px; }
-  .app__controls { top: 52px; right: 8px; }
-  .app .credit { right: 6px; max-width: calc(100% - 12px); padding: 2px 8px; font: 400 13px/1.35 var(--font-sans); text-align: right; box-shadow: none; }
-}
 @media (max-width: 640px) {
   .source-table thead { display: none; }
   .source-table, .source-table tbody, .source-table tr, .source-table th, .source-table td { display: block; }
@@ -250,3 +262,46 @@
 @media (prefers-reduced-motion: no-preference) {
   .sheet { transition: height 0.2s ease; }
 }
+
+/* ── 아래 시트 화면의 겹침 자리 ── */
+.app--sheet .app__legend { position: absolute; top: calc(var(--topbar-h) + 8px); left: 8px; }
+.app--sheet .legend { max-width: calc(100vw - 136px); max-height: max(120px, calc(100dvh - var(--topbar-h) - var(--sheet) - var(--credit-h) - 24px)); }
+.app--sheet .app__controls { top: calc(var(--topbar-h) + 8px); right: 8px; }
+/* 지도 자리가 좁은 화면에서는 글자를 아주 크게 해도 출처 글은 16px 에서 멈춘다. */
+.app--sheet .credit { position: absolute; right: 6px; margin: 0; max-width: calc(100% - 12px); padding: 2px 8px; font-size: min(0.875rem, 16px); line-height: 1.35; text-align: right; }
+
+/* 아래 시트에서는 늘 보이는 글과 머리띠 제목이 화면을 다 차지하지 않게 커지는 크기를 멈춘다. */
+.app--sheet .panel__foot { font-size: min(0.875rem, 18px); }
+.app.app--sheet .topbar h1 { font-size: min(1.125rem, 24px); }
+.app--sheet .sheet--low .panel__foot { font-size: min(0.8125rem, 17px); }
+
+/* 중간 높이의 시트에도 카드 한 장이 다 들어가게 촘촘히 둔다. */
+.app--sheet .panel__body { padding-top: 8px; }
+.app--sheet .list { gap: 6px; }
+.app--sheet .card { padding-block: 6px; }
+
+/* ── 낮은 화면: 목록이 한 건은 보이게 ── */
+@media (max-height: 599px) {
+  .app--side .panel { top: 8px; bottom: 8px; left: 8px; }
+  .app--side .panel__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .app .panel__foot { padding-block: 4px; line-height: 1.3; }
+  .panel__body { padding-block: 8px; }
+  .list { gap: 6px; }
+  .filters { gap: 6px; }
+  .card { padding-block: 6px; }
+  .card__phase { margin-top: 0; }
+}
+
+/* ── 겹친 점 고르기 ── */
+.chooser { position: absolute; z-index: 2; display: flex; flex-direction: column; width: min(17rem, calc(100% - 16px)); overflow: hidden; border: 1px solid var(--navy); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.chooser__head { display: flex; flex: none; align-items: center; justify-content: space-between; padding-left: 12px; font-weight: 600; }
+.chooser__head .icon-button { border: 0; }
+.chooser ul { overflow-y: auto; }
+.chooser li button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-top: 1px solid var(--line); background: var(--surface); text-align: left; }
+.chooser li button:hover { background: var(--surface-2); }
+.chooser li button:focus-visible { outline-offset: -3px; }
+.chooser__name { font-weight: 600; }
+
+/* ── 건너뛰기 ── */
+.app .skip { position: absolute; z-index: 3; top: -200px; left: 8px; min-height: 44px; padding: 0 14px; border: 2px solid var(--navy); border-radius: var(--radius); background: var(--surface); color: var(--navy); font-weight: 600; }
+.app .skip:focus { top: 8px; }

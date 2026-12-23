@@ -54,10 +54,10 @@ const num = (text: string | undefined) => {
 
 /** DATA_MODEL 9절: 규모 글 읽기 */
 function readScale(lines: string[]) {
-  const out: { far?: number; sale?: number; rental?: number; planned?: number; officetel?: number } = {}
+  const out: { far: number[]; sale?: number; rental?: number; planned?: number; officetel?: number } = { far: [] }
   for (const line of lines) {
-    const far = /용적[률율]\s*([\d.]+)\s*%/.exec(line)
-    if (far) out.far = Number(far[1])
+    // 결합구역은 빗금으로 두 값을 적는다. 둘 다 싣는다.
+    if (/^\s*용적[률율]/.test(line)) out.far.push(...[...line.matchAll(/([\d.]+)\s*%/g)].map((m) => Number(m[1])))
     const sale = /^\s*분양(?:\(세대\))?\s*([\d,]+)/.exec(line)
     if (sale) out.sale = num(sale[1])
     const rental = /^\s*임대(?:\(세대\))?\s*([\d,]+)/.exec(line)
@@ -114,9 +114,12 @@ function cityProject(o: Override, row: CityRow): NormalProject {
   const scale = readScale(row.scale)
   const sum = scale.planned ?? (scale.sale && scale.rental ? scale.sale + scale.rental : undefined)
   const area = num(row.area.replace(/\(.*$/, ''))
-  const address = readAddress(row.location)
-  const addressSources: SourceId[] = ['C']
+  const cityAddress = readAddress(row.location)
   const gAddress = g ? readAddress(g['위치']) : undefined
+  const replaced = o.addressFrom === 'G'
+  if (replaced && !gAddress?.lot) throw new Error(`바꿔 쓸 경기도 지번이 없습니다: ${o.id}`)
+  const address: Address = replaced ? { ...gAddress } : cityAddress
+  const addressSources: SourceId[] = [replaced ? 'G' : 'C']
   if (!address.lot && !address.road && gAddress?.lot) {
     address.lot = gAddress.lot
     addressSources.push('G')
@@ -131,6 +134,7 @@ function cityProject(o: Override, row: CityRow): NormalProject {
     officialName: row.name.replace(/\s+/g, ' ').trim(),
     address,
     addressSources,
+    ...(replaced ? { cityAddress: cityAddress.road ?? cityAddress.lot } : {}),
     ...(gAddress?.lot ? { gLot: gAddress.lot } : {}),
     areaM2: pick(`${o.id} 면적`, [area, 'C'], [num(g?.['구역면적(㎡)']), 'G']),
     units: {
@@ -142,7 +146,7 @@ function cityProject(o: Override, row: CityRow): NormalProject {
       officetel: pick(`${o.id} 오피스텔`, [scale.officetel, 'C']),
     },
     builtYear: pick(`${o.id} 준공연도`, [g?.['(기존주택)준공년도'], 'G']),
-    farLimit: pick(`${o.id} 용적률`, [scale.far, 'C']),
+    farLimit: pick(`${o.id} 용적률`, ...scale.far.map((v): [number, SourceId] => [v, 'C'])),
     developerKind: pick(`${o.id} 시행자`, [cityDeveloper, 'C'], [developerOf(g?.['사업시행자'] ?? ''), 'G']),
     publicDeveloper: /LH|주택공사|市/.test(`${row.developer} ${g?.['사업시행자'] ?? ''}`),
     sourceStages: [
@@ -214,11 +218,25 @@ function extraProject(o: Override, p: Extra): NormalProject {
   }
 }
 
+/** 시청 페이지에 없지만 다른 공식 글에서 확인한 사건 */
+interface Added { projectId: string; kind: ProjectEvent['kind']; date: string; party?: string; source: SourceId; url: string }
+const added = readJson<{ events: Added[] }>('data/curated/added-events.json').events
+
+function withAdded(p: NormalProject): NormalProject {
+  for (const a of added.filter((x) => x.projectId === p.id)) {
+    const precision = a.date.length === 4 ? 'year' : a.date.length === 7 ? 'month' : 'day'
+    p.events.push({ kind: a.kind, date: { value: a.date, precision }, ...(a.party ? { party: a.party } : {}), source: a.source, grade: info(a.source).grade })
+    p.links.push({ source: a.source, url: a.url })
+  }
+  p.events.sort((a, b) => eventDay(a).localeCompare(eventDay(b)))
+  return p
+}
+
 const projects = loadOverrides().map((o) => {
   if (o.id.startsWith('c-')) {
     const row = city.get(o.id)
     if (!row) throw new Error(`시청 자료에 사업이 없습니다: ${o.id}`)
-    return cityProject(o, row)
+    return withAdded(cityProject(o, row))
   }
   if (o.id.startsWith('g-')) return ggProject(o)
   const found = extra.get(o.id)

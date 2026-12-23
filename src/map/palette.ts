@@ -11,12 +11,12 @@ export const PALETTE = {
 
 /** 큰 단계 색 (DESIGN 4.2). src/styles/tokens.css 의 --phase-* 와 같은 값이다. */
 export const PHASE_COLORS = {
-  plan: '#7fa3d6',
-  zone: '#3572bd',
-  body: '#1f448f',
-  approval: '#0d7a78',
+  plan: '#7ea5de',
+  zone: '#2773cb',
+  body: '#163a81',
+  approval: '#116956',
   works: '#c9911a',
-  done: '#66758a',
+  done: '#697385',
   unknown: '#aab3c0',
   halted: '#a3312a',
 } as const

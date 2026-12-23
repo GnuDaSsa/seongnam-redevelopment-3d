@@ -6,7 +6,7 @@
     "url": "https://www.seongnam.go.kr/ct-pm11030403",
     "retrieved": "2026-12-23",
     "asOf": "2026-12-23",
-    "license": "공공누리 표시 없음. 원문은 싣지 않고 사실값만 출처와 함께 적음",
+    "license": "공공누리 표시가 없어 날짜 같은 사실만 출처와 함께 적었습니다",
     "grade": "page",
     "inRepo": "local-only",
     "rows": 71
@@ -30,7 +30,7 @@
     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1",
     "retrieved": "2026-12-23",
     "asOf": "2025-09-30",
-    "license": "경기데이터드림 표시는 「상업적 이용 허용, 내용 변경 불가」. 원본은 싣지 않고 사실값만 적음",
+    "license": "내용을 바꿀 수 없는 조건이라 원본은 싣지 않고 사실만 적었습니다",
     "grade": "dataset",
     "inRepo": "local-only",
     "rows": 39
@@ -78,19 +78,19 @@
     "url": "https://www.seongnam.go.kr/ct-cn050103",
     "retrieved": "2026-12-23",
     "asOf": "2026-12-23",
-    "license": "공공누리 표시 없음. 날짜 같은 사실값만 적음",
+    "license": "공공누리 표시가 없어 날짜 같은 사실만 출처와 함께 적었습니다",
     "grade": "page",
     "inRepo": "facts-only",
     "rows": 7
   },
   {
     "id": "N2",
-    "title": "비전성남 2026-12-15 기사",
+    "title": "비전성남 기사",
     "provider": "비전성남 (성남시)",
     "url": "https://snvision.seongnam.go.kr/23849",
     "retrieved": "2026-12-23",
     "asOf": "2026-12-15",
-    "license": "기사 전재·재배포 금지. 사실값만 적음",
+    "license": "기사는 옮겨 싣지 않고 사실만 적었습니다",
     "grade": "bulletin",
     "inRepo": "facts-only",
     "rows": 5
@@ -102,7 +102,7 @@
     "url": "https://www.law.go.kr",
     "retrieved": "2026-12-23",
     "asOf": "2026-12-23",
-    "license": "법령은 저작권 보호 대상 아님(저작권법 7조)",
+    "license": "법령은 저작권 보호 대상이 아닙니다",
     "grade": "page",
     "inRepo": "facts-only",
     "rows": 7

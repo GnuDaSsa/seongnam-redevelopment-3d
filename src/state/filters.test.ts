@@ -1,3 +1,4 @@
+import { eventDay } from '../model/classify.ts'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { PolicyLink, ProjectFile } from '../model/types.ts'
@@ -32,12 +33,21 @@ describe('걸러 보기', () => {
   it('검색은 띄어쓰기를 무시하고, 완료 제외와 동 좁히기가 된다', () => {
     expect(names(filterProjects(all, { ...NO_FILTERS, query: '은행 주공' }, links))).toContain('은행주공')
     expect(filterProjects(all, { ...NO_FILTERS, includeCompleted: false }, links)).toHaveLength(all.length - 9)
-    expect(inDong(all, '산성동').map((p) => p.id)).toEqual(['c-27028'])
+    expect(inDong(all, '중앙동').map((p) => p.id)).toEqual(['c-26018'])
   })
 
-  it('최근 일 순은 늦은 날짜가 먼저, 기록 없는 사업이 끝', () => {
+  it('구 이름과 주소 글로도 찾고, 값이 다른 사업만 거른다', () => {
+    const inGu = (gu: string) => all.filter((p) => p.location.gu === gu).length
+    expect(filterProjects(all, { ...NO_FILTERS, query: '분당' }, links).length).toBeGreaterThanOrEqual(inGu('분당구'))
+    expect(filterProjects(all, { ...NO_FILTERS, query: '중원구' }, links)).toHaveLength(inGu('중원구'))
+    expect(filterProjects(all, { ...NO_FILTERS, query: '희망로353번길' }, links).map((p) => p.id)).toContain('c-27003')
+    expect(filterProjects(all, { ...NO_FILTERS, differs: true }, links)).toHaveLength(all.filter((p) => p.conflicts.length).length)
+  })
+
+  it('최근 일 순은 늦은 날짜가 먼저, 동률은 이름순', () => {
     const sorted = sortProjects(all, 'recent')
-    expect(sorted.at(-1)!.stage.latest).toBeNull()
+    const days = sorted.map((p) => (p.stage.latest ? eventDay(p.stage.latest) : ''))
+    expect(days).toEqual([...days].sort().reverse())
     expect(sortProjects(all, 'name')).toHaveLength(all.length)
   })
 

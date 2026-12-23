@@ -54,9 +54,9 @@ function conflictsOf(o: Override, p: NormalProject, phase: Phase | null): Confli
   }
   if (locationConflicts.has(o.id) && p.gLot) {
     const g = sources.get('G')!
-    const mine = p.address.road ?? p.address.lot
+    const mine = p.cityAddress ?? p.address.road ?? p.address.lot
     if (!mine) throw new Error(`위치 충돌을 적을 시청 주소가 없습니다: ${o.id}`)
-    out.push({ field: 'location', values: [{ source: 'C', asOf: cityAsOf, text: mine }, { source: 'G', asOf: g.asOf ?? g.retrieved, text: p.gLot }], shown: 'C' })
+    out.push({ field: 'location', values: [{ source: 'C', asOf: cityAsOf, text: mine }, { source: 'G', asOf: g.asOf ?? g.retrieved, text: p.gLot }], shown: o.addressFrom ?? 'C' })
   }
   return out
 }

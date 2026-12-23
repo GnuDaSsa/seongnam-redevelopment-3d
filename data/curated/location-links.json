@@ -1,5 +1,6 @@
 {
   "links": [
+    {"projectId": "c-27028", "method": "street", "road": "수정로342번길", "evidence": "source-road"},
     {"projectId": "c-385991", "method": "lot-near", "dong": "산성동", "lot": "74", "evidence": "near-lot"},
     {"projectId": "c-385990", "method": "lot", "dong": "상대원동", "lot": "817", "evidence": "same-lot"},
     {"projectId": "c-385989", "method": "street", "road": "논골로47번길", "evidence": "lot-R-road"},
@@ -9,7 +10,7 @@
     {"projectId": "c-27032", "method": "buildings", "namePrefix": "산성자이푸르지오", "evidence": "source-text"},
     {"projectId": "c-27031", "method": "lot-near", "dong": "신흥동", "lot": "2890", "evidence": "near-lot"},
     {"projectId": "c-27030", "method": "lot-near", "dong": "태평동", "lot": "4085", "evidence": "near-lot"},
-    {"projectId": "c-27029", "method": "street", "road": "수정로342번길", "evidence": "source-road"},
+    {"projectId": "c-27029", "method": "lot-near", "dong": "수진동", "lot": "963", "evidence": "near-lot", "note": "source-location-conflict"},
     {"projectId": "c-27026", "method": "complex", "osm": ["way/1567501604"], "evidence": "lot-R-name"},
     {"projectId": "c-27025", "method": "lot", "dong": "신흥동", "lot": "6951", "evidence": "same-lot"},
     {"projectId": "c-27006", "method": "street", "road": "산성대로383번길", "evidence": "source-road"},
@@ -39,7 +40,7 @@
     {"projectId": "c-17054", "method": "street", "road": "산성대로527번길", "evidence": "lot-R-road"},
     {"projectId": "c-17053", "method": "lot-near", "dong": "금광동", "lot": "4022", "evidence": "near-lot"},
     {"projectId": "c-17051", "method": "street", "road": "둔촌대로190번길", "evidence": "lot-R-road"},
-    {"projectId": "c-17050", "method": "landmark", "poi": "성남여자중학교", "direction": "서", "evidence": "source-text"},
+    {"projectId": "c-17050", "method": "lot", "dong": "태평동", "lot": "1824", "evidence": "same-lot"},
     {"projectId": "c-14004", "method": "landmark", "poi": "단대오거리", "direction": "남", "evidence": "source-text"},
     {"projectId": "c-14003", "method": "lot", "dong": "서현동", "lot": "92", "note": "split-site", "evidence": "same-lot"},
     {"projectId": "c-14002", "method": "complex-center", "osm": ["way/968406393"], "evidence": "lot-R-name"},
@@ -67,5 +68,5 @@
     {"projectId": "g-hanshin", "method": "complex", "osm": ["way/770394951"], "evidence": "lot-R-name"},
     {"projectId": "g-nongol", "method": "complex", "osm": ["way/240924121"], "evidence": "lot-R-name"}
   ],
-  "conflicts": ["c-27028", "c-27030"]
+  "conflicts": ["c-27029", "c-27030"]
 }

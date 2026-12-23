@@ -14,10 +14,12 @@ export interface Filters {
   phases: PhaseKey[]
   gus: Gu[]
   includeCompleted: boolean
+  /** 자료마다 값이 다른 사업만 */
+  differs: boolean
   lens: Lens | null
 }
 
-export const NO_FILTERS: Filters = { query: '', types: [], phases: [], gus: [], includeCompleted: true, lens: null }
+export const NO_FILTERS: Filters = { query: '', types: [], phases: [], gus: [], includeCompleted: true, differs: false, lens: null }
 
 const squash = (text: string) => text.replace(/\s/g, '').toLowerCase()
 
@@ -26,12 +28,13 @@ export function filterProjects(projects: readonly Project[], f: Filters, links: 
   const lens = f.lens
   const linked = lens && 'policyId' in lens ? new Set(links.filter((l) => l.policyId === lens.policyId).map((l) => l.projectId)) : null
   return projects.filter((p) =>
-    (!query || [p.name, p.officialName, p.location.dong, p.location.adminDong ?? ''].some((t) => squash(t).includes(query)))
+    (!query || [p.name, p.officialName, p.location.gu, p.location.dong, p.location.adminDong ?? '', ...Object.values(p.location.address)].some((t) => squash(t).includes(query)))
     && (!f.types.length || f.types.includes(p.type))
     && (!f.phases.length || f.phases.includes(p.stage.phase ?? 'unknown'))
     && (!f.gus.length || f.gus.includes(p.location.gu))
     && (f.includeCompleted || p.stage.status !== 'completed')
     && (!linked || linked.has(p.id))
+    && (!f.differs || p.conflicts.length > 0)
     && (!lens || !('type' in lens) || (p.type === lens.type && p.stage.step === lens.step)),
   )
 }
@@ -45,6 +48,10 @@ export function sortProjects(projects: readonly Project[], sort: Sort): Project[
   const day = (p: Project) => (p.stage.latest ? eventDay(p.stage.latest) : '')
   return [...projects].sort(sort === 'name' ? byName : (a, b) => day(b).localeCompare(day(a)) || byName(a, b))
 }
+
+/** 걸러 보는 조건이 하나라도 있는가(동 좁히기는 목록만의 일이라 뺀다) */
+export const narrowed = (f: Filters) =>
+  Boolean(f.query.trim() || f.types.length || f.phases.length || f.gus.length || f.lens || f.differs || !f.includeCompleted)
 
 export const countText = (shown: number, total: number) => (shown === total ? `${total}곳` : `${total}곳 가운데 ${shown}곳`)
 

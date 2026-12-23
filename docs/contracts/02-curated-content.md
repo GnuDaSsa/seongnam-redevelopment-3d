@@ -44,7 +44,7 @@
 ```
 
 - 리모델링 7건: id 는 `r-hansol5`, `r-mujigae4`, `r-neuti3`, `r-neuti4`, `r-maehwa1`, `r-maehwa2`, `r-hansol6`. 조사 문서 「리모델링」 표의 조합설립 → `association-established`, 사업계획승인 → `project-plan-approved`, 착공 → `construction-started`. 빈 칸은 사건을 만들지 않는다. 날짜는 `YYYY-MM`. 동은 표의 단지 이름 앞에 적힌 동(구미동·정자동·야탑동). 시공자는 옮기지 않는다.
-- 분당 2026년 선정 5건: id 는 `n-bd17`, `n-bd22`, `n-bd33`, `n-bd34`, `n-bd38`. `type: "special-zone"`, `gu: "분당구"`, `source: "N2"`, `url: "https://snvision.seongnam.go.kr/23849"`. 사건은 하나: `{ "kind": "committee-review", "date": null, "reportedOn": "2026-12-15", "result": "passed" }`. 세대수는 `"unitsUnspecified"` 에 표의 숫자(1734, 4200, 3025, 2598, 1872). 동과 화면 이름은 `docs/DATA_MODEL.md` 8.6 기준표의 `n-bd..` 줄을 따른다.
+- 분당 2026년 선정 5건: id 는 `n-bd17`, `n-bd22`, `n-bd33`, `n-bd34`, `n-bd38`. `type: "special-zone"`, `gu: "분당구"`, `source: "N2"`, `url: "https://snvision.seongnam.go.kr/23849"`. 사건은 하나: `{ "kind": "committee-review", "date": "2026-12-14", "reportedOn": "2026-12-15", "result": "passed" }`. 세대수는 `"unitsUnspecified"` 에 표의 숫자(1734, 4200, 3025, 2598, 1872). 동과 화면 이름은 `docs/DATA_MODEL.md` 8.6 기준표의 `n-bd..` 줄을 따른다.
 - 모두 12건이다.
 
 ### 2. `data/curated/sources.json`

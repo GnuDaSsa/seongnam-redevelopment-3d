@@ -2,6 +2,9 @@ import { Minus, Plus } from 'lucide-react'
 
 const CSS = `
 .map-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+/* 단추가 없는 빈 곳(부모 상자 포함)은 누르기를 지도로 넘긴다. */
+.map-controls, div:has(> .map-controls) { pointer-events: none; }
+.map-controls > div { pointer-events: auto; }
 .map-controls > div { display: flex; overflow: hidden; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
 .map-controls .map-zoom { flex-direction: column; }
 .map-controls button { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; background: var(--surface); color: var(--navy); font: 600 15px/1.4 var(--font-sans); white-space: nowrap; cursor: pointer; }

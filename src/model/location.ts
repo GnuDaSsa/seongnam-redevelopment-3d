@@ -20,7 +20,7 @@ export const EVIDENCE = {
 } as const satisfies Record<string, readonly SourceId[]>
 export type Evidence = keyof typeof EVIDENCE
 
-interface Base { projectId: string; evidence: Evidence; note?: 'composition-inferred' | 'split-site' }
+interface Base { projectId: string; evidence: Evidence; note?: 'composition-inferred' | 'split-site' | 'source-location-conflict' }
 export type LocationLink = Base & (
   | { method: 'complex' | 'complex-group' | 'complex-center' | 'building'; osm: string[] }
   | { method: 'buildings'; namePrefix: string }

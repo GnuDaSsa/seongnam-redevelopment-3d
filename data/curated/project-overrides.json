@@ -10,7 +10,7 @@
     {"id": "c-27032", "name": "신흥2", "type": "redevelopment", "track": "public", "gu": "수정구", "dong": "신흥동", "g": "신흥2"},
     {"id": "c-27031", "name": "신흥3", "type": "redevelopment", "track": "public", "gu": "수정구", "dong": "신흥동", "adminDong": "신흥3동", "g": "신흥3", "m": "신흥3"},
     {"id": "c-27030", "name": "태평3", "type": "redevelopment", "track": "public", "gu": "수정구", "dong": "태평동", "g": "태평3", "m": "태평3"},
-    {"id": "c-27029", "name": "수진1", "type": "redevelopment", "track": "public", "gu": "수정구", "dong": "수진동", "g": "수진1", "m": "수진1"},
+    {"id": "c-27029", "name": "수진1", "type": "redevelopment", "track": "public", "gu": "수정구", "dong": "수진동", "g": "수진1", "m": "수진1", "addressFrom": "G"},
     {"id": "c-27028", "name": "산성", "type": "redevelopment", "track": "association", "gu": "수정구", "dong": "산성동", "g": "산성", "m": "산성"},
     {"id": "c-27026", "name": "미도아파트", "type": "reconstruction", "track": "association", "gu": "수정구", "dong": "단대동", "g": "미도아파트"},
     {"id": "c-27025", "name": "신흥주공", "type": "reconstruction", "track": "association", "gu": "수정구", "dong": "신흥동", "g": "신흥(신흥주공+통보8차)"},

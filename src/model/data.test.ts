@@ -38,18 +38,18 @@ describe('위치', () => {
     }
   })
 
-  it('지번 점 29건, 어림한 점은 오차를 싣는다', () => {
+  it('지번 점 31건, 어림한 점은 오차를 싣는다', () => {
     const of = (m: string) => file.projects.filter((p) => p.location.method === m)
-    expect([of('lot').length, of('lot-near').length]).toEqual([16, 13])
+    expect([of('lot').length, of('lot-near').length]).toEqual([17, 14])
     for (const p of file.projects) expect(Boolean(p.location.lotError), p.id).toBe(p.location.method === 'lot-near')
     for (const p of of('lot-near')) expect(p.location.lotError!.p90, p.id).toBeLessThanOrEqual(250)
     expect(file.projects.filter((p) => p.location.note === 'composition-inferred').map((p) => p.id)).toEqual(['n-bd17', 'n-bd22', 'n-bd38'])
     expect(byId.get('c-14003')!.location.note).toBe('split-site')
   })
 
-  it('동 표지 4곳', () => {
+  it('동 표지 3곳', () => {
     const dongs = readJson<{ dong: string; count: number }[]>('public/data/dongs.json')
-    expect(dongs.map((d) => [d.dong, d.count])).toEqual([['금광동', 1], ['산성동', 1], ['양지동', 1], ['중앙동', 1]])
+    expect(dongs.map((d) => [d.dong, d.count])).toEqual([['금광동', 1], ['양지동', 1], ['중앙동', 1]])
   })
 })
 
@@ -75,7 +75,7 @@ describe('값', () => {
 
   it('원천끼리 다른 값 6건', () => {
     expect(file.projects.flatMap((p) => p.conflicts.map((c) => `${p.id} ${c.field}`)).sort()).toEqual([
-      'c-27002 area', 'c-27003 units.planned', 'c-27006 completion', 'c-27028 location', 'c-27030 location', 'c-27033 units.planned',
+      'c-27002 area', 'c-27003 units.planned', 'c-27006 completion', 'c-27029 location', 'c-27030 location', 'c-27033 units.planned',
     ])
   })
 

@@ -47,7 +47,7 @@ export function stepsFor(type: ProjectType, track: Track): StepId[] {
 }
 
 const STEP_OF_KIND: Partial<Record<EventKind, StepId>> = {
-  'basic-plan': 'plan', 'candidate-selected': 'plan', 'plan-requested': 'plan', 'rights-base-date': 'plan',
+  'basic-plan': 'plan', 'candidate-selected': 'plan', 'rights-base-date': 'plan',
   'public-review': 'plan', 'lead-district-selected': 'plan', 'lead-district-designated': 'plan',
   'preliminary-survey': 'plan', 'diagnosis-requested': 'plan', 'diagnosis-started': 'plan',
   'zone-designated': 'zone', 'area-plan-approved': 'zone',
@@ -57,7 +57,7 @@ const STEP_OF_KIND: Partial<Record<EventKind, StepId>> = {
   'project-plan-approved': 'project-plan',
   'management-plan-approved': 'management-plan',
   'relocation-started': 'relocation', 'relocation-completed': 'relocation', 'demolition-permitted': 'relocation',
-  'demolition-started': 'relocation', 'demolition-completed': 'relocation',
+  'demolition-started': 'relocation', 'demolition-completed': 'relocation', 'demolition-reported': 'relocation',
   'construction-started': 'construction',
   'completion-approved': 'completion',
   'transfer-notice': 'transfer',
@@ -88,7 +88,8 @@ export function stageOf(type: ProjectType, events: readonly ProjectEvent[], asOf
     const step = stepOf(event, type)
     if (!step || !order.includes(step)) continue
     if (event.change) changes.set(step, (changes.get(step) ?? 0) + 1)
-    else byStep.set(step, [...(byStep.get(step) ?? []), event])
+    // 기본계획은 변경 고시도 「반영」의 근거다.
+    if (!event.change || event.kind === 'basic-plan') byStep.set(step, [...(byStep.get(step) ?? []), event])
   }
   const at = order.reduce((last, id, i) => (byStep.has(id) ? i : last), -1)
   const step = at < 0 ? null : order[at]
@@ -109,7 +110,8 @@ export function stageOf(type: ProjectType, events: readonly ProjectEvent[], asOf
     steps: order.map((id, i) => {
       const found = byStep.get(id)
       const state = at < 0 ? 'no-record' : i === at ? 'current' : i > at ? 'next' : found ? 'done' : 'no-record'
-      const date = found?.find((e) => e.date)?.date
+      // 「기본계획 반영」의 날짜는 다른 준비 절차보다 기본계획 고시를 먼저 쓴다.
+      const date = (found?.find((e) => e.kind === 'basic-plan' && e.date) ?? found?.find((e) => e.date))?.date
       return { id, state, ...(date ? { date } : {}), changes: changes.get(id) ?? 0 }
     }),
   }

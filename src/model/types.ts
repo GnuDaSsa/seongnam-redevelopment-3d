@@ -40,9 +40,9 @@ export type EventKind =
   | 'project-plan-approved' | 'management-plan-approved'
   // 이주·공사
   | 'relocation-started' | 'relocation-completed' | 'demolition-permitted' | 'demolition-started'
-  | 'demolition-completed' | 'construction-started' | 'general-sale' | 'quality-check'
+  | 'demolition-completed' | 'demolition-reported' | 'construction-started' | 'general-sale' | 'quality-check'
   // 준공
-  | 'partial-completion' | 'completion-approved' | 'move-in' | 'transfer-notice'
+  | 'partial-completion' | 'pre-completion-use' | 'completion-approved' | 'move-in' | 'transfer-notice'
   // 멈춤(51건 원천에는 없다. 낱말만 마련해 둔다)
   | 'zone-cancelled' | 'designation-cancelled'
   | 'other'

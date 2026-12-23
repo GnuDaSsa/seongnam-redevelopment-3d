@@ -124,9 +124,9 @@ export type EventKind =
   | 'project-plan-approved' | 'management-plan-approved'
   // 이주·공사
   | 'relocation-started' | 'relocation-completed' | 'demolition-permitted' | 'demolition-started'
-  | 'demolition-completed' | 'construction-started' | 'general-sale' | 'quality-check'
+  | 'demolition-completed' | 'demolition-reported' | 'construction-started' | 'general-sale' | 'quality-check'
   // 준공
-  | 'partial-completion' | 'completion-approved' | 'move-in' | 'transfer-notice'
+  | 'partial-completion' | 'pre-completion-use' | 'completion-approved' | 'move-in' | 'transfer-notice'
   // 멈춤(51건 원천에는 없다. 낱말만 마련해 둔다)
   | 'zone-cancelled' | 'designation-cancelled'
   | 'other'
@@ -362,7 +362,7 @@ export interface SourceInfo {
 
 | 사건 | 칸 |
 |---|---|
-| basic-plan, candidate-selected, plan-requested, rights-base-date, public-review, lead-district-selected, lead-district-designated, preliminary-survey, diagnosis-requested, diagnosis-started | `plan` |
+| basic-plan, candidate-selected, rights-base-date, public-review, lead-district-selected, lead-district-designated, preliminary-survey, diagnosis-requested, diagnosis-started | `plan` |
 | committee-review | 가로주택·소규모주택정비는 `review`, 그 밖에는 `plan` |
 | safety-diagnosis (결과가 rebuild 또는 conditional-rebuild 일 때만) | `diagnosis` |
 | zone-designated, area-plan-approved | `zone` |
@@ -371,17 +371,17 @@ export interface SourceInfo {
 | developer-designated, residents-council-approved | `developer` |
 | project-plan-approved | `project-plan` |
 | management-plan-approved | `management-plan`(가로주택·소규모주택정비는 `project-plan`) |
-| relocation-started, relocation-completed, demolition-permitted, demolition-started, demolition-completed | `relocation` |
+| relocation-started, relocation-completed, demolition-permitted, demolition-started, demolition-completed, demolition-reported | `relocation` |
 | construction-started | `construction` |
 | completion-approved | `completion` |
 | transfer-notice | `transfer` |
-| developer-agreement, contractor-selected, contractor-terminated, general-sale, quality-check, partial-completion, move-in, other | 칸 없음(타임라인에만 보인다) |
+| developer-agreement, contractor-selected, contractor-terminated, general-sale, quality-check, partial-completion, pre-completion-use, plan-requested, move-in, other | 칸 없음(타임라인에만 보인다) |
 
 사업의 방식에 없는 칸으로 가는 사건은 단계 판정에서 빼고 타임라인에는 보여 준다.
 
 ## 5. 원천 이력 문구 → 사건
 
-대상은 C 의 싣는 51건, 이력 **390줄**이다. 문장은 분류에만 쓰고 버린다.
+대상은 C 의 싣는 51건, 이력 **395줄**(「추진현황」 390줄 + 「추진단계」 목록 5줄. 목록은 17053·17054 두 쪽에만 날짜가 있다)이다. 문장은 분류에만 쓰고 버린다.
 
 ### 5.1 줄 읽기
 
@@ -424,11 +424,13 @@ export interface SourceInfo {
 | 1 | 이전고시 | transfer-notice | 이전고시 |
 | 2 | 일반분양, 입주자모집공고 | general-sale | 일반분양 · 입주자모집공고 |
 | 3 | 입주 | move-in | 주민 입주 · 최초입주 |
-| 4 | 부분 준공, 부분 공사완료, 준공인가 전 사용허가, 건축 공사완료, 단지내 … 공사완료 | partial-completion | 부분 준공 · 공사 부분 준공 · 부분 공사완료 고시 · 부분 준공인가 (…) · 준공인가 전 사용허가 · 건축 공사완료(준공검사 : …) · 단지내 토목 공사완료 · 단지내 조경 공사완료 |
+| 4a | 준공인가 전 사용허가 | pre-completion-use | 준공인가 전 사용허가 |
+| 4 | 부분 준공, 부분 공사완료, 건축 공사완료, 단지내 … 공사완료 | partial-completion | 부분 준공 · 공사 부분 준공 · 부분 공사완료 고시 · 부분 준공인가 (…) · 건축 공사완료(준공검사 : …) · 단지내 토목 공사완료 · 단지내 조경 공사완료 |
 | 5 | 준공인가, 공사완료 고시, 공사 준공, 사업 준공 | completion-approved | 준공인가 · 공사 준공 · 공사완료 고시 · 중동3구역 공사완료 고시 · 사업 준공 |
 | 6 | 품질점검 | quality-check | 품질점검 1차 |
 | 7 | 철거 완료 | demolition-completed | 철거 완료 |
-| 8 | 철거착수, 해체공사 착공 | demolition-started | 철거착수 · 기존 건축물 해체공사 착공신고 |
+| 8a | 해체공사 착공신고 | demolition-reported | 기존 건축물 해체공사 착공신고 |
+| 8 | 철거착수, 해체공사 착공 | demolition-started | 철거착수 |
 | 9 | 해체 허가 | demolition-permitted | 기존 건축물 해체 허가 |
 | 10 | 안전진단 용역 착수 | diagnosis-started | 안전진단 용역 착수 |
 | 11 | 용역 착수 | other | 실시설계 용역 착수 · 2030 · 2단계 재개발 정비계획 수립 용역 착수 |
@@ -473,18 +475,18 @@ export interface SourceInfo {
 
 | 항목 | 값 | 성격 |
 |---|---|---|
-| 읽은 줄 | 390 | 꼭 맞아야 함 |
+| 읽은 줄 | 395 | 꼭 맞아야 함 |
 | 사건이 아닌 줄 | 3 | 꼭 맞아야 함 |
 | 두 사건으로 나뉜 줄 | 4 | 꼭 맞아야 함 |
 | 겹쳐서 줄어든 사건 | 5 | 꼭 맞아야 함 |
-| 남은 사건 | 386 (= 390 − 3 + 4 − 5) | 꼭 맞아야 함 |
+| 남은 사건 | 391 (= 395 − 3 + 4 − 5) | 꼭 맞아야 함 |
 | 그중 변경·정정 | 67 | 시제품 값 |
 | 월까지만 아는 사건 | 67, 연도만 1 | 시제품 값 |
-| 사건이 없는 사업 | 2 (c-17054, c-17053) | 꼭 맞아야 함 |
+| 사건이 없는 사업 | 0 | 꼭 맞아야 함 |
 | 사건이 가장 많은 사업 | c-27032, 26건 | 꼭 맞아야 함 |
 | 가장 늦은 날짜 | 2026-11-30 (c-26010 사업시행계획인가) | 꼭 맞아야 함 |
 
-종류별(시제품 값. `*` 는 변경): basic-plan 29 / 5*, candidate-selected 7, plan-requested 7 / 1*, rights-base-date 5, public-review 7, committee-review 26, lead-district-selected 4, lead-district-designated 4, preliminary-survey 8, diagnosis-requested 4, diagnosis-started 4, safety-diagnosis 8, zone-designated 32 / 26*, area-plan-approved 2 / 2*, promotion-committee-approved 11, association-established 20 / 1*, developer-designated 13, residents-council-approved 5, developer-agreement 3, contractor-selected 12, contractor-terminated 1, project-plan-approved 25 / 25*, management-plan-approved 13 / 7*, relocation-started 7, relocation-completed 3, demolition-permitted 2, demolition-started 3, demolition-completed 1, construction-started 12, general-sale 4, quality-check 1, partial-completion 8, completion-approved 12, move-in 2, transfer-notice 5, other 9.
+종류별(시제품 값. `*` 는 변경): basic-plan 29 / 5*, candidate-selected 7, plan-requested 7 / 1*, rights-base-date 5, public-review 7, committee-review 28, lead-district-selected 4, lead-district-designated 4, preliminary-survey 8, diagnosis-requested 4, diagnosis-started 4, safety-diagnosis 8, zone-designated 32 / 26*, area-plan-approved 2 / 2*, promotion-committee-approved 11, association-established 22 / 1*, developer-designated 13, residents-council-approved 5, developer-agreement 3, contractor-selected 12, contractor-terminated 1, project-plan-approved 26 / 25*, management-plan-approved 13 / 7*, relocation-started 7, relocation-completed 3, demolition-permitted 2, demolition-started 2, demolition-reported 1, demolition-completed 1, construction-started 12, general-sale 4, quality-check 1, partial-completion 7, pre-completion-use 1, completion-approved 12, move-in 2, transfer-notice 5, other 9.
 
 「시제품 값」은 설계 때 위 규칙을 그대로 돌려 본 결과다. 구현 결과가 다르면 어느 줄에서 갈렸는지 대조하고, 규칙표대로 한 쪽이 맞다. 규칙표가 틀렸으면 이 문서를 고치고 `docs/decisions.md` 에 남긴 뒤 `qa/baseline.json` 을 바꾼다.
 
@@ -493,7 +495,7 @@ export interface SourceInfo {
 | 묶음 | 만드는 사건 |
 |---|---|
 | 리모델링 7 (RM) | association-established, project-plan-approved, construction-started. 표에 있는 칸만. 모두 month, `source: 'RM'`, `grade: 'page'` |
-| 분당 2026년 선정 5 (N2) | committee-review, `result: 'passed'`, `date: null`, `reportedOn: '2026-12-15'`, `grade: 'bulletin'`. 선정일(2026-09-29)은 신문 기사에만 있어 싣지 않는다 |
+| 분당 2026년 선정 5 (N2) | committee-review, `result: 'passed'`, `date: '2026-12-14'`(도시계획위원회 심의일), `reportedOn: '2026-12-15'`, `grade: 'bulletin'`. 선정일(2026-09-29)은 신문 기사에만 있어 싣지 않는다 |
 | G 에만 있는 예정구역 7 | basic-plan, 날짜는 `정비예정구역고시일자`(7건 모두 2019-05-27), `planRef: '2030'`, `grade: 'dataset'` |
 
 **G 의 날짜 열은 사건으로 쓰지 않는다.** `조합설립인가일자` 칸에 사업시행인가 날짜가 들어 있는 행이 여럿이다. 산성(G 2019-04-15 = C 사업시행계획인가, C 조합 설립은 2016-05-17), 은행주공(G 2022-07-29 = C 사업시행계획인가 2022-07, C 조합설립인가는 2018-07), 신흥주공(G 2015-07-24 = C 사업시행계획인가, C 조합설립인가는 2013-09-28), 조합이 없는 LH 시행 구역인 금광1·중1·신흥2(G 2009-12-04 = C 사업시행인가 고시)에서 확인했다. `정비구역지정예정일자` 는 2028-12-31 같은 예정값이다. G 에서는 면적, 기존 준공연도, 기존 세대수, 계획·임대 세대수, 사업시행자, 위치만 쓴다.
@@ -507,7 +509,7 @@ export interface SourceInfo {
 5. **상태 `status`**
    - `completed`: 현재 칸이 `completion` 또는 `transfer`.
    - `halted`: zone-cancelled 또는 designation-cancelled 가 있고 그 뒤에 다시 지정한 사건이 없다. 51건에는 없다(성호시장의 「시행자 지정 취소」는 미루는 12건 쪽이다).
-   - `unknown`: 사건이 하나도 없다(c-17054, c-17053). 지도·목록에 「단계 자료 없음」.
+   - `unknown`: 사건이 하나도 없다(v1 자료에는 없다). 지도·목록에 「단계 자료 없음」.
    - 그 밖은 `active`.
 6. **예정일**: 원천에 「예정」이라고 적혔거나 날짜가 기준일보다 뒤면 `planned`. 단계를 올리지 않는다. 예정일이 지났는데 실적 사건이 없으면 「예정일 지남 · 실적 확인 안 됨」이라고만 적는다. 싣는 51건의 이력에는 예정 문구가 없다.
 7. **변경 고시**: 타임라인의 그 칸 아래에 「변경 n회」로 접어 두고 펼치면 날짜가 나온다. 단계에는 영향이 없다.
@@ -521,13 +523,17 @@ export interface SourceInfo {
 |---|---|---|
 | plan | 5 | 17 |
 | zone | 3 | 3 |
-| body | 16 | 17 |
-| approval | 11 | 14 |
+| body | 17 | 18 |
+| approval | 12 | 15 |
 | works | 5 | 8 |
 | done | 9 | 9 |
-| 단계 자료 없음 | 2 | 2 |
+| 단계 자료 없음 | 0 | 0 |
 
-현재 칸별(70건): plan 13, diagnosis 4, zone 3, committee 5, association 2, developer 8, review 2, project-plan 13, management-plan 1, relocation 3, construction 5, completion 4, transfer 5, 없음 2.
+현재 칸별(70건): plan 13, diagnosis 4, zone 3, committee 5, association 2, developer 8, review 3, project-plan 14, management-plan 1, relocation 3, construction 5, completion 4, transfer 5, 없음 0.
+
+타임라인의 「기본계획 반영」 날짜는 기본계획 고시(변경 포함) 사건을 먼저 쓴다. 정비계획 입안 요청은 그 밖의 일이다.
+
+다른 공식 글에서 확인한 사건은 `data/curated/added-events.json` 에 주소와 함께 적는다(지금 신흥3 시공자 선정 1건, 비전성남 2026-02-24).
 
 ## 7. 원천끼리 다를 때
 
@@ -536,7 +542,7 @@ export interface SourceInfo {
 | 단계 | C 를 쓴다. M·G 가 C 보다 **앞 단계**이고 기준일이 C 의 해당 사건보다 이르면 시차로 보고 충돌로 적지 않는다(수진1: C 관리처분계획인가 2026-06-15, M 사업시행인가·기준 2026-05-18). M·G 가 C 보다 **뒤 단계**면 `conflicts` 에 적고 화면에 「자료마다 다름」 |
 | 계획 세대 | C → M → G 순으로 먼저 있는 값을 쓰고 나머지는 `alternates`. 차이가 1% 를 넘으면 `conflicts`. 신흥1: M 3,754 / G 4,148(C 에는 없음) → M 을 보이고 G 를 함께 적는다. 상대원2: C 5,090(분양 4,470 + 임대 620) / M 4,885 |
 | 면적 | C 를 쓴다. 차이가 1% 를 넘으면 `conflicts`. 상대원3: C 450,470㎡ / G 427,629㎡ |
-| 위치 | 원천끼리 다르고 다른 자료로 가릴 수 없으면 등급을 `dong` 으로 두고 `note: 'source-location-conflict'`, `conflicts` 에도 적는다. 산성 재개발: C 「수정로342번길 15-10 일원」(수진1 과 글자가 같다) / G 「산성동 1336」. 태평3: C 「태평동 4085번지」 / G 「태평동 4580」. 성남동 현대는 C 3121 / G 3120 으로 다르지만 R 과 O 의 주소가 C 와 맞아 충돌로 적지 않는다. C 가 동만 적은 곳(신흥1·신흥3 등)은 G 의 지번을 `address.lot` 에 담고 출처를 G 로 적는다 |
+| 위치 | 원천끼리 다르고 다른 자료로 가릴 수 없으면 등급을 `dong` 으로 두고 `note: 'source-location-conflict'`, `conflicts` 에도 적는다. 수진1: 시청 「수정로342번길 15-10 일원」은 산성 재개발과 글자까지 같고 산성동의 길이라, 경기도 지번 「수진동 963」을 쓴다(`shown: 'G'`, 연결표의 `addressFrom`). 산성은 시청 주소와 G 지번이 모두 산성동이라 시청의 골목길에 점을 둔다. 태평3: C 「태평동 4085번지」 / G 「태평동 4580」. 성남동 현대는 C 3121 / G 3120 으로 다르지만 R 과 O 의 주소가 C 와 맞아 충돌로 적지 않는다. C 가 동만 적은 곳(신흥1·신흥3 등)은 G 의 지번을 `address.lot` 에 담고 출처를 G 로 적는다 |
 | 준공 여부 | 단대 주거환경관리: C 는 2016년부터 「지속 추진」, G 는 사업단계 「준공」. C 를 따라 `zone` 으로 두고 `conflicts` 에 적는다 |
 | 이름 | 화면 이름은 연결표(`data/curated/project-overrides.json`)의 짧은 이름, `officialName` 은 원천 그대로 |
 
@@ -580,7 +586,7 @@ export interface SourceInfo {
 
 ### 8.4 실제 비율
 
-> 지번 좌표를 찾기 전의 셈이다. 지금 값은 8.7: outline 19 · point 47 · dong 4.
+> 지번 좌표를 찾기 전의 셈이다. 지금 값은 8.7: outline 19 · point 48 · dong 3.
 
 | 등급 | C 51건 | 전체 70건 | 완료를 뺀 61건 |
 |---|---|---|---|
@@ -614,13 +620,14 @@ export interface SourceInfo {
 메인 세션이 [location-sources.md](research/location-sources.md) 를 보고 정했다. 8.1·8.2·8.4 와 다르면 이 절과 8.6 표가 우선한다.
 
 - 새 원천 `J`: `data/source/jibun-location/`. 소상공인시장진흥공단 상가정보와 성남시 시설물 자료의 지번·좌표. 모두 이용허락범위 제한 없음. 커밋한다.
-- `lot` 16건: 대표 지번과 같은 필지의 좌표. `lot-near` 13건: 가까운 지번들로 어림. 잰 오차 p90 이 250m 이하인 것만 올리고 `lotError` 를 싣는다.
+- `lot` 17건: 대표 지번과 같은 필지의 좌표. `lot-near` 14건: 가까운 지번들로 어림. 잰 오차 p90 이 250m 이하인 것만 올리고 `lotError` 를 싣는다.
 - 두 방법 모두 **대표 지번 근처의 점이고 구역 중심이 아니다.** 화면은 「대표 지번 위치」와 「근처 지번으로 어림한 위치」로 구분해 적는다.
-- `dong` 에 남는 4건: 산성(지번 원천 충돌, 근거 한 행), 도환중1(p90 542m), 양지동 379(p90 280m), 금광2 도심복합(지번 없음).
+- `dong` 에 남는 3건: 도환중1(p90 542m), 양지동 379(p90 280m), 금광2 도심복합(지번 없음).
 - 태평3 은 C 4085 / G 4580 이 다르지만 두 추정점이 184m 떨어져 어림 오차 안이다. C 의 지번으로 점을 두고 `conflicts` 는 그대로 보여 준다.
 - 분당 17·22·38구역의 단지 구성은 세대수 합으로 고른 추정이다. 세대수가 가장 많은 단지의 지번에 점을 두고 `note: 'composition-inferred'`, 화면에 「단지 구성은 추정」을 적는다.
 - 23구역은 서현동과 분당동에 1.7km 떨어져 나뉜 결합 구역이다. 평균 내지 않는다. 서현동 92 에 점을 두고 `note: 'split-site'`, 분당동 113 은 글로 적는다.
-- 전체 70건: outline 19 · point 47 · dong 4. 동 표지는 산성동·중앙동·양지동·금광동에 1건씩.
+- 감사([audit-data.md](research/audit-data.md)) 뒤 고침: 산성은 골목길 점, 수진1 은 수진동 963 어림 점(조사표에 없어 `scripts/data/lots.ts` 가 같은 방법으로 구한다. p50 85m, p90 137m, 표본 122), 태평동 1824 관리지역은 지번 점.
+- 전체 70건: outline 19 · point 48 · dong 3. 동 표지는 중앙동·양지동·금광동에 1건씩.
 
 ### 8.6 70건 기준표
 
@@ -638,8 +645,8 @@ export interface SourceInfo {
 | `c-27032` | 신흥2 | redevelopment | public | 수정구 신흥동 | completion | done | point | buildings | 이름 「산성자이푸르지오」 동 |
 | `c-27031` | 신흥3 | redevelopment | public | 수정구 신흥동 | developer | body | point | lot-near | 신흥동 2890 (G) |
 | `c-27030` | 태평3 | redevelopment | public | 수정구 태평동 | developer | body | point | lot-near | 태평동 4085 |
-| `c-27029` | 수진1 | redevelopment | public | 수정구 수진동 | management-plan | approval | point | street | 수정로342번길 |
-| `c-27028` | 산성 | redevelopment | association | 수정구 산성동 | construction | works | dong | dong | – |
+| `c-27029` | 수진1 | redevelopment | public | 수정구 수진동 | management-plan | approval | point | lot-near | 수진동 963 (G) |
+| `c-27028` | 산성 | redevelopment | association | 수정구 산성동 | construction | works | point | street | 수정로342번길 |
 | `c-27026` | 미도아파트 | reconstruction | association | 수정구 단대동 | diagnosis | plan | outline | complex | way 1567501604 |
 | `c-27025` | 신흥주공 | reconstruction | association | 수정구 신흥동 | transfer | done | point | lot | 신흥동 6951 (G) |
 | `c-27006` | 단대 주거환경관리 | residential-environment | public | 수정구 단대동 | zone | zone | point | street | 산성대로383번길 |
@@ -667,11 +674,11 @@ export interface SourceInfo {
 | `c-26003` | 금광동 4246 | street-housing | association | 중원구 금광동 | project-plan | approval | point | street | 산성대로396번길 |
 | `c-26002` | 금광동 2950 | street-housing | association | 중원구 금광동 | project-plan | approval | point | lot | 금광동 2950 |
 | `c-26001` | 금광동 4071 | street-housing | association | 중원구 금광동 | project-plan | approval | point | lot | 금광동 4071 |
-| `c-17054` | 양지동 427 | street-housing | association | 수정구 양지동 | unknown | unknown | point | street | 산성대로527번길 |
-| `c-17053` | 금광동 4022 | street-housing | association | 중원구 금광동 | unknown | unknown | point | lot-near | 금광동 4022 |
+| `c-17054` | 양지동 427 | street-housing | association | 수정구 양지동 | review | body | point | street | 산성대로527번길 |
+| `c-17053` | 금광동 4022 | street-housing | association | 중원구 금광동 | project-plan | approval | point | lot-near | 금광동 4022 |
 | `c-17052` | 양지동 379 | street-housing | association | 수정구 양지동 | review | body | dong | dong | – |
 | `c-17051` | 하대원동 111-7 | street-housing | association | 중원구 하대원동 | review | body | point | street | 둔촌대로190번길 |
-| `c-17050` | 태평동 1824 관리지역 | management-area | public | 수정구 태평동 | zone | zone | point | landmark | 성남여자중학교 서쪽 |
+| `c-17050` | 태평동 1824 관리지역 | management-area | public | 수정구 태평동 | zone | zone | point | lot | 태평동 1824 |
 | `c-14004` | 중앙동 1644 관리지역 | management-area | public | 중원구 중앙동 | zone | zone | point | landmark | 단대오거리(역) 남쪽 |
 | `c-14003` | 23구역 시범단지2·장안타운4 | special-zone | public | 분당구 서현동 | developer | body | point | lot | 서현동 92 (분당동 113 은 글로) |
 | `c-14002` | 6구역 목련마을1·5 | special-zone | public | 분당구 야탑동 | developer | body | point | complex-center | way 968406393 |
@@ -728,7 +735,7 @@ export interface SourceInfo {
 
 | 실제 글 | 담는 곳 |
 |---|---|
-| `용적률 250%이하` · `용적율 249.6%` · `용적율 249.9%,` | farLimit 250 / 249.6 / 249.9. 빗금으로 둘인 `365%이하/325%이하` 는 첫 값만 싣고 나머지는 버린다 |
+| `용적률 250%이하` · `용적율 249.6%` · `용적율 249.9%,` | farLimit 250 / 249.6 / 249.9. 빗금으로 둘인 `365%이하/325%이하` 는 결합구역의 두 값이므로 둘 다 싣는다(둘째는 `alternates`) |
 | `분양(세대) 3,962` · `분양 1,999세대` · `분양 4,089세대` | units.sale |
 | `임대(세대) 812` · `임대 412세대` | units.rental |
 | `계획세대수 117(공동주택)` · `계획세대수: 250(공동주택)` · `계획세대수 2,475세대` · `계획세대 117세`(글이 잘림) | units.planned |
@@ -786,10 +793,10 @@ export interface SourceInfo {
   "byType": { "redevelopment": 19, "reconstruction": 15, "street-housing": 14, "special-zone": 9, "remodeling": 7, "management-area": 2, "residential-environment": 2, "small-scale": 1, "urban-complex": 1 },
   "byGu": { "수정구": 22, "중원구": 32, "분당구": 16 },
   "byTrack": { "association": 46, "public": 24 },
-  "byGrade": { "outline": 19, "point": 47, "dong": 4, "none": 0 },
-  "byPhase": { "plan": 17, "zone": 3, "body": 17, "approval": 14, "works": 8, "done": 9, "unknown": 2 },
-  "cityEvents": { "lines": 390, "skipped": 3, "split": 4, "deduped": 5, "events": 386 },
-  "dongs": 4,
+  "byGrade": { "outline": 19, "point": 48, "dong": 3, "none": 0 },
+  "byPhase": { "plan": 17, "zone": 3, "body": 18, "approval": 15, "works": 8, "done": 9, "unknown": 0 },
+  "cityEvents": { "lines": 395, "skipped": 3, "split": 4, "deduped": 5, "events": 391 },
+  "dongs": 3,
   "shapes": 31,
   "policies": 11,
   "policyLinks": 101,

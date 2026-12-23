@@ -24,7 +24,7 @@ export function SourcesDialog({ file, sources, onClose }: { file: ProjectFile | 
         </ul>
         <h3>자료를 가져온 곳</h3>
         <table className="source-table">
-          <thead><tr><th scope="col">자료</th><th scope="col">기준일</th><th scope="col">받은 날</th><th scope="col">이용 조건</th><th scope="col">근거</th></tr></thead>
+          <thead><tr><th scope="col">자료</th><th scope="col">기준일</th><th scope="col">받은 날</th><th scope="col">이용 조건</th><th scope="col">자료 종류</th></tr></thead>
           <tbody>
             {sources.map((s) => (
               <tr key={s.id}>
@@ -32,7 +32,7 @@ export function SourcesDialog({ file, sources, onClose }: { file: ProjectFile | 
                 <td data-label="기준일">{s.asOf ? formatDay(s.asOf) : '기록 없음'}</td>
                 <td data-label="받은 날">{formatDay(s.retrieved)}</td>
                 <td data-label="이용 조건">{s.license}</td>
-                <td data-label="근거">{GRADE_NAME[s.grade]}</td>
+                <td data-label="자료 종류">{GRADE_NAME[s.grade]}</td>
               </tr>
             ))}
           </tbody>
@@ -45,8 +45,6 @@ export function SourcesDialog({ file, sources, onClose }: { file: ProjectFile | 
           <li>지형: AWS Terrain Tiles</li>
           <li>건물 높이의 약 69%는 추정값입니다.</li>
         </ul>
-        <h3>고칠 것을 알리는 곳</h3>
-        <p>공개 저장소를 연 뒤에 알리는 주소를 적습니다.</p>
       </div>
     </dialog>
   )

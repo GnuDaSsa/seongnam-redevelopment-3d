@@ -26,12 +26,12 @@
   --focus: #0b57d0;
   --focus-on-navy: #ffd76a;
 
-  --phase-plan: #7fa3d6;
-  --phase-zone: #3572bd;
-  --phase-body: #1f448f;
-  --phase-approval: #0d7a78;
+  --phase-plan: #7ea5de;
+  --phase-zone: #2773cb;
+  --phase-body: #163a81;
+  --phase-approval: #116956;
   --phase-works: #c9911a;
-  --phase-done: #66758a;
+  --phase-done: #697385;
   --phase-unknown: #aab3c0;
   --phase-halted: #a3312a;
 
@@ -39,12 +39,12 @@
   --map-ground: #e9edf3;
 
   --font-sans: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
-  --text-app-title: 700 20px/1.4 var(--font-sans);
-  --text-project-title: 700 22px/1.4 var(--font-sans);
-  --text-card-title: 600 17px/1.4 var(--font-sans);
-  --text-body: 400 16px/1.5 var(--font-sans);
-  --text-note: 400 14px/1.5 var(--font-sans);
-  --text-map-label: 600 13px/1.3 var(--font-sans);
+  --text-app-title: 700 1.25rem/1.4 var(--font-sans);
+  --text-project-title: 700 1.375rem/1.4 var(--font-sans);
+  --text-card-title: 600 1.0625rem/1.4 var(--font-sans);
+  --text-body: 400 1rem/1.5 var(--font-sans);
+  --text-note: 400 0.875rem/1.5 var(--font-sans);
+  --text-map-label: 600 0.8125rem/1.3 var(--font-sans);
 
   --radius: 10px;
   --radius-chip: 999px;

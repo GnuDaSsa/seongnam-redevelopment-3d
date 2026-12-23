@@ -165,15 +165,15 @@ let dongAt
 async function mapJob() {
   const { context, page } = await open(DESKTOP, `${DEV}dev-map.html`)
   try {
-    await scenario('3 등급별 표현: 윤곽 19(면 31)·원 47(빈 원 13)·동 표지 4', async () => {
+    await scenario('3 등급별 표현: 윤곽 19(면 31)·원 48(빈 원 14)·동 표지 3', async () => {
       await mapReady(page)
       const s = await sourceData(page)
       assert.equal(new Set(s.areas.map((a) => a.projectId)).size, 19, '윤곽 사업 수')
       assert.equal(s.areas.length, 31, '단지 면 수')
-      assert.equal(s.points.length, 47, '원 수')
-      assert.equal(s.points.filter((p) => p.hollow).length, 13, '빈 원 수')
-      assert.equal(s.badges.length, 4, '동 표지 수')
-      assert.equal(s.badges.reduce((n, b) => n + Number(b.text.match(/(\d+)곳/)[1]), 0), 4, '동 표지 숫자 합')
+      assert.equal(s.points.length, 48, '원 수')
+      assert.equal(s.points.filter((p) => p.hollow).length, 14, '빈 원 수')
+      assert.equal(s.badges.length, 3, '동 표지 수')
+      assert.equal(s.badges.reduce((n, b) => n + Number(b.text.match(/(\d+)곳/)[1]), 0), 3, '동 표지 숫자 합')
       assert.ok(Array.isArray(s.dash) && s.dash.length >= 2, '점선 속성')
     })
     await scenario('6-지도 동 표지 자리', async () => {
@@ -255,11 +255,11 @@ const details = () => scenario('5·13 상세 5건과 늘 보이는 출처 표시
   await has(detail, '추진위원회 승인', '2026년 8월 31일 정비구역 지정', '근처 지번(수진동 3603)으로 어림한 위치입니다. 구역의 중심이 아닙니다.')
   await inspectScreen(page, '수진2 상세')
   await back(page)
-  await pick(page, 'c-27028')
-  await has(detail, '산성동 안에 있다는 것까지만 확인했습니다. 지도에 위치를 찍지 않았습니다.')
+  await pick(page, 'c-26018')
+  await has(detail, '중앙동 안에 있다는 것까지만 확인했습니다. 지도에 위치를 찍지 않았습니다.')
   await back(page)
   await pick(page, 'c-17054')
-  await has(detail, '단계 자료가 없습니다')
+  await has(detail, '건축심의')
   await inspectScreen(page, '양지동 427 상세')
   await back(page)
   await pick(page, 'c-27003')

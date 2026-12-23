@@ -3,7 +3,7 @@ import type { ExpressionSpecification, GeoJSONSource, Map as GlMap, PointLike } 
 import { PHASE_LABEL } from '../model/labels.ts'
 import type { Phase, Project, ProjectFile } from '../model/types.ts'
 import type { DongBadge } from './api.ts'
-import { BADGE_IMAGE, BADGE_QUIET_IMAGE, BLOCKER_IMAGE, addProjectImages } from './icons.ts'
+import { BADGE_IMAGE, BADGE_QUIET_IMAGE, BLOCKER_IMAGE, DONE_IMAGE, addProjectImages } from './icons.ts'
 import { PALETTE, PHASE_COLORS } from './palette.ts'
 
 // 사업 70건을 그리는 레이어 (docs/DESIGN.md 4절). 법정 경계가 아니므로 실선 테두리는 어디에도 두지 않는다.
@@ -130,6 +130,22 @@ const selectedOr = (yes: number, no: number): ExpressionSpecification => ['case'
 /** 원의 크기는 화면 기준이다. 첫 화면처럼 멀리서 볼 때만 조금 줄여 원도심에서 덜 겹치게 한다. */
 const sized = (far: number, near: number): ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], 12.6, far, 14, near]
 const LABEL_MINZOOM = 11.5
+/** 준공은 원 대신 체크 그림으로 그린다. 원은 누르기 판정에만 남는다. */
+const unlessDone = (value: ExpressionSpecification): ExpressionSpecification => ['case', ['==', ['get', 'phase'], 'done'], 0, value]
+const dotDiameter = (zoom: number) => 17 + 5 * Math.min(1, Math.max(0, (zoom - 12.6) / 1.4))
+
+/**
+ * 누른 자리에서 고를 수 있는 사업들(가까운 순). 22px 안의 원 가운데 가장 가까운 것과
+ * 화면에서 서로 겹쳐 이어지는 것만 묶는다. 둘 이상이면 고르는 창을 띄운다.
+ */
+export function overlapping(tap: { x: number; y: number }, dots: { id: string; x: number; y: number }[], diameter: number): string[] {
+  const near = dots.map((d) => ({ ...d, far: Math.hypot(d.x - tap.x, d.y - tap.y) })).filter((d) => d.far <= 22).sort((a, b) => a.far - b.far)
+  const group = near.slice(0, 1)
+  for (let i = 0; i < group.length; i++)
+    for (const d of near)
+      if (!group.some((g) => g.id === d.id) && Math.hypot(d.x - group[i].x, d.y - group[i].y) < diameter) group.push(d)
+  return group.sort((a, b) => a.far - b.far).map((d) => d.id)
+}
 const NAVY = PALETTE.city
 
 export class ProjectLayers {
@@ -156,9 +172,11 @@ export class ProjectLayers {
     const order = { 'circle-sort-key': ['case', ['get', 'selected'], 100, ['get', 'rank']] as ExpressionSpecification }
     // 둘레의 옅은 테 44px. 멀리서는 서로 번져 탁해지므로 거의 감춘다.
     map.addLayer({ ...dot, id: 'project-halo', layout: order, paint: { ...screen, 'circle-radius': 22, 'circle-color': phaseColor, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 12.8, ['case', ['get', 'selected'], 0.34, 0], 14, ['*', alpha, selectedOr(0.34, 0.18)]] } })
+    // 준공은 가장 아래 차례라 다른 점들 밑에 한 레이어로 깐다.
+    map.addLayer({ id: 'project-done', type: 'symbol', source: 'project-points', filter: ['==', ['get', 'phase'], 'done'], layout: { 'icon-image': ['case', ['get', 'hollow'], `${DONE_IMAGE}-hollow`, DONE_IMAGE], 'icon-size': ['interpolate', ['linear'], ['zoom'], 12.6, ['case', ['get', 'selected'], 1, 17 / 22], 14, ['case', ['get', 'selected'], 1.25, 1]], 'icon-allow-overlap': true, 'icon-ignore-placement': true }, paint: { 'icon-opacity': alpha } })
     // 원: 남색 테두리 1.5px 까지 지름 22px. lot-near 는 흰 속에 단계 색 고리 4px.
-    map.addLayer({ ...dot, id: 'project-dot', layout: order, paint: { ...screen, 'circle-radius': sized(7, 9.5), 'circle-color': ['case', ['get', 'hollow'], '#ffffff', phaseColor], 'circle-opacity': alpha, 'circle-stroke-color': NAVY, 'circle-stroke-width': selectedOr(3, 1.5), 'circle-stroke-opacity': alpha } })
-    map.addLayer({ ...dot, id: 'project-ring', filter: ['get', 'hollow'], layout: order, paint: { ...screen, 'circle-radius': sized(3, 5.5), 'circle-opacity': 0, 'circle-stroke-color': phaseColor, 'circle-stroke-width': sized(3.5, 4), 'circle-stroke-opacity': alpha } })
+    map.addLayer({ ...dot, id: 'project-dot', layout: order, paint: { ...screen, 'circle-radius': sized(7, 9.5), 'circle-color': ['case', ['get', 'hollow'], '#ffffff', phaseColor], 'circle-opacity': unlessDone(alpha), 'circle-stroke-color': NAVY, 'circle-stroke-width': selectedOr(3, 1.5), 'circle-stroke-opacity': unlessDone(alpha) } })
+    map.addLayer({ ...dot, id: 'project-ring', filter: ['all', ['get', 'hollow'], ['!=', ['get', 'phase'], 'done']], layout: order, paint: { ...screen, 'circle-radius': sized(3, 5.5), 'circle-opacity': 0, 'circle-stroke-color': phaseColor, 'circle-stroke-width': sized(3.5, 4), 'circle-stroke-opacity': alpha } })
 
     const text = {
       'text-field': ['format', ['get', 'name'], {}, '\n', {}, ['get', 'phaseName'], { 'text-color': PALETTE.textSoft }] as ExpressionSpecification,
@@ -236,21 +254,24 @@ export class ProjectLayers {
     this.owners = new Map(file.projects.flatMap((p) => (p.location.buildingIds ?? []).map((id) => [id, p.id] as const)))
   }
 
+  /** 마우스를 올렸을 때 보일 「이름 · 단계」 */
+  describe(ids: string[]): { name: string; phaseName: string }[] {
+    const features = this.sources?.labels.features ?? []
+    return ids.flatMap((id) => features.filter((f) => f.properties.projectId === id).map((f) => f.properties))
+  }
+
   /** 눌린 것. 순서: 동 표지 → 점 → 이름표 → 단지의 건물·면 */
-  hit(point: { x: number; y: number }): { projectId: string } | { dong: string } | null {
+  hit(point: { x: number; y: number }): { projectId: string } | { projectIds: string[] } | { dong: string } | null {
     const map = this.map
     const at: PointLike = [point.x, point.y]
     const badge = map.queryRenderedFeatures(at, { layers: ['project-badge'] })[0]
     if (badge) return { dong: String(badge.properties.dong) }
-    // 누르는 곳 44px: 둘레 22px 안에서 가장 가까운 점
-    const near = map.queryRenderedFeatures([[point.x - 22, point.y - 22], [point.x + 22, point.y + 22]], { layers: ['project-dot'] })
-      .map((f) => {
-        const s = map.project((f.geometry as Point).coordinates as [number, number])
-        return { id: String(f.properties.projectId), d: Math.hypot(s.x - point.x, s.y - point.y) }
-      })
-      .filter((f) => f.d <= 22)
-      .sort((a, b) => a.d - b.d)[0]
-    if (near) return { projectId: near.id }
+    // 누르는 곳 44px: 둘레 22px 안의 점. 겹친 점이 여럿이면 함께 돌려준다.
+    const dots = map.queryRenderedFeatures([[point.x - 22, point.y - 22], [point.x + 22, point.y + 22]], { layers: ['project-dot'] })
+      .map((f) => ({ id: String(f.properties.projectId), ...map.project((f.geometry as Point).coordinates as [number, number]) }))
+    const ids = overlapping(point, [...new Map(dots.map((d) => [d.id, d])).values()], dotDiameter(map.getZoom()))
+    if (ids.length > 1) return { projectIds: ids }
+    if (ids.length) return { projectId: ids[0] }
     // 작게 그린 표지도 누르는 곳은 44px
     const around = map.queryRenderedFeatures([[point.x - 22, point.y - 22], [point.x + 22, point.y + 22]], { layers: ['project-badge'] })[0]
     if (around) return { dong: String(around.properties.dong) }

@@ -53,6 +53,8 @@ export interface Override {
   g?: string
   /** 국토부 자료의 구역명칭 */
   m?: string
+  /** 시청의 위치 칸이 틀려 경기도 자료의 지번을 쓴다 */
+  addressFrom?: 'G'
 }
 
 export interface Address { lot?: string; road?: string; landmark?: string; direction?: '동' | '서' | '남' | '북' }
@@ -63,6 +65,8 @@ export interface NormalProject {
   officialName: string
   address: Address
   addressSources: SourceId[]
+  /** 위치 칸을 바꿔 쓸 때 시청이 적었던 주소 */
+  cityAddress?: string
   /** 위치가 원천끼리 다른지 볼 때 쓰는 경기도 자료의 지번 */
   gLot?: string
   areaM2: Maybe<number>

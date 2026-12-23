@@ -1,7 +1,7 @@
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { useRef } from 'react'
 import { DIAGNOSIS_LABEL, eventName, eventWhen, formatArea, formatDay, formatNumber, SOURCE_NAME } from '../format.ts'
-import { LOCATION_METHOD_LABEL, LOCATION_NOTE_LABEL, stepLabel } from '../model/labels.ts'
+import { LOCATION_NOTE_LABEL, stepLabel } from '../model/labels.ts'
 import { PHASES } from '../model/stage.ts'
 import type { Conflict, Maybe, Policy, PolicyLink, Project, SourceId } from '../model/types.ts'
 import { staleSince } from '../state/filters.ts'
@@ -30,6 +30,15 @@ function locationText(p: Project): string[] {
 function addressText(p: Project) {
   const { lot, road, landmark, direction } = p.location.address
   return [lot && `${lot} 일원`, road, landmark && `${landmark} ${direction ?? ''}쪽`].filter(Boolean).join(' · ')
+}
+
+/** 시트를 덜 펼쳤을 때 위치가 얼마나 정확한지 한 줄 */
+function shortPlace({ location: { grade, method } }: Project) {
+  if (grade === 'outline') return '단지 모양으로 표시(법정 경계 아님)'
+  if (grade !== 'point') return '동까지만 알려진 위치'
+  if (method === 'lot') return '대표 지번 자리(구역 중심 아님)'
+  if (method === 'lot-near') return '근처 지번으로 어림한 위치'
+  return '이 근처에 표시한 위치'
 }
 
 const LINK_NAME: Partial<Record<SourceId, string>> = { C: '성남시 사업 페이지', RM: '성남시 리모델링 지원 표', M: '국토부 통합 자료', G: '경기도 추진현황 자료', N2: '비전성남 기사' }
@@ -74,7 +83,7 @@ export function ProjectDetail({ project: p, asOf, policies, links, onMore, onBac
       <header className="detail__head">
         <h2 tabIndex={-1}>{p.name}</h2>
         <p>{placeText(p)}</p>
-        {onMore && p.location.method && <p className="sub">{LOCATION_METHOD_LABEL[p.location.method]}</p>}
+        {onMore && <p className="sub">{shortPlace(p)}</p>}
       </header>
 
       <section className={`now now--${stage.phase ?? 'unknown'}`} aria-label="지금 어디까지 왔나">
@@ -118,9 +127,9 @@ export function ProjectDetail({ project: p, asOf, policies, links, onMore, onBac
           <ValueRow name="계획 세대" data={units.planned} format={households} extra={split.join(' · ') || undefined} />
           {units.planned.state === 'missing' && units.sale.state === 'known' && <ValueRow name="분양 세대" data={units.sale} format={households} />}
           {units.planned.state === 'missing' && units.rental.state === 'known' && <ValueRow name="임대 세대" data={units.rental} format={households} />}
-          {units.unspecified.state === 'known' && <ValueRow name="세대수(계획·기존 구분 안 됨)" data={units.unspecified} format={households} />}
+          {units.unspecified.state === 'known' && <ValueRow name="구역 세대수(기존인지 계획인지 자료에 없음)" data={units.unspecified} format={households} />}
           {units.officetel.state === 'known' && <ValueRow name="주거용 오피스텔" data={units.officetel} format={(n) => `${formatNumber(n)}실`} />}
-          <ValueRow name="기존 주택 준공" data={p.builtYear} format={(y) => `${y.replace('~', '~ ')}년`} />
+          <ValueRow name="기존 주택 준공" data={p.builtYear} format={(y) => `${y}년`} />
         </dl>
       </section>
 
@@ -147,7 +156,7 @@ export function ProjectDetail({ project: p, asOf, policies, links, onMore, onBac
             <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer">{LINK_NAME[l.source] ?? `${SOURCE_NAME[l.source]} 자료`}<ExternalLink size={16} strokeWidth={1.75} aria-hidden /><span className="sr-only">(새 창)</span></a></li>
           ))}
         </ul>
-        <p className="sub">{formatDay(p.checkedOn)}에 원천을 확인했습니다.</p>
+        <p className="sub">{formatDay(p.checkedOn)}에 자료를 가져온 곳에서 확인했습니다.</p>
       </section>
     </article>
   )

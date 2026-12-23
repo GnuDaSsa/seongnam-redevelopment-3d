@@ -162,7 +162,7 @@
       "events": [
         {
           "kind": "committee-review",
-          "date": null,
+          "date": "2026-12-14",
           "reportedOn": "2026-12-15",
           "result": "passed"
         }
@@ -181,7 +181,7 @@
       "events": [
         {
           "kind": "committee-review",
-          "date": null,
+          "date": "2026-12-14",
           "reportedOn": "2026-12-15",
           "result": "passed"
         }
@@ -200,7 +200,7 @@
       "events": [
         {
           "kind": "committee-review",
-          "date": null,
+          "date": "2026-12-14",
           "reportedOn": "2026-12-15",
           "result": "passed"
         }
@@ -219,7 +219,7 @@
       "events": [
         {
           "kind": "committee-review",
-          "date": null,
+          "date": "2026-12-14",
           "reportedOn": "2026-12-15",
           "result": "passed"
         }
@@ -238,7 +238,7 @@
       "events": [
         {
           "kind": "committee-review",
-          "date": null,
+          "date": "2026-12-14",
           "reportedOn": "2026-12-15",
           "result": "passed"
         }

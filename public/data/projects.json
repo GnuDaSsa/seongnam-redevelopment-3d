@@ -16,18 +16,18 @@
   },
   "byGrade": {
    "outline": 19,
-   "point": 47,
-   "dong": 4,
+   "point": 48,
+   "dong": 3,
    "none": 0
   },
   "byPhase": {
    "plan": 17,
    "zone": 3,
-   "body": 17,
-   "approval": 14,
+   "body": 18,
+   "approval": 15,
    "works": 8,
    "done": 9,
-   "unknown": 2
+   "unknown": 0
   }
  },
  "projects": [
@@ -180,7 +180,7 @@
       "id": "plan",
       "state": "done",
       "date": {
-       "value": "2024-12-06",
+       "value": "2024-08-19",
        "precision": "day"
       },
       "changes": 1
@@ -398,7 +398,7 @@
       "id": "plan",
       "state": "done",
       "date": {
-       "value": "2024-12-03",
+       "value": "2024-08-19",
        "precision": "day"
       },
       "changes": 1
@@ -617,7 +617,7 @@
       "id": "plan",
       "state": "done",
       "date": {
-       "value": "2024-12-27",
+       "value": "2024-08-19",
        "precision": "day"
       },
       "changes": 1
@@ -840,7 +840,7 @@
       "id": "plan",
       "state": "done",
       "date": {
-       "value": "2024-12-20",
+       "value": "2024-08-19",
        "precision": "day"
       },
       "changes": 1
@@ -1063,7 +1063,7 @@
       "id": "plan",
       "state": "done",
       "date": {
-       "value": "2024-12-02",
+       "value": "2024-08-19",
        "precision": "day"
       },
       "changes": 1
@@ -1872,7 +1872,7 @@
      "change": "minor"
     },
     {
-     "kind": "partial-completion",
+     "kind": "pre-completion-use",
      "date": {
       "value": "2023-10-23",
       "precision": "day"
@@ -2223,6 +2223,16 @@
      "source": "C",
      "grade": "page",
      "party": "한국토지주택공사"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2025-12",
+      "precision": "month"
+     },
+     "party": "대우건설",
+     "source": "N2",
+     "grade": "bulletin"
     }
    ],
    "stage": {
@@ -2231,14 +2241,14 @@
     "phase": "body",
     "status": "active",
     "latest": {
-     "kind": "developer-designated",
+     "kind": "contractor-selected",
      "date": {
-      "value": "2024-04-29",
-      "precision": "day"
+      "value": "2025-12",
+      "precision": "month"
      },
-     "source": "C",
-     "grade": "page",
-     "party": "한국토지주택공사"
+     "party": "대우건설",
+     "source": "N2",
+     "grade": "bulletin"
     },
     "steps": [
      {
@@ -2317,6 +2327,10 @@
     {
      "source": "G",
      "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    },
+    {
+     "source": "N2",
+     "url": "https://snvision.seongnam.go.kr/sub_read.html?uid=22380"
     }
    ],
    "checkedOn": "2026-12-23"
@@ -2610,19 +2624,25 @@
    "type": "redevelopment",
    "location": {
     "grade": "point",
-    "method": "street",
+    "method": "lot-near",
     "gu": "수정구",
     "dong": "수진동",
     "address": {
-     "road": "수정로342번길 15-10"
+     "lot": "수진동 963"
     },
     "anchor": [
-     127.150126,
-     37.454184
+     127.135203,
+     37.439599
     ],
+    "lotError": {
+     "p50": 85,
+     "p90": 137,
+     "samples": 122
+    },
+    "note": "source-location-conflict",
     "sources": [
-     "C",
-     "B"
+     "G",
+     "J"
     ]
    },
    "areaM2": {
@@ -2882,7 +2902,24 @@
      }
     ]
    },
-   "conflicts": [],
+   "conflicts": [
+    {
+     "field": "location",
+     "values": [
+      {
+       "source": "C",
+       "asOf": "2026-12-23",
+       "text": "수정로342번길 15-10"
+      },
+      {
+       "source": "G",
+       "asOf": "2025-09-30",
+       "text": "수진동 963"
+      }
+     ],
+     "shown": "G"
+    }
+   ],
    "policies": [
     "law-urban-renewal",
     "plan-2030"
@@ -2909,16 +2946,20 @@
    "officialName": "산성구역 재개발",
    "type": "redevelopment",
    "location": {
-    "grade": "dong",
-    "method": "dong",
+    "grade": "point",
+    "method": "street",
     "gu": "수정구",
     "dong": "산성동",
     "address": {
      "road": "수정로342번길 15-10"
     },
-    "note": "source-location-conflict",
+    "anchor": [
+     127.150126,
+     37.454184
+    ],
     "sources": [
-     "C"
+     "C",
+     "B"
     ]
    },
    "areaM2": {
@@ -3315,24 +3356,7 @@
      }
     ]
    },
-   "conflicts": [
-    {
-     "field": "location",
-     "values": [
-      {
-       "source": "C",
-       "asOf": "2026-12-23",
-       "text": "수정로342번길 15-10"
-      },
-      {
-       "source": "G",
-       "asOf": "2025-09-30",
-       "text": "산성동 1336"
-      }
-     ],
-     "shown": "C"
-    }
-   ],
+   "conflicts": [],
    "policies": [
     "law-urban-renewal"
    ],
@@ -7075,7 +7099,7 @@
      "change": "major"
     },
     {
-     "kind": "demolition-started",
+     "kind": "demolition-reported",
      "date": {
       "value": "2026-08",
       "precision": "month"
@@ -7090,7 +7114,7 @@
     "phase": "works",
     "status": "active",
     "latest": {
-     "kind": "demolition-started",
+     "kind": "demolition-reported",
      "date": {
       "value": "2026-08",
       "precision": "month"
@@ -7563,7 +7587,7 @@
        "value": "2006-11-30",
        "precision": "day"
       },
-      "changes": 1
+      "changes": 0
      },
      {
       "id": "zone",
@@ -11433,47 +11457,82 @@
     "state": "missing",
     "reason": "not-in-source"
    },
-   "events": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2022-05-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2025-04-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
    "stage": {
     "track": "association",
-    "step": null,
-    "phase": null,
-    "status": "unknown",
-    "latest": null,
+    "step": "review",
+    "phase": "body",
+    "status": "active",
+    "latest": {
+     "kind": "committee-review",
+     "date": {
+      "value": "2025-04-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
     "steps": [
      {
       "id": "association",
-      "state": "no-record",
+      "state": "done",
+      "date": {
+       "value": "2022-05-26",
+       "precision": "day"
+      },
       "changes": 0
      },
      {
       "id": "review",
-      "state": "no-record",
+      "state": "current",
+      "date": {
+       "value": "2025-04-09",
+       "precision": "day"
+      },
       "changes": 0
      },
      {
       "id": "project-plan",
-      "state": "no-record",
+      "state": "next",
       "changes": 0
      },
      {
       "id": "relocation",
-      "state": "no-record",
+      "state": "next",
       "changes": 0
      },
      {
       "id": "construction",
-      "state": "no-record",
+      "state": "next",
       "changes": 0
      },
      {
       "id": "completion",
-      "state": "no-record",
+      "state": "next",
       "changes": 0
      },
      {
       "id": "transfer",
-      "state": "no-record",
+      "state": "next",
       "changes": 0
      }
     ]
@@ -11563,47 +11622,95 @@
     "state": "missing",
     "reason": "not-in-source"
    },
-   "events": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2022-05-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2023-10-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2026-03-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
    "stage": {
     "track": "association",
-    "step": null,
-    "phase": null,
-    "status": "unknown",
-    "latest": null,
+    "step": "project-plan",
+    "phase": "approval",
+    "status": "active",
+    "latest": {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2026-03-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
     "steps": [
      {
       "id": "association",
-      "state": "no-record",
+      "state": "done",
+      "date": {
+       "value": "2022-05-30",
+       "precision": "day"
+      },
       "changes": 0
      },
      {
       "id": "review",
-      "state": "no-record",
+      "state": "done",
+      "date": {
+       "value": "2023-10-10",
+       "precision": "day"
+      },
       "changes": 0
      },
      {
       "id": "project-plan",
-      "state": "no-record",
+      "state": "current",
+      "date": {
+       "value": "2026-03-09",
+       "precision": "day"
+      },
       "changes": 0
      },
      {
       "id": "relocation",
-      "state": "no-record",
+      "state": "next",
       "changes": 0
      },
      {
       "id": "construction",
-      "state": "no-record",
+      "state": "next",
       "changes": 0
      },
      {
       "id": "completion",
-      "state": "no-record",
+      "state": "next",
       "changes": 0
      },
      {
       "id": "transfer",
-      "state": "no-record",
+      "state": "next",
       "changes": 0
      }
     ]
@@ -11943,7 +12050,7 @@
    "type": "management-area",
    "location": {
     "grade": "point",
-    "method": "landmark",
+    "method": "lot",
     "gu": "수정구",
     "dong": "태평동",
     "address": {
@@ -11952,11 +12059,12 @@
      "direction": "서"
     },
     "anchor": [
-     127.14289,
-     37.449929
+     127.140871,
+     37.449452
     ],
     "sources": [
-     "C"
+     "C",
+     "J"
     ]
    },
    "areaM2": {
@@ -12303,7 +12411,14 @@
     "state": "known",
     "value": 365,
     "source": "C",
-    "asOf": "2026-12-23"
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 325,
+      "source": "C",
+      "asOf": "2026-12-23"
+     }
+    ]
    },
    "developerKind": {
     "state": "missing",
@@ -12397,7 +12512,7 @@
       "id": "plan",
       "state": "done",
       "date": {
-       "value": "2024-11-28",
+       "value": "2025-06-09",
        "precision": "day"
       },
       "changes": 0
@@ -12616,7 +12731,7 @@
       "id": "plan",
       "state": "done",
       "date": {
-       "value": "2024-11-28",
+       "value": "2025-06-09",
        "precision": "day"
       },
       "changes": 0
@@ -12923,7 +13038,7 @@
       "id": "plan",
       "state": "done",
       "date": {
-       "value": "2024-11-28",
+       "value": "2025-06-09",
        "precision": "day"
       },
       "changes": 0
@@ -13131,7 +13246,14 @@
     "state": "known",
     "value": 365,
     "source": "C",
-    "asOf": "2026-12-23"
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 275,
+      "source": "C",
+      "asOf": "2026-12-23"
+     }
+    ]
    },
    "developerKind": {
     "state": "missing",
@@ -13215,7 +13337,7 @@
       "id": "plan",
       "state": "done",
       "date": {
-       "value": "2024-11-28",
+       "value": "2025-06-09",
        "precision": "day"
       },
       "changes": 0
@@ -13590,7 +13712,14 @@
     "state": "known",
     "value": 249.9,
     "source": "C",
-    "asOf": "2026-12-23"
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 30.96,
+      "source": "C",
+      "asOf": "2026-12-23"
+     }
+    ]
    },
    "developerKind": {
     "state": "known",
@@ -13875,7 +14004,10 @@
    "events": [
     {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -13889,7 +14021,10 @@
     "status": "active",
     "latest": {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -13899,6 +14034,10 @@
      {
       "id": "plan",
       "state": "current",
+      "date": {
+       "value": "2026-12-14",
+       "precision": "day"
+      },
       "changes": 0
      },
      {
@@ -14027,7 +14166,10 @@
    "events": [
     {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -14041,7 +14183,10 @@
     "status": "active",
     "latest": {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -14051,6 +14196,10 @@
      {
       "id": "plan",
       "state": "current",
+      "date": {
+       "value": "2026-12-14",
+       "precision": "day"
+      },
       "changes": 0
      },
      {
@@ -14176,7 +14325,10 @@
    "events": [
     {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -14190,7 +14342,10 @@
     "status": "active",
     "latest": {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -14200,6 +14355,10 @@
      {
       "id": "plan",
       "state": "current",
+      "date": {
+       "value": "2026-12-14",
+       "precision": "day"
+      },
       "changes": 0
      },
      {
@@ -14325,7 +14484,10 @@
    "events": [
     {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -14339,7 +14501,10 @@
     "status": "active",
     "latest": {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -14349,6 +14514,10 @@
      {
       "id": "plan",
       "state": "current",
+      "date": {
+       "value": "2026-12-14",
+       "precision": "day"
+      },
       "changes": 0
      },
      {
@@ -14477,7 +14646,10 @@
    "events": [
     {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -14491,7 +14663,10 @@
     "status": "active",
     "latest": {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -14501,6 +14676,10 @@
      {
       "id": "plan",
       "state": "current",
+      "date": {
+       "value": "2026-12-14",
+       "precision": "day"
+      },
       "changes": 0
      },
      {

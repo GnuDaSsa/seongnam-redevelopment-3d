@@ -1,10 +1,10 @@
 {
  "stats": {
-  "lines": 390,
+  "lines": 395,
   "skipped": 3,
   "split": 4,
   "deduped": 5,
-  "events": 386
+  "events": 391
  },
  "projects": [
   {
@@ -1177,7 +1177,7 @@
      "change": "minor"
     },
     {
-     "kind": "partial-completion",
+     "kind": "pre-completion-use",
      "date": {
       "value": "2023-10-23",
       "precision": "day"
@@ -1425,6 +1425,16 @@
      "source": "C",
      "grade": "page",
      "party": "한국토지주택공사"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2025-12",
+      "precision": "month"
+     },
+     "party": "대우건설",
+     "source": "N2",
+     "grade": "bulletin"
     }
    ],
    "links": [
@@ -1439,6 +1449,10 @@
     {
      "source": "G",
      "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    },
+    {
+     "source": "N2",
+     "url": "https://snvision.seongnam.go.kr/sub_read.html?uid=22380"
     }
    ],
    "checkedOn": "2026-12-23"
@@ -1628,11 +1642,12 @@
    "id": "c-27029",
    "officialName": "수진1구역 재개발",
    "address": {
-    "road": "수정로342번길 15-10"
+    "lot": "수진동 963"
    },
    "addressSources": [
-    "C"
+    "G"
    ],
+   "cityAddress": "수정로342번길 15-10",
    "gLot": "수진동 963",
    "areaM2": {
     "state": "known",
@@ -4177,7 +4192,7 @@
      "change": "major"
     },
     {
-     "kind": "demolition-started",
+     "kind": "demolition-reported",
      "date": {
       "value": "2026-08",
       "precision": "month"
@@ -6807,7 +6822,26 @@
    },
    "publicDeveloper": false,
    "sourceStages": [],
-   "events": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2022-05-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2025-04-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
    "links": [
     {
      "source": "C",
@@ -6873,7 +6907,35 @@
    },
    "publicDeveloper": false,
    "sourceStages": [],
-   "events": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2022-05-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2023-10-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2026-03-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
    "links": [
     {
      "source": "C",
@@ -7301,7 +7363,14 @@
     "state": "known",
     "value": 365,
     "source": "C",
-    "asOf": "2026-12-23"
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 325,
+      "source": "C",
+      "asOf": "2026-12-23"
+     }
+    ]
    },
    "developerKind": {
     "state": "missing",
@@ -7676,7 +7745,14 @@
     "state": "known",
     "value": 365,
     "source": "C",
-    "asOf": "2026-12-23"
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 275,
+      "source": "C",
+      "asOf": "2026-12-23"
+     }
+    ]
    },
    "developerKind": {
     "state": "missing",
@@ -7928,7 +8004,14 @@
     "state": "known",
     "value": 249.9,
     "source": "C",
-    "asOf": "2026-12-23"
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 30.96,
+      "source": "C",
+      "asOf": "2026-12-23"
+     }
+    ]
    },
    "developerKind": {
     "state": "known",
@@ -8116,7 +8199,10 @@
    "events": [
     {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -8187,7 +8273,10 @@
    "events": [
     {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -8258,7 +8347,10 @@
    "events": [
     {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -8329,7 +8421,10 @@
    "events": [
     {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",
@@ -8400,7 +8495,10 @@
    "events": [
     {
      "kind": "committee-review",
-     "date": null,
+     "date": {
+      "value": "2026-12-14",
+      "precision": "day"
+     },
      "reportedOn": "2026-12-15",
      "result": "passed",
      "source": "N2",

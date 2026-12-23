@@ -14,11 +14,14 @@ export interface ListProps {
   policies: Policy[]
   /** 상세에서 돌아왔을 때 초점을 돌려줄 사업 */
   returnTo: string | null
+  /** 화면 높이가 낮다 */
+  compact: boolean
   onFilters(change: Partial<Value>): void
   onSort(sort: Sort): void
   onSelect(id: string): void
   onClearDong(): void
   onClearLens(): void
+  onReset(): void
   onOpenFilter(): void
 }
 
@@ -46,8 +49,8 @@ export function ProjectList(props: ListProps) {
           <button type="button" className="button" onClick={props.onClearLens}>전체 보기</button>
         </div>
       )}
-      <input type="search" className="search" aria-label="사업 이름이나 동 이름 찾기" placeholder="사업 이름, 동 이름" autoComplete="off" value={filters.query} onChange={(e) => props.onFilters({ query: e.target.value })} />
-      <Filters value={filters} onChange={props.onFilters} onOpen={props.onOpenFilter} />
+      <input type="search" className="search" aria-label="사업 이름, 동, 구, 주소로 찾기" placeholder="사업 이름, 동, 구" autoComplete="off" value={filters.query} onChange={(e) => props.onFilters({ query: e.target.value })} />
+      <Filters value={filters} closeOnPick={props.compact} onChange={props.onFilters} onOpen={props.onOpenFilter} />
       <div className="list__bar">
         <p className="list__count" aria-live="polite">{countText(projects.length, total)}</p>
         <select className="select" aria-label="정렬" value={sort} onChange={(e) => props.onSort(e.target.value as Sort)}>
@@ -55,9 +58,14 @@ export function ProjectList(props: ListProps) {
           <option value="name">이름순</option>
         </select>
       </div>
-      {projects.length === 0 && <p className="list__empty">맞는 사업이 없습니다. 고른 조건을 줄여 보세요.</p>}
+      {projects.length === 0 && (
+        <div className="notice">
+          <p>{filters.query.trim() ? `「${filters.query.trim()}」에 맞는 사업이 없습니다.` : '고른 조건에 맞는 사업이 없습니다.'}</p>
+          <button type="button" className="button" onClick={props.onReset}>모두 지우기</button>
+        </div>
+      )}
       <ul ref={list} className="cards">
-        {projects.map((p) => <li key={p.id}><ProjectCard project={p} onSelect={props.onSelect} /></li>)}
+        {projects.map((p) => <li key={p.id}><ProjectCard project={p} seen={p.id === returnTo} onSelect={props.onSelect} /></li>)}
       </ul>
     </div>
   )

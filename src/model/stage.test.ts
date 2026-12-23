@@ -51,6 +51,12 @@ describe('현재 단계', () => {
     expect(s.step).toBe('developer')
   })
 
+  it('기본계획 칸의 날짜는 변경 고시라도 기본계획 사건, 입안 요청은 칸 밖', () => {
+    const s = stageOf('redevelopment', [ev('basic-plan', '2024-08-19', { change: 'major' }), ev('plan-requested', '2024-12-02'), ev('promotion-committee-approved', '2025-01-01')], AS_OF)
+    expect(s.steps.find((x) => x.id === 'plan')).toMatchObject({ state: 'done', date: { value: '2024-08-19' }, changes: 1 })
+    expect(stageOf('redevelopment', [ev('plan-requested', '2024-12-02')], AS_OF).step).toBeNull()
+  })
+
   it('가로주택의 관리처분은 사업시행 칸', () => {
     expect(stageOf('street-housing', [ev('management-plan-approved', '2020-01-01')], AS_OF).step).toBe('project-plan')
   })
