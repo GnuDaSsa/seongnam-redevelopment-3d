@@ -767,7 +767,7 @@ export interface SourceInfo {
 | `plan-2030` | plan | 2030 성남시 도시·주거환경정비기본계획 | 2019-05-27 고시, 2024-08-19 변경 | 이력에 「2030」이 적힌 10건(confirmed) |
 | `plan-2035-old-town` | plan | 2035 성남시 노후계획도시정비기본계획 | 2025-06-09 고시 | 지정된 4건(confirmed) + 2026년 선정 5건(review) |
 | `program-lead-district` | program | 분당 선도지구 | 2024-11-28 선정 | 4건(confirmed) |
-| `program-life-zone` | program | 생활권계획 재개발 | 2024-08-19(2030 계획 변경) | 생활권 5건 + 은행동 현대(이력에 「생활권계획 대상구역 포함」) = 6건(confirmed) |
+| `program-life-zone` | program | 생활권계획 정비사업 | 2024-08-19(2030 계획 변경) | 생활권 5건 + 은행동 현대(이력에 「생활권계획 대상구역 포함」) = 6건(confirmed) |
 | `program-small-area` | program | 소규모주택정비 관리지역 | 2021-04-29 후보지 선정 | 2건(confirmed) |
 | `program-remodeling-support` | program | 성남시 리모델링 공공지원 | 날짜 `not-collected` | 7건(confirmed, source-list) |
 | `program-urban-complex` | program | 도심 공공주택 복합사업 | 날짜 `not-collected` | 1건(confirmed) |

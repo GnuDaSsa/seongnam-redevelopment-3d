@@ -36,13 +36,17 @@ function roadLayers(): LayerSpecification[] {
   ]
 }
 
+/** 다른 사업을 골랐을 때의 색: 단계 색을 밝은 지붕색과 섞는다(건물 불투명도는 동마다 줄 수 없다). */
+const fade = (color: string, base: string, amount: number) =>
+  `#${[1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * amount + parseInt(base.slice(i, i + 2), 16) * (1 - amount)).toString(16).padStart(2, '0')).join('')}`
+
 /**
- * 건물 색. `feature-state` 의 `phase` 가 있으면 그 단계 색(계약 04 가 넣는다), 없으면 높이별 회청색.
+ * 건물 색. `feature-state` 의 `phase` 가 있으면 그 단계 색(`-dim` 은 흐린 색), 없으면 높이별 회청색.
  * 회청색은 멀리서는 진하게, 가까이서는 밝게 바뀐다.
  */
 const byPhase = (low: string, mid: string, high: string, top: string) => [
   'match', ['coalesce', ['feature-state', 'phase'], ''],
-  ...Object.entries(PHASE_COLORS).flat(),
+  ...Object.entries(PHASE_COLORS).flatMap(([key, color]) => [key, color, `${key}-dim`, fade(color, p.roofMid, 0.55)]),
   ['interpolate', ['linear'], ['get', 'h'], 6, low, 25, mid, 60, high, 120, top],
 ]
 export const BUILDING_COLOR = [
