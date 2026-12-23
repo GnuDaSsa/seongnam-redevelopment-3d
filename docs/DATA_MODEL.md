@@ -88,15 +88,15 @@ export type ProjectType =
   | 'redevelopment' | 'reconstruction' | 'street-housing' | 'small-scale' | 'management-area'
   | 'residential-environment' | 'special-zone' | 'urban-complex' | 'remodeling'
 
-/** association: 추진위·조합이 시행 · public: LH 등 지정 시행자, 신탁, 시 */
-export type Track = 'association' | 'public'
+/** association: 추진위·조합이 시행 · public: LH 등 지정 시행자, 신탁, 시 · undecided: 어느 쪽인지 자료에 없다(화면 「시행 방식 자료 없음」) */
+export type Track = 'association' | 'public' | 'undecided'
 
 /** 지도 색에 쓰는 큰 단계. 모든 유형이 같이 쓴다. */
 export type Phase = 'plan' | 'zone' | 'body' | 'approval' | 'works' | 'done'
 
 /** 상세 화면 타임라인의 칸. 유형마다 쓰는 칸이 다르다(4절). */
 export type StepId =
-  | 'plan' | 'diagnosis' | 'zone' | 'committee' | 'association' | 'developer' | 'review'
+  | 'plan' | 'diagnosis' | 'zone' | 'committee' | 'association' | 'developer' | 'council' | 'review'
   | 'project-plan' | 'management-plan' | 'relocation' | 'construction' | 'completion' | 'transfer'
 
 export type Status = 'active' | 'completed' | 'halted' | 'unknown'
@@ -302,7 +302,7 @@ export interface SourceInfo {
 }
 ```
 
-유형과 칸의 쉬운 설명 문장은 `data/curated/texts.json`(`{ types: Record<ProjectType, { name, intro }>, steps: Record<StepId, { name, plain }> }`)에 두고 그대로 `public/data/texts.json` 으로 나간다.
+유형과 칸의 쉬운 설명 문장은 `data/curated/texts.json`(`{ types: Record<ProjectType, { name, intro }>, steps: Record<StepId, { name, plain }>, stepsByType?: 유형 → 칸 → { plain } }`)에 둔다. 유형에 따라 설명이 달라야 하는 칸은 `stepsByType` 의 문장을 먼저 쓴다(도심복합의 후보지·지구 지정·계획 승인, 특별정비의 준비 단계와 시행자 지정, 관리지역, 리모델링). 이 문장들은 그대로 `public/data/texts.json` 으로 나간다.
 
 `public/data/dongs.json` 은 `{ dong, gu, point: [lon, lat], count }[]` 이고, 동 등급 사업을 모아 보여 줄 자리다. 좌표는 B 의 OSM 장소 점(`place=quarter` 등)에서 온다.
 
@@ -316,7 +316,7 @@ export interface SourceInfo {
 |---|---|---|
 | `plan` | 계획·준비 | `plan`, `diagnosis` |
 | `zone` | 구역 지정 | `zone` |
-| `body` | 추진 주체 구성 | `committee`, `association`, `developer`, `review` |
+| `body` | 추진 주체 구성 | `committee`, `association`, `developer`, `council`, `review` |
 | `approval` | 사업 인가 | `project-plan`, `management-plan` |
 | `works` | 이주·공사 | `relocation`, `construction` |
 | `done` | 준공 | `completion`, `transfer` |
@@ -331,8 +331,10 @@ export interface SourceInfo {
 | 가로주택정비 · 소규모주택정비 | association → review → project-plan → relocation → construction → completion → transfer |
 | 소규모주택정비 관리지역 | plan → zone |
 | 주거환경개선·관리 | plan → zone → project-plan → construction → completion |
-| 노후계획도시 특별정비 | plan → zone → developer → project-plan → management-plan → relocation → construction → completion → transfer |
-| 도심 공공주택 복합 | plan → zone → developer → project-plan → construction → completion |
+| 노후계획도시 특별정비 · 지정 시행 | plan → zone → developer → project-plan → management-plan → relocation → construction → completion → transfer |
+| 노후계획도시 특별정비 · 조합 | plan → zone → association → project-plan → management-plan → relocation → construction → completion → transfer |
+| 재개발·특별정비 · 방식 자료 없음 | plan → zone (그 뒤 칸은 만들지 않는다) |
+| 도심 공공주택 복합 | plan → zone → council → project-plan → construction → completion |
 | 리모델링 | association → project-plan → construction → completion |
 
 칸의 화면 이름.
@@ -344,18 +346,28 @@ export interface SourceInfo {
 | `zone` | 정비구역 지정 | 특별정비: 「특별정비구역 지정」, 관리지역: 「관리계획 승인」, 도심복합: 「복합지구 지정」 |
 | `committee` | 추진위원회 승인 | |
 | `association` | 조합설립인가 | |
-| `developer` | 사업시행자 지정 | 도심복합: 「주민대표회의 구성」 |
+| `developer` | 사업시행자 지정 | |
+| `council` | 주민대표회의 구성 | 도심복합에만 있는 칸 |
 | `review` | 건축심의 | |
-| `project-plan` | 사업시행계획인가 | 리모델링: 「사업계획승인」 |
+| `project-plan` | 사업시행계획인가 | 리모델링: 「사업계획승인」, 도심복합: 「복합사업계획 승인」 |
 | `management-plan` | 관리처분계획인가 | |
 | `relocation` | 이주·철거 | |
 | `construction` | 착공 | |
 | `completion` | 준공인가 | 리모델링: 「사용검사」 |
 | `transfer` | 이전고시 | |
 
-- 방식 고르기: 사업시행자 지정 사건이 있거나, C 의 시행자 글·G 의 사업시행자가 LH·주택공사·市 이면 `public`. 그 밖에는 `association`. 특별정비·도심복합·주거환경·관리지역은 늘 `public`.
+- 방식 고르기(2026-12-24 개정, 이슈 #5·#6). 위에서부터 먼저 맞는 것.
+  1. 도심복합·주거환경·관리지역은 늘 `public`.
+  2. 사업시행자 지정 사건이 있거나, C 의 시행자 글·G 의 사업시행자가 LH·주택공사·市 이면 `public`.
+  3. 재개발·특별정비에 추진위원회 승인이나 조합설립인가 사건이 있으면 `association`.
+  4. 재개발·특별정비의 나머지는 `undecided`. 구역 지정 뒤의 칸을 만들지 않고, 타임라인에 「어느 쪽인지 자료에 아직 없다」고 적는다. `undecided` 인데 사업 인가 뒤의 사건이 들어오면 변환이 멈춘다.
+  5. 그 밖의 유형은 `association`.
+- 특별정비를 늘 `public` 으로 두지 않는 까닭: 노후계획도시 특별법 제19조는 관계 법령에 따른 사업시행자가 시행하게 하고, 지정할 수 있는 시행자에 토지등소유자·조합을 함께 든다(시행 2026-08-04 판을 2026-12-24 에 확인). 분당 2026년 선정 5구역은 위원회 심의 사건뿐이라 방식을 모른다.
+- 특별정비 조합 방식에 추진위원회 칸을 둘지는 확인하지 못했다. 칸을 두지 않고, 추진위 사건이 나오면 방식 판정에만 쓰고 「그 밖의 일」에 보인다.
+- 주민대표회의 승인은 사업시행자 지정이 아니다(도시정비법 제47조와 제26조). 재개발·특별정비에서는 칸 없이 「그 밖의 일」에 보이고 방식 판정에도 쓰지 않는다. 도심복합에서는 공공주택 특별법 제40조의13 의 절차라 `council` 칸이다.
+- 재건축은 예정구역 단계에서도 `association` 으로 둔다. 법의 기본 시행자가 조합이고 원천에 다른 방식의 근거가 없다. 공공·신탁 방식 재건축이 자료에 나오면 사업시행자 지정 사건으로 `public` 이 된다.
 - 가로주택·소규모주택정비는 원천에 관리처분 단계가 따로 적혀 있지 않다. 「사업시행인가 및 관리처분인가」 한 줄(하대원동 119)은 두 사건으로 나누되, 이 유형에서는 둘 다 `project-plan` 칸에 넣는다. 소규모주택정비법에서 두 인가가 하나로 처리되는지는 조문으로 확인하지 못했다.
-- 도심 공공주택 복합사업의 `zone` 뒤 칸과 리모델링의 칸은 원천에 나온 사건만으로 정한 것이고, 공공주택 특별법·주택법 조문과 대조하지 않았다.
+- 도심 공공주택 복합사업의 칸 가운데 후보지·복합지구 지정·복합사업계획 승인·주민대표회의는 공공주택 특별법 제40조의7·제40조의8·제40조의13 의 이름과 맞췄다(2026-12-24). 그 뒤 칸과 리모델링의 칸은 원천에 나온 사건만으로 정한 것이고 조문과 대조하지 않았다.
 - 2024-12-03 개정으로 재건축진단은 사업시행계획인가 전까지 할 수 있고, 2025년 선정 생활권 재개발은 추진위 승인(2025)이 구역 지정(2026)보다 앞선다. 그래서 **칸의 순서는 날짜 순서가 아니다.**
 
 ### 사건 → 칸
@@ -368,7 +380,8 @@ export interface SourceInfo {
 | zone-designated, area-plan-approved | `zone` |
 | promotion-committee-approved | `committee` |
 | association-established | `association` |
-| developer-designated, residents-council-approved | `developer` |
+| developer-designated | `developer` |
+| residents-council-approved | `council`(도심복합에만 있는 칸. 다른 유형에서는 「그 밖의 일」) |
 | project-plan-approved | `project-plan` |
 | management-plan-approved | `management-plan`(가로주택·소규모주택정비는 `project-plan`) |
 | relocation-started, relocation-completed, demolition-permitted, demolition-started, demolition-completed, demolition-reported | `relocation` |
@@ -529,7 +542,7 @@ export interface SourceInfo {
 | done | 9 | 9 |
 | 단계 자료 없음 | 0 | 0 |
 
-현재 칸별(70건): plan 13, diagnosis 4, zone 3, committee 5, association 2, developer 8, review 3, project-plan 14, management-plan 1, relocation 3, construction 5, completion 4, transfer 5, 없음 0.
+현재 칸별(70건): plan 13, diagnosis 4, zone 3, committee 5, association 2, developer 7, council 1, review 3, project-plan 14, management-plan 1, relocation 3, construction 5, completion 4, transfer 5, 없음 0.
 
 타임라인의 「기본계획 반영」 날짜는 기본계획 고시(변경 포함) 사건을 먼저 쓴다. 정비계획 입안 요청은 그 밖의 일이다.
 
@@ -640,7 +653,7 @@ export interface SourceInfo {
 | `c-385989` | 단대 생활권 | redevelopment | association | 수정구 단대동 | committee | body | point | street | 논골로47번길 |
 | `c-385988` | 태평2·4 생활권 | redevelopment | association | 수정구 태평동 | committee | body | point | lot-near | 태평동 1180 |
 | `c-385974` | 수진2 생활권 | redevelopment | association | 수정구 수진동 | committee | body | point | lot-near | 수진동 3603 |
-| `c-385971` | 금광2 도심복합 | urban-complex | public | 중원구 금광동 | developer | body | dong | dong | – |
+| `c-385971` | 금광2 도심복합 | urban-complex | public | 중원구 금광동 | council | body | dong | dong | – |
 | `c-27033` | 신흥1 | redevelopment | public | 수정구 신흥동 | project-plan | approval | point | lot | 신흥동 4900 (G) |
 | `c-27032` | 신흥2 | redevelopment | public | 수정구 신흥동 | completion | done | point | buildings | 이름 「산성자이푸르지오」 동 |
 | `c-27031` | 신흥3 | redevelopment | public | 수정구 신흥동 | developer | body | point | lot-near | 신흥동 2890 (G) |
@@ -686,11 +699,11 @@ export interface SourceInfo {
 | `c-13074` | 31구역 샛별마을·분당동5 | special-zone | public | 분당구 분당동 | developer | body | outline | complex-group | way 472294301, 472309885, 478603024, 478610799, 986882702 |
 | `c-13073` | 은행동 현대 | reconstruction | association | 중원구 은행동 | diagnosis | plan | outline | complex | way 238973943 |
 | `c-13072` | 하대원동 119 | small-scale | association | 중원구 하대원동 | transfer | done | point | lot | 하대원동 119 |
-| `n-bd17` | 17구역 이매촌1 | special-zone | public | 분당구 이매동 | plan | plan | point | lot | 이매동 100 (구성 추정) |
-| `n-bd22` | 22구역 시범단지1 | special-zone | public | 분당구 서현동 | plan | plan | point | lot | 서현동 91 (구성 추정) |
-| `n-bd33` | 33구역 파크타운 | special-zone | public | 분당구 수내동 | plan | plan | point | complex-center | way 476875401, 476884854, 476887056, 476909667, 1376904946, 1376904947 |
-| `n-bd34` | 34구역 푸른마을 | special-zone | public | 분당구 수내동 | plan | plan | point | complex-center | way 476925344, 476931356, 477264788, 478583024 |
-| `n-bd38` | 38구역 한솔마을2 | special-zone | public | 분당구 정자동 | plan | plan | point | lot | 정자동 110 (구성 추정) |
+| `n-bd17` | 17구역 이매촌1 | special-zone | undecided | 분당구 이매동 | plan | plan | point | lot | 이매동 100 (구성 추정) |
+| `n-bd22` | 22구역 시범단지1 | special-zone | undecided | 분당구 서현동 | plan | plan | point | lot | 서현동 91 (구성 추정) |
+| `n-bd33` | 33구역 파크타운 | special-zone | undecided | 분당구 수내동 | plan | plan | point | complex-center | way 476875401, 476884854, 476887056, 476909667, 1376904946, 1376904947 |
+| `n-bd34` | 34구역 푸른마을 | special-zone | undecided | 분당구 수내동 | plan | plan | point | complex-center | way 476925344, 476931356, 477264788, 478583024 |
+| `n-bd38` | 38구역 한솔마을2 | special-zone | undecided | 분당구 정자동 | plan | plan | point | lot | 정자동 110 (구성 추정) |
 | `r-hansol5` | 한솔마을5단지 | remodeling | association | 분당구 정자동 | project-plan | approval | outline | complex | way 468719744 |
 | `r-mujigae4` | 무지개마을4단지 | remodeling | association | 분당구 구미동 | construction | works | outline | complex | way 469428744 |
 | `r-neuti3` | 느티마을3단지 | remodeling | association | 분당구 정자동 | construction | works | point | lot | 정자동 88 (R) |
@@ -770,8 +783,10 @@ export interface SourceInfo {
 | `law-urban-renewal` | law | 도시 및 주거환경정비법 | 현행 시행 2026-07-01 | 유형 규칙: 재개발 19 + 재건축 15 + 주거환경 2 = 36 |
 | `law-old-town` | law | 노후계획도시 정비 및 지원에 관한 특별법 | 현행 시행 2026-08-04 | 유형 규칙: 특별정비 9 |
 | `law-small-scale` | law | 빈집 및 소규모주택 정비에 관한 특례법 | 현행 시행 2026-07-01 | 유형 규칙: 가로주택 14 + 소규모 1 + 관리지역 2 = 17 |
-| `ordinance-seongnam` | ordinance | 성남시 도시 및 주거환경정비에 관한 조례 | 현행 시행 2026-09-28 | 연결 없음(노후·불량 건축물 기간 표를 보여 준다) |
-| `plan-2030` | plan | 2030 성남시 도시·주거환경정비기본계획 | 2019-05-27 고시, 2024-08-19 변경 | 이력에 「2030」이 적힌 10건(confirmed) |
+| `law-public-housing` | law | 공공주택 특별법 | 현행 시행 2026-09-08 | 유형 규칙: 도심복합 1 |
+| `law-housing` | law | 주택법 | 현행 판의 시행일을 확인하면 그 값, 못 하면 `not-collected` | 유형 규칙: 리모델링 7 |
+| `ordinance-seongnam` | ordinance | 성남시 도시 및 주거환경정비에 관한 조례 | 현행 시행 2026-09-28 | 유형 규칙: 재개발 19 + 재건축 15 + 주거환경 2 = 36(노후·불량 건축물 기간 표를 보여 준다) |
+| `plan-2030` | plan | 2030 성남시 도시·주거환경정비기본계획 | 2019-05-27 고시, 2024-08-19 변경 | 사건에 `planRef: '2030'` 이 있는 17건(confirmed). 시청 이력 10 + 경기도 자료의 예정구역 7 |
 | `plan-2035-old-town` | plan | 2035 성남시 노후계획도시정비기본계획 | 2025-06-09 고시 | 지정된 4건(confirmed) + 2026년 선정 5건(review) |
 | `program-lead-district` | program | 분당 선도지구 | 2024-11-28 선정 | 4건(confirmed) |
 | `program-life-zone` | program | 생활권계획 정비사업 | 2024-08-19(2030 계획 변경) | 생활권 5건 + 은행동 현대(이력에 「생활권계획 대상구역 포함」) = 6건(confirmed) |
@@ -779,8 +794,9 @@ export interface SourceInfo {
 | `program-remodeling-support` | program | 성남시 리모델링 공공지원 | 날짜 `not-collected` | 7건(confirmed, source-list) |
 | `program-urban-complex` | program | 도심 공공주택 복합사업 | 날짜 `not-collected` | 1건(confirmed) |
 
-- 11개. 연결은 유형 규칙 62 + 그 밖 39 = **101개**(10 + 9 + 4 + 6 + 2 + 7 + 1 = 39).
-- `plan-2030` 의 10건: c-385991, c-385990, c-385989, c-385988, c-385974, c-27033, c-27031, c-27030, c-27029, c-27002.
+- 13개(법 5, 조례 1, 계획 2, 사업 방식 5). 연결은 유형 규칙 106(36 + 9 + 17 + 1 + 7 + 조례 36) + 그 밖 46(17 + 9 + 4 + 6 + 2 + 7 + 1) = **152개**.
+- `plan-2030` 의 17건: c-385991, c-385990, c-385989, c-385988, c-385974, c-27033, c-27031, c-27030, c-27029, c-27002(source C), g-seonkyung2, g-cheonggu, g-ilseong, g-hwangsong, g-doosan, g-hanshin, g-nongol(source G). 계획 연결은 사건의 원천을 가리지 않고 `planRef` 로 잇고, 연결의 `source` 는 그 사건의 원천이다.
+- 새로 싣는 조문은 국가법령정보센터에서 시행일과 조문을 직접 본 것만이다. 2026-12-24 에 본 것: 노후계획도시 특별법 제18조의2·제19조, 도시정비법 제26조·제47조, 공공주택 특별법 제40조의7·제40조의8·제40조의13, 주택법 제11조·제66조·제68조(본문은 2027-03-09 시행 예정 판으로 봤다), 성남시 조례 제1조·제3조·제5조·제37조·제38조.
 - 국가 주택공급 대책(더주택이 다루는 9·7, 1·29, 8·13 대책)과 성남 사업의 연결은 v1 에 넣지 않는다. 우리 원천에 근거가 없고, 더주택의 연결값을 옮기면 안 된다.
 - 도시·주거환경정비 「2035」 기본계획은 고시를 확인하지 못했으므로 싣지 않는다.
 - 조례의 노후·불량 건축물 기간 표는 조사 문서의 표를 그대로 옮기고, 「기간이 지났다고 재건축이 정해지는 것은 아닙니다」를 표 바로 위에 둔다.
@@ -792,14 +808,14 @@ export interface SourceInfo {
   "projects": { "total": 70, "fromCity": 51, "extra": 19 },
   "byType": { "redevelopment": 19, "reconstruction": 15, "street-housing": 14, "special-zone": 9, "remodeling": 7, "management-area": 2, "residential-environment": 2, "small-scale": 1, "urban-complex": 1 },
   "byGu": { "수정구": 22, "중원구": 32, "분당구": 16 },
-  "byTrack": { "association": 46, "public": 24 },
+  "byTrack": { "association": 46, "public": 19, "undecided": 5 },
   "byGrade": { "outline": 19, "point": 48, "dong": 3, "none": 0 },
   "byPhase": { "plan": 17, "zone": 3, "body": 18, "approval": 15, "works": 8, "done": 9, "unknown": 0 },
   "cityEvents": { "lines": 395, "skipped": 3, "split": 4, "deduped": 5, "events": 391 },
   "dongs": 3,
   "shapes": 31,
-  "policies": 11,
-  "policyLinks": 101,
+  "policies": 13,
+  "policyLinks": 152,
   "sourceRows": { "C": 71, "M": 11, "G": 39, "A": 433, "R": 4708 }
 }
 ```
@@ -813,5 +829,8 @@ export interface SourceInfo {
 - 상대원2의 2026-12-12 임시총회 결과와 시공자. C 에 기록이 없어 싣지 않는다.
 - 하대원동 119 가 소규모재건축인지 가로주택인지. 원천은 「소규모주택정비」라고만 적는다.
 - N2 의 세대수가 계획인지 기존인지.
+- 분당 2026년 선정 5구역의 시행 방식. 조합인지 지정 시행인지 공식 자료에 아직 없다.
+- 주택법 현행 판의 시행일. 국가법령정보센터 첫 화면은 2026-09-08 로 적지만 본문은 2027-03-09 시행 예정 판이 걸려 있었다.
+- 노후계획도시 특별법·공공주택 특별법·주택법의 시행령. 동의 비율과 절차의 세부는 보지 않았다.
 - 특별정비구역에 어느 단지가 들어가는지. 양지마을·샛별마을은 마을 이름과 면적으로만 이었다.
 - B 건물 자료의 원 추출일과 판본.

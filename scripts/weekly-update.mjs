@@ -28,10 +28,10 @@ const DRY = process.argv.includes('--dry-run')
 const today = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date())
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-/** 공개되는 모든 글이 지나는 거름: 로컬 절대 경로, 전화번호, 전자우편 */
+/** 공개되는 모든 글이 지나는 거름: 로컬 절대 경로, 전화번호, 전자우편. 웹 주소 안의 같은 글자(/tmp 등)는 두려고 앞 글자를 본다. */
 function publicText(text) {
   const own = [REPO, HOME_DIR, MAIN, tmpdir(), homedir()].flatMap((p) => [p, existsSync(p) ? realpathSync(p) : p]).sort((a, b) => b.length - a.length)
-  return own.reduce((s, p) => s.replace(new RegExp(`${escape(p.replace(/\/$/, ''))}[^\\s)'"\`]*`, 'g'), '<경로>'), text)
+  return own.reduce((s, p) => s.replace(new RegExp(`(?<![\\w.-])${escape(p.replace(/\/$/, ''))}[^\\s)'"\`]*`, 'g'), '<경로>'), text)
     .replace(/file:\/\/\S+/g, '<경로>')
     .replace(/(?<![\w.:/-])\/(?:Users|home|private|var|tmp|opt|Volumes|usr)\/[^\s)'"`]*/g, '<경로>')
     .replace(/(?<![\d.])(?:\(?0\d{1,2}\)?[-.) ]{0,2}\d{3,4}[-. ]\d{4}|\d{2,4}-\d{3,4}-\d{4}|1[5-9]\d{2}-\d{4})(?!\d)/g, '<번호>')

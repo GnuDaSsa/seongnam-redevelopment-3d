@@ -14,6 +14,9 @@
 | 3 | [04 지도 표현](04-map-layers.md) | sonnet | 01, 03 | 05 |
 | 3 | [05 패널](05-panels.md) | sonnet | 01, 03 | 04 |
 | 4 | [06 검사 하네스](06-verify-harness.md) | sonnet | 04, 05 | 없음 |
+| 5 | [07 자료 갱신](07-data-update.md) | sonnet | 06 | 없음 |
+| 6 | [08 검토 r1 반영](08-review-r1.md) A 자료·모형 | sonnet | 07 | 없음 |
+| 6 | 08 B 화면 · C 검사 | sonnet | 08 A | 서로 |
 
 ```
 01 ─┐
