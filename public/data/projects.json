@@ -2239,7 +2239,7 @@
       "precision": "month"
      },
      "party": "대우건설",
-     "source": "N2",
+     "source": "N3",
      "grade": "bulletin"
     }
    ],
@@ -2255,7 +2255,7 @@
       "precision": "month"
      },
      "party": "대우건설",
-     "source": "N2",
+     "source": "N3",
      "grade": "bulletin"
     },
     "steps": [
@@ -2338,7 +2338,7 @@
      "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
     },
     {
-     "source": "N2",
+     "source": "N3",
      "url": "https://snvision.seongnam.go.kr/sub_read.html?uid=22380"
     }
    ],

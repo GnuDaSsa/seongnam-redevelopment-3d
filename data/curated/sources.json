@@ -85,7 +85,7 @@
   },
   {
     "id": "N2",
-    "title": "비전성남 기사",
+    "title": "비전성남 기사(분당 2026년 선정 구역)",
     "provider": "비전성남 (성남시)",
     "url": "https://snvision.seongnam.go.kr/23849",
     "retrieved": "2026-12-23",
@@ -94,6 +94,18 @@
     "grade": "bulletin",
     "inRepo": "facts-only",
     "rows": 5
+  },
+  {
+    "id": "N3",
+    "title": "비전성남 기사(신흥3 시공자 선정)",
+    "provider": "비전성남 (성남시)",
+    "url": "https://snvision.seongnam.go.kr/sub_read.html?uid=22380",
+    "retrieved": "2026-12-23",
+    "asOf": "2026-02-24",
+    "license": "기사는 옮겨 싣지 않고 사실만 적었습니다",
+    "grade": "bulletin",
+    "inRepo": "facts-only",
+    "rows": 1
   },
   {
     "id": "L",

@@ -11,7 +11,8 @@
 | R | 공동주택 단지 식별정보(기본) | 한국부동산원 | 2026-08-31 | 2026-12-23 | 4708 | 지번→단지 이름·도로명주소·사용승인일 | 커밋 |
 | O | OpenStreetMap | OpenStreetMap 기여자 | 2026-12-23 | 2026-12-23 | 3837 | 단지 윤곽(참고), 건물 위치 | 커밋(ODbL) |
 | RM | 성남시 리모델링 공공지원 사업 표 | 성남시청 | 2026-12-23 열람 | 2026-12-23 | 7 | 리모델링 7단지 | 사실값만 `data/curated/extra-projects.json` |
-| N2 | 비전성남 기사(2026-12-15, 2026-02-24) | 비전성남(성남시) | 2026-12-15 | 2026-12-23 | 5 | 분당 2026년 선정 5구역, 신흥3 시공자 선정 | 사실값만 `data/curated/extra-projects.json` |
+| N2 | 비전성남 기사(2026-12-15) | 비전성남(성남시) | 2026-12-15 | 2026-12-23 | 5 | 분당 2026년 선정 5구역 | 사실값만 `data/curated/extra-projects.json` |
+| N3 | 비전성남 기사(2026-02-24) | 비전성남(성남시) | 2026-02-24 | 2026-12-23 | 1 | 신흥3 시공자 선정 | 사실값만 `data/curated/added-events.json` |
 | L | 국가법령정보센터 | 국가법령정보센터 | 2026-12-23 열람 | 2026-12-23 | 7 | 제도 화면 | 사실 요약만 `data/curated/policies.json` |
 | B | 바탕 지도(건물·도로·지형) | OpenStreetMap 기여자 · Overture Maps · East Asian Buildings · AWS Terrain Tiles | 건물 2026-12-23, 나머지 기록 없음 | 건물 2026-12-23 | 43170 | 바탕 지도, 동 표지점, 도로 이름 | 커밋 |
 | J | 지번 좌표 | 소상공인시장진흥공단 · 성남시 · 행정안전부 | 자료마다 다름(SOURCE.md) | 2026-12-23 | – | 지번을 점으로 옮기는 근거 | 커밋 |
@@ -45,4 +46,4 @@
 3. 건수가 바뀌면 까닭을 `docs/decisions.md` 에 적은 뒤 `qa/baseline.json` 과 기대값을 고친다.
 4. `npm run verify` 를 통과시킨다.
 
-다른 원천(M·G·A·R·O·L·N2·B·J)은 손으로 받는다. `data/source/<원천>/` 에 새로 받아 `SOURCE.md` 와 `sources.json` 의 날짜를 고치고 `data:normalize` → `data:build` → (바탕 지도를 바꿨으면 `map:build`) → `font:build`.
+다른 원천(M·G·A·R·O·L·N2·N3·B·J)은 손으로 받는다. `data/source/<원천>/` 에 새로 받아 `SOURCE.md` 와 `sources.json` 의 날짜를 고치고 `data:normalize` → `data:build` → (바탕 지도를 바꿨으면 `map:build`) → `font:build`.

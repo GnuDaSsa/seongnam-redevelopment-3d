@@ -98,3 +98,26 @@ describe('주민대표회의와 시행 방식', () => {
     expect(() => assertTrackKnown('x', 'special-zone', 'undecided', [ev('zone-designated', '2026-01-01')])).not.toThrow()
   })
 })
+
+describe('해제·취소 뒤의 단계', () => {
+  const base = [ev('zone-designated', '2020-01-01'), ev('developer-designated', '2021-01-01')]
+  it('시행자 지정 취소: 앞의 지정은 근거가 아니고 멈춤도 아니다', () => {
+    const s = stageOf('redevelopment', [...base, ev('designation-cancelled', '2022-01-01')], AS_OF)
+    expect([s.step, s.track, s.status]).toEqual(['zone', 'undecided', 'active'])
+  })
+  it('취소 뒤 재지정', () => {
+    const s = stageOf('redevelopment', [...base, ev('designation-cancelled', '2022-01-01'), ev('developer-designated', '2023-01-01')], AS_OF)
+    expect(s.step).toBe('developer')
+    expect(s.steps.find((x) => x.id === 'developer')?.date?.value).toBe('2023-01-01')
+  })
+  it('구역 해제는 멈춤, 재지정하면 다시 진행', () => {
+    const cancelled = [ev('zone-designated', '2020-01-01'), ev('zone-cancelled', '2022-01-01')]
+    expect(stageOf('redevelopment', cancelled, AS_OF).status).toBe('halted')
+    expect(stageOf('redevelopment', [...cancelled, ev('zone-designated', '2023-01-01')], AS_OF).status).toBe('active')
+  })
+  it('공공·신탁 방식 재건축에는 시행자 칸이 있다', () => {
+    const s = stageOf('reconstruction', [ev('zone-designated', '2020-01-01'), ev('developer-designated', '2021-01-01')], AS_OF)
+    expect([s.track, s.step]).toEqual(['public', 'developer'])
+    expect(s.steps.map((x) => x.id)).toEqual(['plan', 'diagnosis', 'zone', 'developer', 'project-plan', 'management-plan', 'relocation', 'construction', 'completion', 'transfer'])
+  })
+})

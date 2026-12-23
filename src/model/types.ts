@@ -17,7 +17,7 @@ export type StepId =
 
 export type Status = 'active' | 'completed' | 'halted' | 'unknown'
 
-export type SourceId = 'C' | 'M' | 'G' | 'A' | 'R' | 'O' | 'RM' | 'N2' | 'L' | 'B' | 'J'
+export type SourceId = 'C' | 'M' | 'G' | 'A' | 'R' | 'O' | 'RM' | 'N2' | 'N3' | 'L' | 'B' | 'J'
 
 /** page: 기관 공식 페이지에 적힌 값 · dataset: 기관 공개 데이터 · bulletin: 시 소식지 · openmap: 공개 지도 */
 export type EvidenceGrade = 'page' | 'dataset' | 'bulletin' | 'openmap'

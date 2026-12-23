@@ -19,7 +19,7 @@ const SOURCES = 'data/curated/sources.json'
 const NEEDED = ['data/source/gg-general-redevelopment/seongnam.csv', 'data/source/molit-integrated/seongnam.csv']
 /** 반영 전에 남기고, 실패하면 되돌리는 것 */
 const KEPT = [C_FILE, C_NOTE, EXTRA, SOURCES, 'data/normalized/projects.json', 'public/data', 'src/assets/pretendard-subset.woff2']
-/** 다른 원천을 다시 볼 간격(일). 원천의 공표 주기를 확인한 값이 아니라 여기서 정한 값이다. */
+/** 다른 원천을 다시 볼 간격(일). N3 은 지난 기사 한 건이라 다시 보지 않는다. 원천의 공표 주기를 확인한 값이 아니라 여기서 정한 값이다. */
 const CYCLE: Record<string, number> = { M: 120, G: 120, A: 180, R: 180, O: 180, L: 90, N2: 30, B: 365, J: 180 }
 
 type Extra = { checkedOn: string; projects: (RemodelProject & { source: string; checkedOn?: string })[] }
@@ -113,11 +113,11 @@ async function main(): Promise<number> {
   const prevAsOf = sources.find((s) => s.id === 'C')!.retrieved
   const extra = readJson<Extra>(EXTRA)
   const normal = readJson<NormalFile>('data/normalized/projects.json').projects
-  const added = readJson<{ events: { projectId: string; kind: ProjectEvent['kind']; date: string }[] }>('data/curated/added-events.json').events
+  const added = readJson<{ events: { projectId: string; kind: ProjectEvent['kind']; date: string; source: ProjectEvent['source'] }[] }>('data/curated/added-events.json').events
   const known = new Map<string, Known>(loadOverrides().filter((o) => o.id.startsWith('c-')).map((o) => [o.id, {
     type: o.type,
     publicDeveloper: normal.find((p) => p.id === o.id)?.publicDeveloper ?? false,
-    added: added.filter((a) => a.projectId === o.id).map((a) => ({ kind: a.kind, date: { value: a.date, precision: a.date.length === 4 ? 'year' : a.date.length === 7 ? 'month' : 'day' }, source: 'N2', grade: 'bulletin' })),
+    added: added.filter((a) => a.projectId === o.id).map((a) => ({ kind: a.kind, date: { value: a.date, precision: a.date.length === 4 ? 'year' : a.date.length === 7 ? 'month' : 'day' }, source: a.source, grade: 'bulletin' })),
   }]))
   const prev = readJson<CityRow[]>(C_FILE)
   const result = compare({

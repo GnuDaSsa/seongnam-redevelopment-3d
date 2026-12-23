@@ -15,8 +15,15 @@ export const PHASES: readonly Phase[] = ['plan', 'zone', 'body', 'approval', 'wo
 
 const ALWAYS_PUBLIC: ReadonlySet<ProjectType> = new Set<ProjectType>(['urban-complex', 'residential-environment', 'management-area'])
 
+/** 지정 취소 뒤에 다시 지정한 일이 없으면 앞의 지정은 근거가 아니다. 타임라인의 사건 목록에는 그대로 남는다. */
+function withoutRevoked(events: readonly ProjectEvent[]): readonly ProjectEvent[] {
+  const until = events.filter((e) => e.kind === 'designation-cancelled' && !e.planned).map(eventDay).sort().at(-1)
+  return until === undefined ? events : events.filter((e) => e.kind !== 'developer-designated' || eventDay(e) > until)
+}
+
 /** 방식 고르기(DATA_MODEL 4절). publicDeveloper: 원천의 시행자 글이 LH·주택공사·市 */
-export function trackOf(type: ProjectType, events: readonly ProjectEvent[], publicDeveloper: boolean): Track {
+export function trackOf(type: ProjectType, all: readonly ProjectEvent[], publicDeveloper: boolean): Track {
+  const events = withoutRevoked(all)
   if (ALWAYS_PUBLIC.has(type) || publicDeveloper || events.some((e) => e.kind === 'developer-designated')) return 'public'
   if (type !== 'redevelopment' && type !== 'special-zone') return 'association'
   return events.some((e) => e.kind === 'promotion-committee-approved' || e.kind === 'association-established') ? 'association' : 'undecided'
@@ -32,7 +39,9 @@ export function stepsFor(type: ProjectType, track: Track): StepId[] {
         ? ['plan', 'zone', 'developer', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
         : ['plan', 'zone', 'committee', 'association', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
     case 'reconstruction':
-      return ['plan', 'diagnosis', 'zone', 'committee', 'association', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
+      return track === 'public'
+        ? ['plan', 'diagnosis', 'zone', 'developer', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
+        : ['plan', 'diagnosis', 'zone', 'committee', 'association', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
     case 'street-housing':
     case 'small-scale':
       return ['association', 'review', 'project-plan', ...AFTER_APPROVAL]
@@ -97,7 +106,7 @@ export function stageOf(type: ProjectType, events: readonly ProjectEvent[], asOf
 
   const byStep = new Map<StepId, ProjectEvent[]>()
   const changes = new Map<StepId, number>()
-  for (const event of past) {
+  for (const event of withoutRevoked(past)) {
     const step = stepOf(event, type)
     if (!step || !order.includes(step)) continue
     if (event.change) changes.set(step, (changes.get(step) ?? 0) + 1)
@@ -108,7 +117,8 @@ export function stageOf(type: ProjectType, events: readonly ProjectEvent[], asOf
   const step = at < 0 ? null : order[at]
 
   // 멈춤 뒤에 다시 지정한 일이 없을 때만 halted
-  const stop = past.map((e) => e.kind === 'zone-cancelled' || e.kind === 'designation-cancelled').lastIndexOf(true)
+  // 시행자 지정 취소는 사업이 멈췄다는 뜻이 아니다. 구역 해제만 멈춤이다.
+  const stop = past.map((e) => e.kind === 'zone-cancelled').lastIndexOf(true)
   const halted = stop >= 0 && !past.slice(stop + 1).some((e) => e.kind === 'zone-designated' || e.kind === 'developer-designated')
 
   const diagnosis = [...past].reverse().find((e) => (e.kind === 'preliminary-survey' || e.kind === 'safety-diagnosis') && e.result)?.result as DiagnosisResult | undefined

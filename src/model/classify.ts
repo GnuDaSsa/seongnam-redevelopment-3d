@@ -74,14 +74,36 @@ const RULES: readonly (readonly [RegExp, EventKind, boolean?])[] = [
   [/기본계획|정비예정구역|생활권계획/, 'basic-plan'],
 ]
 
+/** 지정·인가의 뜻을 뒤집는 말. 「지정지역」「예정지구」의 「정지」는 넣지 않는다. */
+const REVERSAL = /해제|취소|실효|철회|반려|무효|부결|해지|폐지|중단|중지|보류|유예|불가|불승인|불인가|미승인|기각|각하|연기|포기|해산|불수용|반송|무산|부동의|미통과|(효력|인가|지정|사업|집행)정지|정지(결정|처분|가처분)/
+/** 해제·지정 취소 뒤에 올 수 있는 말. 그 밖의 말(신청, 요청, 공람 …)이 이어지면 결정된 일로 읽지 않는다. */
+const DECIDED = '(결정)?(및지형도면)?(고시)?(?=$|[(（※,.:\\]」』)）])'
+const ZONE_CANCELLED = new RegExp(`(정비구역|복합지구)(지정)?해제${DECIDED}`)
+const DESIGNATION_CANCELLED = new RegExp(`시행자(\\([^)]*\\))?지정(\\([^)]*\\))?취소${DECIDED}`)
+/** 해제·취소 줄이라도 결정되지 않았거나 일부인 것 */
+const UNDECIDED = /일부|예정|반려|철회|무효|부결|보류|신청|요청/
+
+/** 뒤집는 말이 든 줄. 확실한 두 가지만 읽고 나머지는 모르는 문구(other)로 둔다. 뒤집는 말이 없으면 null. */
+function reversalOf(tight: string): EventKind | null {
+  if (!REVERSAL.test(tight)) return null
+  if (/시공[자사].*계약해지/.test(tight) && !REVERSAL.test(tight.replace('계약해지', ''))) return 'contractor-terminated'
+  if (UNDECIDED.test(tight)) return 'other'
+  if (ZONE_CANCELLED.test(tight)) return 'zone-cancelled'
+  if (DESIGNATION_CANCELLED.test(tight)) return 'designation-cancelled'
+  return 'other'
+}
+
 export function kindOf(text: string): EventKind {
   const tight = text.replace(/\s+/g, '')
+  const reversed = reversalOf(tight)
+  if (reversed) return reversed
   return RULES.find(([re, , ignoreSpace]) => re.test(ignoreSpace ? tight : text))?.[1] ?? 'other'
 }
 
 /** 5.2: 한 줄에 두 사건이 적힌 모양 */
 export function kindsOf(text: string): EventKind[] {
   const tight = text.replace(/\s+/g, '')
+  if (reversalOf(tight)) return [kindOf(text)]
   if (/사업시행인가및관리처분인가/.test(tight)) return ['project-plan-approved', 'management-plan-approved']
   if (/정비계획변경및사업시행인가/.test(tight)) return ['zone-designated', 'project-plan-approved']
   if (/(공람|주민설명회|의견청취).*위원회.*심의/.test(tight)) return ['public-review', 'committee-review']

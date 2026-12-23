@@ -103,3 +103,20 @@ describe('이력 전체', () => {
     expect(r.result).toBe('maintain')
   })
 })
+
+describe('해제·취소', () => {
+  it.each([
+    ['정비구역 해제 고시', 'zone-cancelled'], ['정비구역 지정 해제', 'zone-cancelled'], ['특별정비구역 해제', 'zone-cancelled'],
+    ['정비구역 지정 해제 및 지형도면 고시', 'zone-cancelled'], ['도심 공공주택 복합지구 지정 해제(국토교통부)', 'zone-cancelled'],
+    ['사업시행자 지정 취소 고시', 'designation-cancelled'], ['시행자 지정 취소', 'designation-cancelled'], ['사업시행자(LH공사) 지정 취소', 'designation-cancelled'],
+    ['시공사 계약 해지', 'contractor-terminated'],
+  ])('%s', (text, kind) => expect(kindsOf(text)).toEqual([kind]))
+
+  it.each([
+    '조합설립인가 취소', '추진위원회 승인 취소', '사업시행계획인가 실효', '정비구역 일부 해제', '정비예정구역 해제', '정비구역 해제 신청 반려',
+    '정비구역 해제 요청', '정비구역 해제 주민공람', '정비구역 지정 취소', '시공자 선정 취소', '조합설립 인가 무효 판결', '사업시행인가 신청 반려',
+    '정비계획 입안요청 철회', '도시계획위원회 심의 부결', '심의 미통과', '조합설립인가 효력 정지', '관리처분계획인가 보류', '시공사 계약 해지 취소',
+  ])('%s 는 모르는 문구', (text) => expect(kindsOf(text)).toEqual(['other']))
+
+  it('「지정지역」의 글자는 정지가 아니다', () => expect(kindOf('택지개발 예정지구 지정')).toBe('other'))
+})
