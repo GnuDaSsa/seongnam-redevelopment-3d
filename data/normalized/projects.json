@@ -8004,14 +8004,7 @@
     "state": "known",
     "value": 249.9,
     "source": "C",
-    "asOf": "2026-12-23",
-    "alternates": [
-     {
-      "value": 30.96,
-      "source": "C",
-      "asOf": "2026-12-23"
-     }
-    ]
+    "asOf": "2026-12-23"
    },
    "developerKind": {
     "state": "known",

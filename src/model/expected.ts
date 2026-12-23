@@ -6,7 +6,7 @@ export const EXPECTED: readonly (readonly [string, string, string, string, strin
   ['c-385989', 'committee', 'body', 'point', 'street'],
   ['c-385988', 'committee', 'body', 'point', 'lot-near'],
   ['c-385974', 'committee', 'body', 'point', 'lot-near'],
-  ['c-385971', 'developer', 'body', 'dong', 'dong'],
+  ['c-385971', 'council', 'body', 'dong', 'dong'],
   ['c-27033', 'project-plan', 'approval', 'point', 'lot'],
   ['c-27032', 'completion', 'done', 'point', 'buildings'],
   ['c-27031', 'developer', 'body', 'point', 'lot-near'],

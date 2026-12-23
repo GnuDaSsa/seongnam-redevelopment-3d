@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { stageOf } from './stage.ts'
+import { assertTrackKnown, stageOf } from './stage.ts'
 import type { EventKind, ProjectEvent } from './types.ts'
 
 const ev = (kind: EventKind, value: string, more: Partial<ProjectEvent> = {}): ProjectEvent => ({ kind, date: { value, precision: 'day' }, source: 'C', grade: 'page', ...more })
@@ -17,7 +17,7 @@ describe('현재 단계', () => {
   })
 
   it('변경 고시와 예정일은 단계를 올리지 않는다', () => {
-    const s = stageOf('redevelopment', [
+    const s = stageOf('reconstruction', [
       ev('zone-designated', '2020-01-01'),
       ev('project-plan-approved', '2021-01-01', { change: 'major' }),
       ev('construction-started', '2027-01-01'),
@@ -40,7 +40,7 @@ describe('현재 단계', () => {
   })
 
   it('부분 준공은 착공에 머문다', () => {
-    const s = stageOf('redevelopment', [ev('construction-started', '2020-01-01'), ev('partial-completion', '2024-01-01')], AS_OF)
+    const s = stageOf('reconstruction', [ev('construction-started', '2020-01-01'), ev('partial-completion', '2024-01-01')], AS_OF)
     expect(s.step).toBe('construction')
     expect(s.status).toBe('active')
   })
@@ -59,5 +59,42 @@ describe('현재 단계', () => {
 
   it('가로주택의 관리처분은 사업시행 칸', () => {
     expect(stageOf('street-housing', [ev('management-plan-approved', '2020-01-01')], AS_OF).step).toBe('project-plan')
+  })
+})
+
+describe('주민대표회의와 시행 방식', () => {
+  it('공공 재개발의 시행자 칸 날짜는 지정일', () => {
+    const s = stageOf('redevelopment', [ev('zone-designated', '2020-01-01'), ev('residents-council-approved', '2021-01-01'), ev('developer-designated', '2024-04-29')], AS_OF)
+    expect(s.steps.find((x) => x.id === 'developer')?.date?.value).toBe('2024-04-29')
+    expect(s.steps.some((x) => x.id === 'council')).toBe(false)
+  })
+
+  it('재개발에 주민대표회의만 있으면 구역 지정에 머물고 방식을 모른다', () => {
+    const s = stageOf('redevelopment', [ev('zone-designated', '2020-01-01'), ev('residents-council-approved', '2021-01-01')], AS_OF)
+    expect([s.step, s.track]).toEqual(['zone', 'undecided'])
+  })
+
+  it('도심복합은 주민대표회의 칸', () => {
+    const s = stageOf('urban-complex', [ev('zone-designated', '2024-01-01'), ev('residents-council-approved', '2026-01-01')], AS_OF)
+    expect([s.step, s.phase]).toEqual(['council', 'body'])
+  })
+
+  it('특별정비에 심의만 있으면 방식을 모르고 칸은 둘', () => {
+    const s = stageOf('special-zone', [ev('committee-review', '2026-01-01')], AS_OF)
+    expect(s.track).toBe('undecided')
+    expect(s.steps.map((x) => x.id)).toEqual(['plan', 'zone'])
+  })
+
+  it('특별정비의 조합 방식에는 시행자 칸이 없다', () => {
+    const s = stageOf('special-zone', [ev('association-established', '2026-01-01')], AS_OF)
+    expect(s.track).toBe('association')
+    expect(s.steps.map((x) => x.id)).toContain('association')
+    expect(s.steps.map((x) => x.id)).not.toContain('developer')
+  })
+
+  it('방식을 모르는데 인가 뒤 사건이 있으면 멈춘다', () => {
+    const events = [ev('project-plan-approved', '2026-01-01')]
+    expect(() => assertTrackKnown('x', 'special-zone', stageOf('special-zone', events, AS_OF).track, events)).toThrow('방식을 모르는데')
+    expect(() => assertTrackKnown('x', 'special-zone', 'undecided', [ev('zone-designated', '2026-01-01')])).not.toThrow()
   })
 })

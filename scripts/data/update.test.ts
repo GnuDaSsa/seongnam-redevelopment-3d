@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { parseDetail, parseList, parseRemodel, scrub, type CityRow } from './city-parse.ts'
 import { compare, EXIT, exitCode, report, type Input } from './compare.ts'
 import { disallowed } from './fetch-city.ts'
+import { readScale } from './shared.ts'
 
 const row = (id: number, history: string[], over: Partial<CityRow> = {}): CityRow => ({
   id, name: `시험${id} 구역`, category: '재개발', location: `가나동 ${id}번지 일원`, area: '1,000㎡', scale: ['총 100세대'],
@@ -89,5 +90,30 @@ describe('비교', () => {
     }))
     expect(exitCode(result)).toBe(EXIT.changed)
     expect(result.remodelEvents.get('r-a')).toHaveLength(2)
+  })
+})
+
+describe('용적률 읽기', () => {
+  it('건폐율 뒤의 숫자는 용적률이 아니다', () => {
+    expect(readScale(['용적율 200%, / 건폐율 30.5%']).far).toEqual([200])
+    expect(readScale(['용적률 200%(건폐율 30%)']).far).toEqual([200])
+    expect(readScale(['용적률 300%이하/250%이하']).far).toEqual([300, 250])
+  })
+})
+
+describe('방식과 새 칸', () => {
+  const run = (type: 'redevelopment' | 'special-zone' | 'urban-complex', old: string[], now: string[]) => {
+    const before = [1, 2, 3, 4, 5, 6].map((n) => row(n, old))
+    return compare(input(before.map((r) => (r.id === 1 ? row(1, now) : r)), { prev: before, known: new Map([['c-1', { type, publicDeveloper: false, added: [] }]]) }))
+  }
+  it('방식을 모르던 곳에 시행자가 지정되면 후퇴가 아니다', () => {
+    for (const type of ['redevelopment', 'special-zone'] as const)
+      expect(exitCode(run(type, [BASE[0]], [BASE[0], '- 2025. 5. 6. : 사업시행자 지정']))).toBe(EXIT.changed)
+  })
+  it('방식을 모르던 곳에 조합이 생겨도, 도심복합에 주민대표회의가 생겨도 후퇴가 아니다', () => {
+    expect(exitCode(run('redevelopment', [BASE[0]], BASE))).toBe(EXIT.changed)
+    const result = run('urban-complex', [BASE[0]], [BASE[0], '- 2025. 5. 6. : 주민대표회의 구성 승인'])
+    expect(exitCode(result)).toBe(EXIT.changed)
+    expect(result.changed[0].facts.join()).toContain('council')
   })
 })

@@ -5,7 +5,7 @@ import type { DiagnosisResult, EventKind, Phase, ProjectEvent, ProjectType, Stag
 export const PHASE_OF_STEP: Record<StepId, Phase> = {
   plan: 'plan', diagnosis: 'plan',
   zone: 'zone',
-  committee: 'body', association: 'body', developer: 'body', review: 'body',
+  committee: 'body', association: 'body', developer: 'body', council: 'body', review: 'body',
   'project-plan': 'approval', 'management-plan': 'approval',
   relocation: 'works', construction: 'works',
   completion: 'done', transfer: 'done',
@@ -13,11 +13,13 @@ export const PHASE_OF_STEP: Record<StepId, Phase> = {
 
 export const PHASES: readonly Phase[] = ['plan', 'zone', 'body', 'approval', 'works', 'done']
 
-const ALWAYS_PUBLIC: ReadonlySet<ProjectType> = new Set<ProjectType>(['special-zone', 'urban-complex', 'residential-environment', 'management-area'])
+const ALWAYS_PUBLIC: ReadonlySet<ProjectType> = new Set<ProjectType>(['urban-complex', 'residential-environment', 'management-area'])
 
-/** 방식 고르기. publicDeveloper: 원천의 시행자 글이 LH·주택공사·市 */
+/** 방식 고르기(DATA_MODEL 4절). publicDeveloper: 원천의 시행자 글이 LH·주택공사·市 */
 export function trackOf(type: ProjectType, events: readonly ProjectEvent[], publicDeveloper: boolean): Track {
-  return ALWAYS_PUBLIC.has(type) || publicDeveloper || events.some((e) => e.kind === 'developer-designated') ? 'public' : 'association'
+  if (ALWAYS_PUBLIC.has(type) || publicDeveloper || events.some((e) => e.kind === 'developer-designated')) return 'public'
+  if (type !== 'redevelopment' && type !== 'special-zone') return 'association'
+  return events.some((e) => e.kind === 'promotion-committee-approved' || e.kind === 'association-established') ? 'association' : 'undecided'
 }
 
 const AFTER_APPROVAL: StepId[] = ['relocation', 'construction', 'completion', 'transfer']
@@ -25,6 +27,7 @@ const AFTER_APPROVAL: StepId[] = ['relocation', 'construction', 'completion', 't
 export function stepsFor(type: ProjectType, track: Track): StepId[] {
   switch (type) {
     case 'redevelopment':
+      if (track === 'undecided') return ['plan', 'zone']
       return track === 'public'
         ? ['plan', 'zone', 'developer', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
         : ['plan', 'zone', 'committee', 'association', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
@@ -38,9 +41,10 @@ export function stepsFor(type: ProjectType, track: Track): StepId[] {
     case 'residential-environment':
       return ['plan', 'zone', 'project-plan', 'construction', 'completion']
     case 'special-zone':
-      return ['plan', 'zone', 'developer', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
+      if (track === 'undecided') return ['plan', 'zone']
+      return ['plan', 'zone', track === 'public' ? 'developer' : 'association', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
     case 'urban-complex':
-      return ['plan', 'zone', 'developer', 'project-plan', 'construction', 'completion']
+      return ['plan', 'zone', 'council', 'project-plan', 'construction', 'completion']
     case 'remodeling':
       return ['association', 'project-plan', 'construction', 'completion']
   }
@@ -53,7 +57,8 @@ const STEP_OF_KIND: Partial<Record<EventKind, StepId>> = {
   'zone-designated': 'zone', 'area-plan-approved': 'zone',
   'promotion-committee-approved': 'committee',
   'association-established': 'association',
-  'developer-designated': 'developer', 'residents-council-approved': 'developer',
+  'developer-designated': 'developer',
+  'residents-council-approved': 'council',
   'project-plan-approved': 'project-plan',
   'management-plan-approved': 'management-plan',
   'relocation-started': 'relocation', 'relocation-completed': 'relocation', 'demolition-permitted': 'relocation',
@@ -70,6 +75,14 @@ export function stepOf(event: ProjectEvent, type: ProjectType): StepId | null {
   if (event.kind === 'safety-diagnosis') return event.result === 'rebuild' || event.result === 'conditional-rebuild' ? 'diagnosis' : null
   if (event.kind === 'management-plan-approved' && small) return 'project-plan'
   return STEP_OF_KIND[event.kind] ?? null
+}
+
+const APPROVED: ReadonlySet<StepId> = new Set<StepId>(['project-plan', 'management-plan', ...AFTER_APPROVAL])
+
+/** 방식을 모르면 인가 뒤의 칸이 없어 그 사건이 조용히 빠진다. 그런 자료는 받지 않는다. */
+export function assertTrackKnown(id: string, type: ProjectType, track: Track, events: readonly ProjectEvent[]) {
+  if (track !== 'undecided') return
+  if (events.some((e) => !e.planned && APPROVED.has(stepOf(e, type) as StepId))) throw new Error(`방식을 모르는데 인가 뒤 사건이 있습니다: ${id}`)
 }
 
 const reached = (event: ProjectEvent, asOf: string) => {

@@ -4,15 +4,15 @@ export type ProjectType =
   | 'redevelopment' | 'reconstruction' | 'street-housing' | 'small-scale' | 'management-area'
   | 'residential-environment' | 'special-zone' | 'urban-complex' | 'remodeling'
 
-/** association: 추진위·조합이 시행 · public: LH 등 지정 시행자, 신탁, 시 */
-export type Track = 'association' | 'public'
+/** association: 추진위·조합이 시행 · public: LH 등 지정 시행자, 신탁, 시 · undecided: 어느 쪽인지 자료에 없다 */
+export type Track = 'association' | 'public' | 'undecided'
 
 /** 지도 색에 쓰는 큰 단계. 모든 유형이 같이 쓴다. */
 export type Phase = 'plan' | 'zone' | 'body' | 'approval' | 'works' | 'done'
 
 /** 상세 화면 타임라인의 칸. 유형마다 쓰는 칸이 다르다(4절). */
 export type StepId =
-  | 'plan' | 'diagnosis' | 'zone' | 'committee' | 'association' | 'developer' | 'review'
+  | 'plan' | 'diagnosis' | 'zone' | 'committee' | 'association' | 'developer' | 'council' | 'review'
   | 'project-plan' | 'management-plan' | 'relocation' | 'construction' | 'completion' | 'transfer'
 
 export type Status = 'active' | 'completed' | 'halted' | 'unknown'

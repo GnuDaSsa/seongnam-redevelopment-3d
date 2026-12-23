@@ -243,6 +243,7 @@
    "conflicts": [],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "plan-2030",
     "program-life-zone"
    ],
@@ -461,6 +462,7 @@
    "conflicts": [],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "plan-2030",
     "program-life-zone"
    ],
@@ -680,6 +682,7 @@
    "conflicts": [],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "plan-2030",
     "program-life-zone"
    ],
@@ -903,6 +906,7 @@
    "conflicts": [],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "plan-2030",
     "program-life-zone"
    ],
@@ -1126,6 +1130,7 @@
    "conflicts": [],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "plan-2030",
     "program-life-zone"
    ],
@@ -1220,7 +1225,7 @@
    ],
    "stage": {
     "track": "public",
-    "step": "developer",
+    "step": "council",
     "phase": "body",
     "status": "active",
     "latest": {
@@ -1248,7 +1253,7 @@
       "changes": 0
      },
      {
-      "id": "developer",
+      "id": "council",
       "state": "current",
       "date": {
        "value": "2026-02-19",
@@ -1275,6 +1280,7 @@
    },
    "conflicts": [],
    "policies": [
+    "law-public-housing",
     "program-urban-complex"
    ],
    "links": [
@@ -1553,6 +1559,7 @@
    ],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "plan-2030"
    ],
    "links": [
@@ -2024,7 +2031,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -2273,7 +2281,7 @@
       "id": "developer",
       "state": "current",
       "date": {
-       "value": "2023-03-28",
+       "value": "2024-04-29",
        "precision": "day"
       },
       "changes": 0
@@ -2313,6 +2321,7 @@
    "conflicts": [],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "plan-2030"
    ],
    "links": [
@@ -2599,6 +2608,7 @@
    ],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "plan-2030"
    ],
    "links": [
@@ -2922,6 +2932,7 @@
    ],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "plan-2030"
    ],
    "links": [
@@ -3358,7 +3369,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -3650,7 +3662,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -3938,7 +3951,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -4188,7 +4202,8 @@
     }
    ],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -4590,7 +4605,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -5050,7 +5066,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -6185,7 +6202,8 @@
     }
    ],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -6400,7 +6418,7 @@
       "id": "developer",
       "state": "current",
       "date": {
-       "value": "2025-02-25",
+       "value": "2026-03-11",
        "precision": "day"
       },
       "changes": 0
@@ -6457,6 +6475,7 @@
    ],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "plan-2030"
    ],
    "links": [
@@ -6837,7 +6856,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -7215,7 +7235,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -7666,7 +7687,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -7980,7 +8002,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -8222,7 +8245,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -8442,7 +8466,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -8668,7 +8693,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -8991,7 +9017,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -9313,7 +9340,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -9574,7 +9602,8 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam"
    ],
    "links": [
     {
@@ -13634,6 +13663,7 @@
    "conflicts": [],
    "policies": [
     "law-urban-renewal",
+    "ordinance-seongnam",
     "program-life-zone"
    ],
    "links": [
@@ -13712,14 +13742,7 @@
     "state": "known",
     "value": 249.9,
     "source": "C",
-    "asOf": "2026-12-23",
-    "alternates": [
-     {
-      "value": 30.96,
-      "source": "C",
-      "asOf": "2026-12-23"
-     }
-    ]
+    "asOf": "2026-12-23"
    },
    "developerKind": {
     "state": "known",
@@ -14015,7 +14038,7 @@
     }
    ],
    "stage": {
-    "track": "public",
+    "track": "undecided",
     "step": "plan",
     "phase": "plan",
     "status": "active",
@@ -14042,41 +14065,6 @@
      },
      {
       "id": "zone",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "developer",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "project-plan",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "management-plan",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "relocation",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "construction",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "completion",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "transfer",
       "state": "next",
       "changes": 0
      }
@@ -14177,7 +14165,7 @@
     }
    ],
    "stage": {
-    "track": "public",
+    "track": "undecided",
     "step": "plan",
     "phase": "plan",
     "status": "active",
@@ -14204,41 +14192,6 @@
      },
      {
       "id": "zone",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "developer",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "project-plan",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "management-plan",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "relocation",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "construction",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "completion",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "transfer",
       "state": "next",
       "changes": 0
      }
@@ -14336,7 +14289,7 @@
     }
    ],
    "stage": {
-    "track": "public",
+    "track": "undecided",
     "step": "plan",
     "phase": "plan",
     "status": "active",
@@ -14363,41 +14316,6 @@
      },
      {
       "id": "zone",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "developer",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "project-plan",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "management-plan",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "relocation",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "construction",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "completion",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "transfer",
       "state": "next",
       "changes": 0
      }
@@ -14495,7 +14413,7 @@
     }
    ],
    "stage": {
-    "track": "public",
+    "track": "undecided",
     "step": "plan",
     "phase": "plan",
     "status": "active",
@@ -14522,41 +14440,6 @@
      },
      {
       "id": "zone",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "developer",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "project-plan",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "management-plan",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "relocation",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "construction",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "completion",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "transfer",
       "state": "next",
       "changes": 0
      }
@@ -14657,7 +14540,7 @@
     }
    ],
    "stage": {
-    "track": "public",
+    "track": "undecided",
     "step": "plan",
     "phase": "plan",
     "status": "active",
@@ -14684,41 +14567,6 @@
      },
      {
       "id": "zone",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "developer",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "project-plan",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "management-plan",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "relocation",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "construction",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "completion",
-      "state": "next",
-      "changes": 0
-     },
-     {
-      "id": "transfer",
       "state": "next",
       "changes": 0
      }
@@ -14887,6 +14735,7 @@
    },
    "conflicts": [],
    "policies": [
+    "law-housing",
     "program-remodeling-support"
    ],
    "links": [
@@ -15050,6 +14899,7 @@
    },
    "conflicts": [],
    "policies": [
+    "law-housing",
     "program-remodeling-support"
    ],
    "links": [
@@ -15205,6 +15055,7 @@
    },
    "conflicts": [],
    "policies": [
+    "law-housing",
     "program-remodeling-support"
    ],
    "links": [
@@ -15360,6 +15211,7 @@
    },
    "conflicts": [],
    "policies": [
+    "law-housing",
     "program-remodeling-support"
    ],
    "links": [
@@ -15514,6 +15366,7 @@
    },
    "conflicts": [],
    "policies": [
+    "law-housing",
     "program-remodeling-support"
    ],
    "links": [
@@ -15694,6 +15547,7 @@
    },
    "conflicts": [],
    "policies": [
+    "law-housing",
     "program-remodeling-support"
    ],
    "links": [
@@ -15843,6 +15697,7 @@
    },
    "conflicts": [],
    "policies": [
+    "law-housing",
     "program-remodeling-support"
    ],
    "links": [
@@ -16051,7 +15906,9 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam",
+    "plan-2030"
    ],
    "links": [
     {
@@ -16236,7 +16093,9 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam",
+    "plan-2030"
    ],
    "links": [
     {
@@ -16407,7 +16266,9 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam",
+    "plan-2030"
    ],
    "links": [
     {
@@ -16606,7 +16467,9 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam",
+    "plan-2030"
    ],
    "links": [
     {
@@ -16795,7 +16658,9 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam",
+    "plan-2030"
    ],
    "links": [
     {
@@ -16982,7 +16847,9 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam",
+    "plan-2030"
    ],
    "links": [
     {
@@ -17160,7 +17027,9 @@
    },
    "conflicts": [],
    "policies": [
-    "law-urban-renewal"
+    "law-urban-renewal",
+    "ordinance-seongnam",
+    "plan-2030"
    ],
    "links": [
     {

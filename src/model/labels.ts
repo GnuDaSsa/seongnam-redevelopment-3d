@@ -13,7 +13,7 @@ export const TYPE_LABEL: Record<ProjectType, string> = {
   remodeling: '리모델링',
 }
 
-export const TRACK_LABEL: Record<Track, string> = { association: '조합 방식', public: '공공·지정 시행' }
+export const TRACK_LABEL: Record<Track, string> = { association: '조합 방식', public: '공공·지정 시행', undecided: '시행 방식 자료 없음' }
 
 export const PHASE_LABEL: Record<Phase | 'unknown', string> = {
   plan: '계획·준비', zone: '구역 지정', body: '추진 주체 구성', approval: '사업 인가', works: '이주·공사', done: '준공', unknown: '단계 자료 없음',
@@ -28,6 +28,7 @@ const STEP_LABEL: Record<StepId, string> = {
   committee: '추진위원회 승인',
   association: '조합설립인가',
   developer: '사업시행자 지정',
+  council: '주민대표회의 구성',
   review: '건축심의',
   'project-plan': '사업시행계획인가',
   'management-plan': '관리처분계획인가',
@@ -40,7 +41,7 @@ const STEP_LABEL: Record<StepId, string> = {
 const STEP_BY_TYPE: Partial<Record<ProjectType, Partial<Record<StepId, string>>>> = {
   'special-zone': { plan: '기본계획·선도지구', zone: '특별정비구역 지정' },
   'management-area': { plan: '후보지 선정', zone: '관리계획 승인' },
-  'urban-complex': { plan: '후보지', zone: '복합지구 지정', developer: '주민대표회의 구성' },
+  'urban-complex': { plan: '후보지', zone: '복합지구 지정', 'project-plan': '복합사업계획 승인' },
   remodeling: { 'project-plan': '사업계획승인', completion: '사용검사' },
 }
 

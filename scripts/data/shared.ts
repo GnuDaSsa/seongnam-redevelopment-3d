@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { root } from '../lib/geo.ts'
-import type { Maybe, ProjectEvent, ProjectType, SourceId, SourceInfo, Units } from '../../src/model/types.ts'
+import type { Maybe, ProjectEvent, ProjectType, SourceId, SourceInfo, Track, Units } from '../../src/model/types.ts'
 
 export const path = (rel: string) => `${root}${rel}`
 export const has = (rel: string) => existsSync(path(rel))
@@ -44,7 +44,7 @@ export interface Override {
   id: string
   name: string
   type: ProjectType
-  track: 'association' | 'public'
+  track: Track
   gu: '수정구' | '중원구' | '분당구'
   dong: string
   subtype?: 'urban' | 'life-zone' | 'combined'
@@ -98,7 +98,8 @@ export function readScale(lines: string[]) {
   const out: { far: number[]; sale?: number; rental?: number; planned?: number; officetel?: number } = { far: [] }
   for (const line of lines) {
     // 결합구역은 빗금으로 두 값을 적는다. 둘 다 싣는다.
-    if (/^\s*용적[률율]/.test(line)) out.far.push(...[...line.matchAll(/([\d.]+)\s*%/g)].map((m) => Number(m[1])))
+    // 같은 줄의 건폐율 뒤 숫자는 용적률이 아니다.
+    if (/^\s*용적[률율]/.test(line)) out.far.push(...line.split('/').flatMap((part) => [...part.split(/건\s*폐/)[0].matchAll(/([\d.]+)\s*%/g)].map((m) => Number(m[1]))))
     const sale = /^\s*분양(?:\(세대\))?\s*([\d,]+)/.exec(line)
     if (sale) out.sale = num(sale[1])
     const rental = /^\s*임대(?:\(세대\))?\s*([\d,]+)/.exec(line)

@@ -1,7 +1,7 @@
 // data/normalized + data/curated → public/data. 공개 저장소의 파일만으로 돌아간다.
 import { hasBaseBuildings, inRing, loadBaseBuildings, loadBoundaries, readGz, type Pt } from '../lib/geo.ts'
 import { eventDay } from '../../src/model/classify.ts'
-import { PHASES, stageOf } from '../../src/model/stage.ts'
+import { assertTrackKnown, PHASES, stageOf } from '../../src/model/stage.ts'
 import type { Conflict, LocationGrade, Maybe, Phase, Policy, PolicyLink, Project, ProjectFile, ProjectType } from '../../src/model/types.ts'
 import { center, createLocator, loadLinks } from './locate.ts'
 import { has, loadOverrides, loadSources, parseCsv, readJson, readText, writeJson, writeText, type NormalFile, type NormalProject, type Override } from './shared.ts'
@@ -75,6 +75,7 @@ const projects: Project[] = normal.map((p) => {
   for (const s of found) shapes.push({ type: 'Feature', id: s.id, properties: { id: s.id, projectId: p.id, osmName: s.osmName }, geometry: { type: 'Polygon', coordinates: [s.ring] } })
   const stage = stageOf(o.type, p.events, asOf, p.publicDeveloper)
   if (stage.track !== o.track) throw new Error(`추진 방식이 기준표와 다릅니다: ${p.id} ${stage.track}`)
+  assertTrackKnown(p.id, o.type, stage.track, p.events)
   return {
     id: p.id,
     name: o.name,
@@ -99,6 +100,7 @@ const projects: Project[] = normal.map((p) => {
 // ── 제도 연결 (DATA_MODEL 10절) ─────────────────────────────
 const policies = readJson<{ policies: Policy[] }>('data/curated/policies.json').policies
 const lifeZone = new Set(normal.filter((p) => p.lifeZonePlan).map((p) => p.id))
+const ordinance = policies.find((x) => x.id === 'ordinance-seongnam')!
 const links: PolicyLink[] = []
 const link = (policyId: string, p: Project, basis: PolicyLink['basis'], source: PolicyLink['source'], status: PolicyLink['status'] = 'confirmed') => {
   links.push({ policyId, projectId: p.id, basis, status, source })
@@ -107,14 +109,20 @@ const link = (policyId: string, p: Project, basis: PolicyLink['basis'], source: 
 const LAW: Partial<Record<ProjectType, string>> = {
   redevelopment: 'law-urban-renewal', reconstruction: 'law-urban-renewal', 'residential-environment': 'law-urban-renewal',
   'special-zone': 'law-old-town',
+  'urban-complex': 'law-public-housing', remodeling: 'law-housing',
   'street-housing': 'law-small-scale', 'small-scale': 'law-small-scale', 'management-area': 'law-small-scale',
 }
 for (const p of projects) {
   const cityEvent = (test: (e: Project['events'][number]) => boolean) => p.events.some((e) => e.source === 'C' && test(e))
   const law = LAW[p.type]
   if (law) link(law, p, 'type-rule', 'L')
-  if (cityEvent((e) => e.planRef === '2030')) link('plan-2030', p, 'source-event', 'C')
-  if (cityEvent((e) => e.planRef === '2035-old-town')) link('plan-2035-old-town', p, 'source-event', 'C')
+  if (ordinance.appliesTo.includes(p.type)) link(ordinance.id, p, 'type-rule', 'L')
+  // 계획 연결은 사건의 원천을 가리지 않는다. 연결의 원천은 그 사건의 원천이다(시청 것이 있으면 시청).
+  for (const [ref, policyId] of [['2030', 'plan-2030'], ['2035-old-town', 'plan-2035-old-town']] as const) {
+    const named = p.events.filter((e) => e.planRef === ref)
+    const from = named.find((e) => e.source === 'C') ?? named[0]
+    if (from) link(policyId, p, 'source-event', from.source)
+  }
   if (p.type === 'special-zone' && p.events.some((e) => e.source === 'N2')) link('plan-2035-old-town', p, 'source-list', 'N2', 'review')
   if (cityEvent((e) => e.kind === 'lead-district-selected' || e.kind === 'lead-district-designated')) link('program-lead-district', p, 'source-event', 'C')
   if (p.subtype === 'life-zone' || lifeZone.has(p.id)) link('program-life-zone', p, 'source-event', 'C')
@@ -171,7 +179,7 @@ const actual = {
   projects: { total: projects.length, fromCity: projects.filter((p) => p.id.startsWith('c-')).length, extra: projects.filter((p) => !p.id.startsWith('c-')).length },
   byType: counts.byType,
   byGu: tally(['수정구', '중원구', '분당구'], projects.map((p) => p.location.gu)),
-  byTrack: tally(['association', 'public'], projects.map((p) => p.stage.track)),
+  byTrack: tally(['association', 'public', 'undecided'], projects.map((p) => p.stage.track)),
   byGrade: counts.byGrade,
   byPhase: counts.byPhase,
   cityEvents: { ...stats, events: projects.reduce((n, p) => n + p.events.filter((e) => e.source === 'C').length, 0) },

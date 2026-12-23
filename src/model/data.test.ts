@@ -79,12 +79,12 @@ describe('값', () => {
     ])
   })
 
-  it('제도 연결 101', () => {
+  it('제도 연결 152', () => {
     const { links } = readJson<{ links: PolicyLink[] }>('public/data/policies.json')
     const count = (id: string) => links.filter((l) => l.policyId === id).length
-    expect(links.length).toBe(101)
-    expect(['law-urban-renewal', 'law-old-town', 'law-small-scale', 'plan-2030', 'plan-2035-old-town', 'program-lead-district', 'program-life-zone', 'program-small-area', 'program-remodeling-support', 'program-urban-complex'].map(count))
-      .toEqual([36, 9, 17, 10, 9, 4, 6, 2, 7, 1])
+    expect(links.length).toBe(152)
+    expect(['law-urban-renewal', 'law-old-town', 'law-small-scale', 'plan-2030', 'plan-2035-old-town', 'program-lead-district', 'program-life-zone', 'program-small-area', 'program-remodeling-support', 'program-urban-complex', 'ordinance-seongnam', 'law-public-housing', 'law-housing'].map(count))
+      .toEqual([36, 9, 17, 17, 9, 4, 6, 2, 7, 1, 36, 1, 7])
   })
 })
 

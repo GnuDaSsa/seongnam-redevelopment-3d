@@ -71,8 +71,13 @@
         },
         {
           "label": "순서",
-          "value": "기본계획, 특별정비구역 지정, 사업시행자 지정",
-          "article": "제6조, 제11조~제13조, 제19조"
+          "value": "기본계획, 특별정비구역 지정, 사업 시행",
+          "article": "제6조, 제11조~제13조"
+        },
+        {
+          "label": "사업시행자",
+          "value": "관계 법령에 따른 시행자가 맡음. 소유자 과반수 등이 동의하면 지방자치단체·공공기관·조합·신탁업자 등을 시행자로 지정할 수 있음",
+          "article": "제19조"
         },
         {
           "label": "선도지구",
@@ -91,7 +96,7 @@
         }
       ],
       "url": "https://www.law.go.kr/법령/노후계획도시정비및지원에관한특별법",
-      "checkedOn": "2026-12-23",
+      "checkedOn": "2026-12-24",
       "appliesTo": [
         "special-zone"
       ]
@@ -133,10 +138,78 @@
       ]
     },
     {
+      "id": "law-public-housing",
+      "kind": "law",
+      "name": "공공주택 특별법",
+      "summary": "공공이 짓는 주택에 관한 법입니다. 도심 공공주택 복합사업의 후보지와 지구 지정, 계획 승인 절차가 여기에 있습니다.",
+      "effective": {
+        "state": "known",
+        "value": "2026-09-08",
+        "source": "L",
+        "asOf": "2026-12-24"
+      },
+      "facts": [
+        {
+          "label": "후보지와 지구",
+          "value": "후보지를 뽑아 알리고 복합지구로 지정함",
+          "article": "제40조의7"
+        },
+        {
+          "label": "계획",
+          "value": "복합사업계획을 승인받아야 함",
+          "article": "제40조의8"
+        },
+        {
+          "label": "주민대표회의",
+          "value": "지구 지정 뒤 꾸리고 시장의 승인을 받음",
+          "article": "제40조의13"
+        }
+      ],
+      "url": "https://www.law.go.kr/법령/공공주택특별법",
+      "checkedOn": "2026-12-24",
+      "appliesTo": [
+        "urban-complex"
+      ]
+    },
+    {
+      "id": "law-housing",
+      "kind": "law",
+      "name": "주택법",
+      "summary": "아파트를 헐지 않고 고쳐 넓히는 리모델링의 조합 설립과 허가 절차가 들어 있는 법입니다.",
+      "effective": {
+        "state": "known",
+        "value": "2026-09-08",
+        "source": "L",
+        "asOf": "2026-12-24"
+      },
+      "facts": [
+        {
+          "label": "조합",
+          "value": "리모델링을 하려고 주택조합을 만들 때 시장의 인가를 받음",
+          "article": "제11조"
+        },
+        {
+          "label": "허가",
+          "value": "리모델링은 시장의 허가를 받아야 함",
+          "article": "제66조"
+        },
+        {
+          "label": "안전진단",
+          "value": "증축형 리모델링은 안전진단을 받음",
+          "article": "제68조"
+        }
+      ],
+      "url": "https://www.law.go.kr/법령/주택법",
+      "checkedOn": "2026-12-24",
+      "appliesTo": [
+        "remodeling"
+      ]
+    },
+    {
       "id": "ordinance-seongnam",
       "kind": "ordinance",
       "name": "성남시 도시 및 주거환경정비에 관한 조례",
-      "summary": "성남시가 정비사업의 세부 기준을 정한 조례입니다. 건물이 얼마나 오래되어야 노후·불량 건축물로 보는지가 여기에 있습니다.",
+      "summary": "성남시가 재개발·재건축·주거환경개선의 세부 기준을 정한 조례입니다. 건물이 얼마나 오래되어야 노후·불량 건축물로 보는지가 여기에 있습니다.",
       "effective": {
         "state": "known",
         "value": "2026-09-28",
@@ -216,9 +289,11 @@
         ]
       },
       "url": "https://www.law.go.kr/자치법규/성남시도시및주거환경정비에관한조례",
-      "checkedOn": "2026-12-23",
+      "checkedOn": "2026-12-24",
       "appliesTo": [
-        "reconstruction"
+        "redevelopment",
+        "reconstruction",
+        "residential-environment"
       ]
     },
     {
