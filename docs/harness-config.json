@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "project": "seongnam-redevelopment-3d",
+  "paths": {
+    "stateFile": "docs/harness-state.json",
+    "memoryFile": "docs/project-memory.md",
+    "decisionsFile": "docs/decisions.md",
+    "contractsDir": "docs/contracts",
+    "policyFile": "docs/POLICY.md",
+    "reviewLoopFile": "docs/REVIEW_LOOP.md",
+    "designFile": "docs/DESIGN.md",
+    "dataModelFile": "docs/DATA_MODEL.md",
+    "baselineFile": "qa/baseline.json",
+    "referenceProject": "../seongnam-shelter-3d"
+  },
+  "commands": {
+    "install": "npm install",
+    "dev": "npm run dev",
+    "dataNormalize": "npm run data:normalize",
+    "dataBuild": "npm run data:build",
+    "mapBuild": "npm run map:build",
+    "verifyQuick": "npm run verify:quick",
+    "verifyFull": "npm run verify",
+    "review": "node qa/review.mjs run",
+    "docsGenerate": ""
+  },
+  "ports": {
+    "dev": 5174,
+    "preview": 4174,
+    "qa": 48290
+  },
+  "roles": {
+    "design": { "model": "fable", "does": "설계 문서, 계약, 정책. 코드는 쓰지 않는다" },
+    "orchestrate": { "model": "opus", "does": "계약 배정, 병합, 이슈 판정, 저장소 작업, 소유자 보고" },
+    "implement": { "model": "sonnet", "does": "계약 하나를 맡아 소유 파일만 고친다" },
+    "simple": { "model": "haiku", "does": "표를 자료 파일로 옮기기, 문서 표 채우기 같은 정해진 일" },
+    "review": { "tool": "agy", "bin": "/opt/homebrew/bin/agy", "does": "커밋된 사본을 읽고 이슈만 낸다" }
+  },
+  "review": {
+    "repoVisibility": "public",
+    "lenses": ["citizen", "officer", "engineer"],
+    "maxFindingsPerLens": 4,
+    "maxRounds": 3,
+    "issueLabels": ["review:agy", "round:rN", "severity:high|medium|low", "lens:citizen|officer|engineer"]
+  },
+  "rules": {
+    "maxRepeatedFailures": 2,
+    "maxParallelWorkers": 2,
+    "workersMayCommit": false,
+    "workersMayInstallPackages": true,
+    "referenceProjectReadOnly": true,
+    "staleSourceDays": 120,
+    "minFontPx": 13,
+    "firstLoadJsKbGzip": 450
+  }
+}

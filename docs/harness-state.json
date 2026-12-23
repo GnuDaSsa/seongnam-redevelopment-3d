@@ -1,0 +1,28 @@
+{
+  "currentGoal": "성남 재개발·재건축 3D 지도 v1 을 로컬 서버에서 소유자에게 보여 준다",
+  "status": "designed",
+  "currentContract": "docs/contracts/01-scaffold-basemap.md",
+  "contracts": {
+    "01-scaffold-basemap": "todo",
+    "02-curated-content": "todo",
+    "03-data-pipeline": "todo",
+    "04-map-layers": "todo",
+    "05-panels": "todo",
+    "06-verify-harness": "todo"
+  },
+  "blockers": [],
+  "ownerDecisionsPending": [
+    "시청·경기도 자료의 사실값을 공개 저장소에 싣는 것",
+    "바탕 건물 자료(drive-*.bin)의 원 출처 확인과 커밋 여부",
+    "코드 라이선스",
+    "법정 경계 자료를 받을지(브이월드 로그인, 성남시 제공 신청)",
+    "공공주택지구·도시개발 12건을 나중에 넣을지"
+  ],
+  "nextStep": "메인 세션이 계약 01 과 02 를 동시에 맡긴다. 그 전에 git 첫 커밋은 .gitignore 가 들어간 상태에서만 한다.",
+  "lastUpdated": "2026-12-23",
+  "verification": {
+    "lastCommand": "",
+    "lastResult": "not-run",
+    "notes": "설계 문서만 있다. 코드와 검사 명령은 아직 없다."
+  }
+}
