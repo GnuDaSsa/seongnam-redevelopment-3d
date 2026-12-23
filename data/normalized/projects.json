@@ -1,0 +1,9543 @@
+{
+ "stats": {
+  "lines": 390,
+  "skipped": 3,
+  "split": 4,
+  "deduped": 5,
+  "events": 386
+ },
+ "projects": [
+  {
+   "id": "c-385991",
+   "officialName": "산성구역 생활권 재개발",
+   "address": {
+    "lot": "산성동 74"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 58403,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2024-08-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major",
+     "planRef": "2030"
+    },
+    {
+     "kind": "plan-requested",
+     "date": {
+      "value": "2024-12-06",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "candidate-selected",
+     "date": {
+      "value": "2025-05-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "rights-base-date",
+     "date": {
+      "value": "2025-05-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2025-09-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-08-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/385991"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-385990",
+   "officialName": "상대원1·3구역 생활권 재개발",
+   "address": {
+    "lot": "상대원동 817"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 103904,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2024-08-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major",
+     "planRef": "2030"
+    },
+    {
+     "kind": "plan-requested",
+     "date": {
+      "value": "2024-12-03",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "candidate-selected",
+     "date": {
+      "value": "2025-04-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "rights-base-date",
+     "date": {
+      "value": "2025-05-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2025-12-01",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-08-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/385990"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-385989",
+   "officialName": "단대구역 생활권 재개발",
+   "address": {
+    "lot": "단대동 48-2"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 42972,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2024-08-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major",
+     "planRef": "2030"
+    },
+    {
+     "kind": "plan-requested",
+     "date": {
+      "value": "2024-12-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "candidate-selected",
+     "date": {
+      "value": "2025-05-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "rights-base-date",
+     "date": {
+      "value": "2025-05-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2025-11-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-08-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/385989"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-385988",
+   "officialName": "태평2·4구역 생활권 재개발",
+   "address": {
+    "lot": "태평동 1180"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 183849,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2024-08-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major",
+     "planRef": "2030"
+    },
+    {
+     "kind": "plan-requested",
+     "date": {
+      "value": "2024-12-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "candidate-selected",
+     "date": {
+      "value": "2025-04-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "rights-base-date",
+     "date": {
+      "value": "2025-05-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2025-08-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-08-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/385988"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-385974",
+   "officialName": "수진2구역 생활권 재개발",
+   "address": {
+    "lot": "수진동 3603"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 145566,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2024-08-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major",
+     "planRef": "2030"
+    },
+    {
+     "kind": "plan-requested",
+     "date": {
+      "value": "2024-12-02",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "candidate-selected",
+     "date": {
+      "value": "2025-04-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "rights-base-date",
+     "date": {
+      "value": "2025-05-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2025-08-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-08-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/385974"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-385971",
+   "officialName": "성남금광2 도심 공공주택 복합사업",
+   "address": {},
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 139565,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2024-10-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "residents-council-approved",
+     "date": {
+      "value": "2026-02-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/385971"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27033",
+   "officialName": "신흥1구역 재개발",
+   "address": {
+    "lot": "신흥동 4900"
+   },
+   "addressSources": [
+    "C",
+    "G"
+   ],
+   "gLot": "신흥동 4900",
+   "areaM2": {
+    "state": "known",
+    "value": 196693,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 196693,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 5709,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 3754,
+     "source": "M",
+     "asOf": "2026-05-18",
+     "alternates": [
+      {
+       "value": 4148,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "known",
+     "value": 710,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1980~2000",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 250,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "LH",
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": "LH",
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "사업시행인가"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "정비구역"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2030"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2020-12-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2021-01-11",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "한국토지주택공사"
+    },
+    {
+     "kind": "residents-council-approved",
+     "date": {
+      "value": "2021-08-03",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2022-11-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "GS+DL+코오롱"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2024-07-08",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2025-12-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27033"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27032",
+   "officialName": "신흥2구역 재개발",
+   "address": {
+    "road": "공원로382번길 36-1"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "신흥동 1132",
+   "areaM2": {
+    "state": "known",
+    "value": 210290.5,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 210291,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 6488,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 4774,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 4774,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "known",
+     "value": 3962,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "known",
+     "value": 812,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 812,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1971",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "LH",
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": "LH",
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "준공"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2006-11-24",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2008-11-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2008-11-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "대한주택공사"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2009-12-04",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2015-06-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "GS+대우"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2016-06-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2016-11-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2017-06-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "relocation-started",
+     "date": {
+      "value": "2017-07-12",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2017-08-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2018-12-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2019-09-02",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2019-12-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2020-03-02",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2020-05-08",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "general-sale",
+     "date": {
+      "value": "2020-08-11",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2020-10-05",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2023-07-03",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2023-09-04",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2023-09-18",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "partial-completion",
+     "date": {
+      "value": "2023-10-23",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "move-in",
+     "date": {
+      "value": "2023-10-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2023-11-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "partial-completion",
+     "date": {
+      "value": "2023-11-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2023-12-11",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2024-10-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27032"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27031",
+   "officialName": "신흥3구역 재개발",
+   "address": {
+    "lot": "신흥동 2890"
+   },
+   "addressSources": [
+    "C",
+    "G"
+   ],
+   "gLot": "신흥동 2890",
+   "areaM2": {
+    "state": "known",
+    "value": 153218,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 153218,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 4625,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 3395,
+     "source": "M",
+     "asOf": "2026-05-18",
+     "alternates": [
+      {
+       "value": 3395,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "known",
+     "value": 635,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1980~2000",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 250,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "LH",
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": "LH",
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "사업시행자지정"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "정비구역"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2012-01-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2020"
+    },
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2030"
+    },
+    {
+     "kind": "public-review",
+     "date": {
+      "value": "2022-08-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "endDate": {
+      "value": "2022-09-30",
+      "precision": "day"
+     }
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2022-11-08",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2023-01-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2023-02-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "residents-council-approved",
+     "date": {
+      "value": "2023-03-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2024-04-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "한국토지주택공사"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27031"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27030",
+   "officialName": "태평3구역 재개발",
+   "address": {
+    "lot": "태평동 4085"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "태평동 4580",
+   "areaM2": {
+    "state": "known",
+    "value": 124989,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 124989,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 3646,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 2778,
+     "source": "M",
+     "asOf": "2026-05-18",
+     "alternates": [
+      {
+       "value": 2778,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "known",
+     "value": 468,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1980~2000",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 250,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "LH",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "사업시행자지정"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "정비구역"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2012-01-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2020"
+    },
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2030"
+    },
+    {
+     "kind": "public-review",
+     "date": {
+      "value": "2022-08-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "endDate": {
+      "value": "2022-09-30",
+      "precision": "day"
+     }
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2022-11-08",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2023-01-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2023-02-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2024-04-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "한국토지주택공사"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27030"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27029",
+   "officialName": "수진1구역 재개발",
+   "address": {
+    "road": "수정로342번길 15-10"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "수진동 963",
+   "areaM2": {
+    "state": "known",
+    "value": 261831.4,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 261831,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 6544,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 4844,
+     "source": "M",
+     "asOf": "2026-05-18",
+     "alternates": [
+      {
+       "value": 4844,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "known",
+     "value": 882,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1980~2000",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 250,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "LH",
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": "LH",
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "사업시행인가"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "사업시행"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2030"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2020-12-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2021-01-11",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "한국토지주택공사"
+    },
+    {
+     "kind": "residents-council-approved",
+     "date": {
+      "value": "2021-03-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2022-10-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "대우+DL+현대건설"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2022-10-24",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2023-12-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2024-12-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-04-06",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2026-06-15",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27029"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27028",
+   "officialName": "산성구역 재개발",
+   "address": {
+    "road": "수정로342번길 15-10"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "산성동 1336",
+   "areaM2": {
+    "state": "known",
+    "value": 152821.3,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 152821,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 4499,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 3487,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 3487,
+       "source": "M",
+       "asOf": "2026-05-18"
+      },
+      {
+       "value": 3487,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "known",
+     "value": 3066,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "known",
+     "value": 421,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 421,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1986",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "association",
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": "association",
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "착공"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "착공"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2012-01-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2020"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2014-04-11",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2014-11-03",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2016-05-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2016-11-05",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "GS+대우+SK"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2017-09-18",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2017-11-06",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "conditional"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2018-02-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "conditional"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2018-07-18",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2019-04-15",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2020-09-07",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "relocation-started",
+     "date": {
+      "value": "2020-10-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2021-06-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2021-11-15",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2022-10-11",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2023-12-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2024-04-15",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2024-04-24",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2024-07-01",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2025-04-07",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2025-11-03",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27028"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27026",
+   "officialName": "미도아파트 재건축",
+   "address": {
+    "lot": "단대동 182"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "단대동 182",
+   "areaM2": {
+    "state": "known",
+    "value": 10913,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 10913,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 280,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1982",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "예정구역"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2012-01",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "preliminary-survey",
+     "date": {
+      "value": "2012-03",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "survey-needed"
+    },
+    {
+     "kind": "safety-diagnosis",
+     "date": {
+      "value": "2012-07",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "maintain"
+    },
+    {
+     "kind": "other",
+     "date": {
+      "value": "2015-05",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "safety-diagnosis",
+     "date": {
+      "value": "2016-06",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "maintain"
+    },
+    {
+     "kind": "preliminary-survey",
+     "date": {
+      "value": "2021-10",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "survey-not-needed"
+    },
+    {
+     "kind": "diagnosis-requested",
+     "date": {
+      "value": "2023-08",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "preliminary-survey",
+     "date": {
+      "value": "2023-10",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "survey-needed"
+    },
+    {
+     "kind": "diagnosis-started",
+     "date": {
+      "value": "2023-12",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "safety-diagnosis",
+     "date": {
+      "value": "2024-09",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "rebuild"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27026"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27025",
+   "officialName": "신흥(신흥주공통보8차) 재건축",
+   "address": {
+    "road": "수정로 289, 공원로 470"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "신흥동 6951",
+   "areaM2": {
+    "state": "known",
+    "value": 181292.2,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 181292,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 2406,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 4089,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "sale": {
+     "state": "known",
+     "value": 4089,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1986",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 249.6,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "association",
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": "association",
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "준공"
+    }
+   ],
+   "events": [
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2011-12-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2012-04-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2013-09-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2015-07-24",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2016-08-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2017-08-18",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2020-07-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "transfer-notice",
+     "date": {
+      "value": "2020-11-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27025"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27006",
+   "officialName": "단대구역 주거환경관리",
+   "address": {
+    "road": "산성대로383번길 14"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "단대동 177",
+   "areaM2": {
+    "state": "known",
+    "value": 49265,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 49265,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 746,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1990",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 210,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "city",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "준공"
+    }
+   ],
+   "ongoing": true,
+   "events": [
+    {
+     "kind": "other",
+     "date": {
+      "value": "2013-04-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "other",
+     "date": {
+      "value": "2014-03",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "endDate": {
+      "value": "2014-12",
+      "precision": "month"
+     },
+     "noticeNo": "12차"
+    },
+    {
+     "kind": "other",
+     "date": {
+      "value": "2014-03-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "other",
+     "date": {
+      "value": "2014-06-25",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "other",
+     "date": {
+      "value": "2015-04-08",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-agreement",
+     "date": {
+      "value": "2015-06-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2015-06-22",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "other",
+     "date": {
+      "value": "2015-08-03",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "other",
+     "date": {
+      "value": "2016",
+      "precision": "year"
+     },
+     "source": "C",
+     "grade": "page",
+     "ongoing": true
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27006"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27005",
+   "officialName": "중1구역 재개발",
+   "address": {
+    "road": "시민로104번길 31-2"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "중앙동 2979",
+   "areaM2": {
+    "state": "known",
+    "value": 108062.3,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 108062,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 3715,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 2411,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 2411,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "known",
+     "value": 1999,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "known",
+     "value": 412,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 412,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1965",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "LH",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "준공"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2006-11-24",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2008-11-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2008-11-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "대한주택공사"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2009-12-04",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2014-12-14",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "코오롱 글로벌"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2015-10-12",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2016-01-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "relocation-started",
+     "date": {
+      "value": "2016-06-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2016-11-07",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2017-08-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2018-07-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "demolition-started",
+     "date": {
+      "value": "2018-09-07",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2019-04-22",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2019-05-14",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "general-sale",
+     "date": {
+      "value": "2019-05-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2019-08-22",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2022-09-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2022-11-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "transfer-notice",
+     "date": {
+      "value": "2023-05-22",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27005"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27004",
+   "officialName": "금광1구역 재개발",
+   "address": {
+    "road": "광명로300번길 14"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "금광동 34",
+   "areaM2": {
+    "state": "known",
+    "value": 233191.6,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 233192,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 7499,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 5320,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 5320,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "known",
+     "value": 4412,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "known",
+     "value": 908,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 908,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1970",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "LH",
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": "LH",
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "준공"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2006-11-24",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2008-11-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2008-11-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "대한주택공사"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2009-12-04",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2014-08-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "대림"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2015-06-04",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2015-12-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2016-02-05",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "relocation-started",
+     "date": {
+      "value": "2016-06-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2016-11-07",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2017-08-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2018-07-02",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "demolition-started",
+     "date": {
+      "value": "2018-08-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2019-04-15",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2019-05-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "general-sale",
+     "date": {
+      "value": "2019-05-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2019-06-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2020-12-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2021-01-25",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2021-10-25",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "partial-completion",
+     "date": {
+      "value": "2022-11-23",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "partial-completion",
+     "date": {
+      "value": "2023-01-02",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2023-06-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2023-10-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "transfer-notice",
+     "date": {
+      "value": "2023-10-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27004"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27003",
+   "officialName": "상대원2구역 재개발",
+   "address": {
+    "road": "희망로353번길 22"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "상대원동 3910",
+   "areaM2": {
+    "state": "known",
+    "value": 242045.1,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 242045,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 6075,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 5090,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 4885,
+       "source": "M",
+       "asOf": "2026-05-18"
+      },
+      {
+       "value": 5090,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "known",
+     "value": 4470,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "known",
+     "value": 620,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 620,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1986",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "association",
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": "association",
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "관리처분인가"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "관리처분"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2012-01-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2014-02-24",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2015-04-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2017-12-13",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2018-01-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2018-08-06",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2018-11-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2020-01-13",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2021-12-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "relocation-started",
+     "date": {
+      "value": "2022-07-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27003"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27002",
+   "officialName": "상대원3구역 재개발",
+   "address": {
+    "lot": "상대원동 2780"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "상대원동 2780",
+   "areaM2": {
+    "state": "known",
+    "value": 450470,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 427629,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 10486,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 8792,
+     "source": "M",
+     "asOf": "2026-05-18",
+     "alternates": [
+      {
+       "value": 8792,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "known",
+     "value": 1525,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1980~2000",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 265,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "사업시행자지정"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "정비구역"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2012-01-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2020"
+    },
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2030"
+    },
+    {
+     "kind": "other",
+     "date": {
+      "value": "2021-06-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2024-12-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "residents-council-approved",
+     "date": {
+      "value": "2025-02-25",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-agreement",
+     "date": {
+      "value": "2026-02-24",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2026-03-11",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "LH공사"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27002"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-27001",
+   "officialName": "은행주공아파트",
+   "address": {
+    "lot": "은행동 550"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "은행동 550",
+   "areaM2": {
+    "state": "known",
+    "value": 151812.8,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 151813,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 2111,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 3198,
+     "source": "M",
+     "asOf": "2026-05-18",
+     "alternates": [
+      {
+       "value": 3198,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1987",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 250,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "association",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "관리처분인가"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "사업시행"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2012-01",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "safety-diagnosis",
+     "date": {
+      "value": "2016-01",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "conditional-rebuild"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2017-08",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2017-11",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2018-07",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2018-12",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "GS, HDS"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2021-06",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2022-07",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-terminated",
+     "date": {
+      "value": "2024-04",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "GS, HDS"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2025-02",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "포스코이앤씨"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2025-12",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "relocation-started",
+     "date": {
+      "value": "2026-04",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/27001"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26048",
+   "officialName": "성지·궁전아파트 재건축",
+   "address": {
+    "lot": "상대원동 195-5"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "상대원동 195-5",
+   "areaM2": {
+    "state": "known",
+    "value": 26584,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 26584,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 709,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 836,
+     "source": "M",
+     "asOf": "2026-05-18",
+     "alternates": [
+      {
+       "value": 836,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1987",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 250,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "association",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "관리처분인가"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "관리처분"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2012-01",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2020"
+    },
+    {
+     "kind": "safety-diagnosis",
+     "date": {
+      "value": "2013-09",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "conditional-rebuild"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2015-03",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2017-01",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2019-01",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2019-06",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "두산건설"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2022-05",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2023-05",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2024-12",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "relocation-completed",
+     "date": {
+      "value": "2025-11",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "demolition-permitted",
+     "date": {
+      "value": "2026-03",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2026-08",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "demolition-started",
+     "date": {
+      "value": "2026-08",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26048"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26018",
+   "officialName": "도환중1구역 도시환경정비",
+   "address": {
+    "lot": "중앙동 912"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "중앙동 912",
+   "areaM2": {
+    "state": "known",
+    "value": 67233.7,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 67234,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 1345,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 1972,
+     "source": "M",
+     "asOf": "2026-05-18",
+     "alternates": [
+      {
+       "value": 1972,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "known",
+     "value": 1972,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "known",
+     "value": 240,
+     "source": "C",
+     "asOf": "2026-12-23"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1985",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "association",
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": "association",
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "착공"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "착공"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2006-11-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "plan-requested",
+     "date": {
+      "value": "2009-05-18",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "public-review",
+     "date": {
+      "value": "2009-07",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "endDate": {
+      "value": "2009-10-04",
+      "precision": "day"
+     }
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2009-07",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "endDate": {
+      "value": "2009-10-04",
+      "precision": "day"
+     }
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2010-08-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "noticeNo": "제2010-88호"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2011-01-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2011-11-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2017-06-18",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "효성+진흥"
+    },
+    {
+     "kind": "public-review",
+     "date": {
+      "value": "2018-03",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "endDate": {
+      "value": "2018-08-24",
+      "precision": "day"
+     }
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2018-03",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "endDate": {
+      "value": "2018-08-24",
+      "precision": "day"
+     }
+    },
+    {
+     "kind": "plan-requested",
+     "date": {
+      "value": "2018-03-23",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2018-09-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major",
+     "noticeNo": "제2018-207호"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2019-03-25",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2021-02-04",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "relocation-started",
+     "date": {
+      "value": "2021-06-24",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2023-09-07",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "demolition-completed",
+     "date": {
+      "value": "2023-10-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2023-12-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2024-01-15",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "general-sale",
+     "date": {
+      "value": "2024-09-13",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "quality-check",
+     "date": {
+      "value": "2025-09-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "noticeNo": "1차"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2026-05-18",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2026-06-15",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26018"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26017",
+   "officialName": "도환중2구역 도시환경정비",
+   "address": {
+    "road": "광명로 263-7"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "중앙동 196",
+   "areaM2": {
+    "state": "known",
+    "value": 39346.4,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 39346,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 713,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 1123,
+     "source": "M",
+     "asOf": "2026-05-18",
+     "alternates": [
+      {
+       "value": 1123,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "known",
+     "value": 1123,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "known",
+     "value": 510,
+     "source": "C",
+     "asOf": "2026-12-23"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1986",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "association",
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": "association",
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "M",
+     "asOf": "2026-05-18",
+     "text": "조합설립인가"
+    },
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "조합설립"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2012-01-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2020"
+    },
+    {
+     "kind": "plan-requested",
+     "date": {
+      "value": "2013-12-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "public-review",
+     "date": {
+      "value": "2014-06-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "endDate": {
+      "value": "2014-08-14",
+      "precision": "day"
+     }
+    },
+    {
+     "kind": "public-review",
+     "date": {
+      "value": "2014-11-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2015-05-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2015-09-03",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2015-11-11",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "promotion-committee-approved",
+     "date": {
+      "value": "2016-06-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2023-09-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2024-06-04",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2024-11-12",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "현대건설"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26017"
+    },
+    {
+     "source": "M",
+     "url": "https://www.data.go.kr/data/15160169/fileData.do"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26016",
+   "officialName": "삼익상대원아파트 재건축",
+   "address": {
+    "lot": "상대원동 152-3"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "상대원동 152-3",
+   "areaM2": {
+    "state": "known",
+    "value": 6067.4,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 6067,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 264,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1991",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 250,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "예정구역"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "preliminary-survey",
+     "date": {
+      "value": "2022-07",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "survey-not-needed"
+    },
+    {
+     "kind": "diagnosis-requested",
+     "date": {
+      "value": "2024-04",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "preliminary-survey",
+     "date": {
+      "value": "2024-09",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "survey-needed"
+    },
+    {
+     "kind": "diagnosis-started",
+     "date": {
+      "value": "2025-01",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "safety-diagnosis",
+     "date": {
+      "value": "2025-04",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "rebuild"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26016"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26015",
+   "officialName": "삼익금광아파트 재건축",
+   "address": {
+    "lot": "금광동 3950",
+    "road": "자혜로16번길 9"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "금광동 3950",
+   "areaM2": {
+    "state": "known",
+    "value": 12251,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 12251,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 498,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1991",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 250,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "예정구역"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "diagnosis-requested",
+     "date": {
+      "value": "2022-05-06",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "preliminary-survey",
+     "date": {
+      "value": "2022-06-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "survey-not-needed"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26015"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26014",
+   "officialName": "성남동 현대아파트 재건축",
+   "address": {
+    "lot": "성남동 3121"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "성남동 3120",
+   "areaM2": {
+    "state": "known",
+    "value": 9741,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 9741,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 375,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1992",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "예정구역"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "diagnosis-requested",
+     "date": {
+      "value": "2023-08",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "preliminary-survey",
+     "date": {
+      "value": "2023-09",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "survey-needed"
+    },
+    {
+     "kind": "diagnosis-started",
+     "date": {
+      "value": "2023-12",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "safety-diagnosis",
+     "date": {
+      "value": "2024-09",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "conditional-rebuild"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26014"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26013",
+   "officialName": "단대구역 재개발",
+   "address": {
+    "road": "산성대로437번길 7"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "단대동 108-6",
+   "areaM2": {
+    "state": "known",
+    "value": 75335.8,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 75063,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 1897,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 1228,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 1228,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "known",
+     "value": 1015,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "known",
+     "value": 213,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 213,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1985",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "LH",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "준공"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2001-12-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2005-11-07",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2005-11-24",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "대한주택공사"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2007-09-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2008-09-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2009-07-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2013-12-04",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2016-01-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "transfer-notice",
+     "date": {
+      "value": "2016-05-02",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26013"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26012",
+   "officialName": "중3구역 재개발",
+   "address": {
+    "road": "희망로 415"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "중동 1500",
+   "areaM2": {
+    "state": "known",
+    "value": 40134.3,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 40239,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 898,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 672,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 672,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "sale": {
+     "state": "known",
+     "value": 545,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "known",
+     "value": 127,
+     "source": "C",
+     "asOf": "2026-12-23",
+     "alternates": [
+      {
+       "value": 127,
+       "source": "G",
+       "asOf": "2025-09-30"
+      }
+     ]
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1970",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "LH",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "준공"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2001-12-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2006-01-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "noticeNo": "제2006-26호"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2007-03-13",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "noticeNo": "제2007-19호"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2008-02-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "noticeNo": "제2008-21호"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2009-05-08",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2009-11-14",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "partial-completion",
+     "date": {
+      "value": "2012-05-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "partial-completion",
+     "date": {
+      "value": "2012-06-06",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "partial-completion",
+     "date": {
+      "value": "2012-06-21",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "partial-completion",
+     "date": {
+      "value": "2012-07-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "move-in",
+     "date": {
+      "value": "2012-07-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2014-01-06",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26012"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26011",
+   "officialName": "은행2구역 주거환경개선",
+   "address": {
+    "road": "은행로37번길 21"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 183209.1,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 183209,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 7669,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "known",
+     "value": 3423,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "known",
+     "value": 2973,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "rental": {
+     "state": "known",
+     "value": 450,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1980~2000",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "LH",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "publicDeveloper": true,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "준공"
+    }
+   ],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2001-12-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "public-review",
+     "date": {
+      "value": "2006-03-20",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2007-10-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-agreement",
+     "date": {
+      "value": "2008-05-14",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2009-06-15",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2012-07-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "KR산업"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2015-11-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major",
+     "noticeNo": "8차"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2015-11-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major",
+     "noticeNo": "8차"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2015-11-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2016-02-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26011"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26010",
+   "officialName": "단대동 53-1번지 일원 가로주택정비",
+   "address": {
+    "lot": "단대동 53-1"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 4188,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 117,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2021-07-12",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2024-01-23",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2026-11-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26010"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26009",
+   "officialName": "삼두아파트은영빌라 가로주택정비",
+   "address": {
+    "lot": "하대원동 120-1"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 3930,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 145,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2019-07-25",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2020-10-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2021-09-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "relocation-completed",
+     "date": {
+      "value": "2022-02-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2022-11-03",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2025-04-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26009"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26008",
+   "officialName": "하대원동 220-1번지 일원 가로주택정비",
+   "address": {
+    "lot": "하대원동 220-1"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 7540.6,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 143,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2021-04-01",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2024-07-08",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2026-08-31",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26008"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26007",
+   "officialName": "금광동 3335번지 일원 가로주택정비",
+   "address": {
+    "lot": "금광동 3335"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 7424.5,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 201,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2021-07-13",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2023-10-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2025-09-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26007"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26006",
+   "officialName": "금광동 3289번지 일원 가로주택정비",
+   "address": {
+    "lot": "금광동 3289"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 7377.6,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 207,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2021-07-14",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2023-10-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2025-09-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26006"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26005",
+   "officialName": "금광동 4232번지 일원 가로주택정비",
+   "address": {
+    "lot": "금광동 4232"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 8375.3,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 218,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2021-08-03",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2024-07-08",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2026-09-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26005"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26004",
+   "officialName": "금광동 3936-1번지 일원 가로주택정비",
+   "address": {
+    "lot": "금광동 3936-1"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 5294.2,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 126,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2021-08-13",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2024-07-08",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2026-09-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26004"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26003",
+   "officialName": "금광동 4246번지 일원 가로주택정비",
+   "address": {
+    "lot": "금광동 4246"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 7188.4,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 148,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2021-08-13",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2024-07-08",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2026-09-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26003"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26002",
+   "officialName": "금광동 2950번지 일원 가로주택정비",
+   "address": {
+    "lot": "금광동 2950"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 6376.1,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 177,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2021-08-13",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2023-10-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2025-09-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26002"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-26001",
+   "officialName": "금광동 4071번지 일원 가로주택정비",
+   "address": {
+    "lot": "금광동 4071"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 9440.59,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 236,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2022-03-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2023-10-10",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2025-08-04",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/26001"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-17054",
+   "officialName": "양지동 427번지 일원 가로주택정비",
+   "address": {
+    "lot": "양지동 427"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 9494.2,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 250,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/17054"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-17053",
+   "officialName": "금광동 4022번지 일원 가로주택정비",
+   "address": {
+    "lot": "금광동 4022"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 8954.6,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 218,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/17053"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-17052",
+   "officialName": "양지동 379번지 일원 가로주택정비",
+   "address": {
+    "lot": "양지동 379"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 9602.7,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 250,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2022-06-22",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2025-04-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/17052"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-17051",
+   "officialName": "하대원동 111-7번지 일원 가로주택정비",
+   "address": {
+    "lot": "하대원동 111-7"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 9596.6,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 251,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2022-08-22",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2023-08-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/17051"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-17050",
+   "officialName": "태평동 1824일대 소규모주택정비 관리지역",
+   "address": {
+    "lot": "태평동 1824",
+    "landmark": "성남여자중학교",
+    "direction": "서"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 88570,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 2380,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "candidate-selected",
+     "date": {
+      "value": "2021-04-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "noticeNo": "1차"
+    },
+    {
+     "kind": "area-plan-approved",
+     "date": {
+      "value": "2022-01-06",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "area-plan-approved",
+     "date": {
+      "value": "2024-04-02",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/17050"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-14004",
+   "officialName": "중앙동 1644일대 소규모주택정비 관리지역",
+   "address": {
+    "lot": "중앙동 1644",
+    "landmark": "단대오거리",
+    "direction": "남"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 76478,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 2000,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "candidate-selected",
+     "date": {
+      "value": "2021-04-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "noticeNo": "1차"
+    },
+    {
+     "kind": "area-plan-approved",
+     "date": {
+      "value": "2022-01-06",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "noticeNo": "1차"
+    },
+    {
+     "kind": "area-plan-approved",
+     "date": {
+      "value": "2024-04-02",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major",
+     "noticeNo": "1차"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/14004"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-14003",
+   "officialName": "23구역(시범단지2)S6구역(장안타운4) 결합특별정비구역",
+   "address": {
+    "lot": "서현동 92, 분당동 113"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 284611.6,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 6049,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 365,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "lead-district-selected",
+     "date": {
+      "value": "2024-11-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2025-06-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2035-old-town"
+    },
+    {
+     "kind": "lead-district-designated",
+     "date": {
+      "value": "2025-12-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-01-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-03-16",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-04-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2026-06-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "한국자산신탁"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/14003"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-14002",
+   "officialName": "6구역(목련마을1)S3구역(목련마을5) 결합특별정비구역",
+   "address": {
+    "lot": "야탑동 173, 야탑동 158"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 111620,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 2475,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 280,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "lead-district-selected",
+     "date": {
+      "value": "2024-11-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2025-06-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2035-old-town"
+    },
+    {
+     "kind": "lead-district-designated",
+     "date": {
+      "value": "2025-12-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-01-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-04-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2026-06-29",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "한국토지주택공사"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/14002"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-14001",
+   "officialName": "32구역(양지마을) 특별정비구역",
+   "address": {
+    "lot": "수내동 24"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 291584.3,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 6839,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 383.79,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "lead-district-selected",
+     "date": {
+      "value": "2024-11-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2025-06-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2035-old-town"
+    },
+    {
+     "kind": "lead-district-designated",
+     "date": {
+      "value": "2025-12-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-01-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2026-07-27",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/14001"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-13074",
+   "officialName": "31구역(샛별마을)S4구역(분당동5) 결합특별정비구역",
+   "address": {
+    "lot": "분당동 38, 분당동 41"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 231037,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 5050,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 365,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "lead-district-selected",
+     "date": {
+      "value": "2024-11-28",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2025-06-09",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "2035-old-town"
+    },
+    {
+     "kind": "lead-district-designated",
+     "date": {
+      "value": "2025-12-17",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-01-19",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "zone-designated",
+     "date": {
+      "value": "2026-04-30",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "developer-designated",
+     "date": {
+      "value": "2026-06-26",
+      "precision": "day"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "하나자산신탁"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/13074"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-13073",
+   "officialName": "은행동현대아파트 재건축",
+   "address": {
+    "lot": "은행동 1932-6"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "gLot": "은행동 1932-6",
+   "areaM2": {
+    "state": "known",
+    "value": 59828.5,
+    "source": "C",
+    "asOf": "2026-12-23",
+    "alternates": [
+     {
+      "value": 59829,
+      "source": "G",
+      "asOf": "2025-09-30"
+     }
+    ]
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 1258,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1995",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [
+    {
+     "source": "G",
+     "asOf": "2025-09-30",
+     "text": "예정구역"
+    }
+   ],
+   "lifeZonePlan": true,
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2024-08",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "planRef": "legacy"
+    },
+    {
+     "kind": "preliminary-survey",
+     "date": {
+      "value": "2024-09",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "survey-needed"
+    },
+    {
+     "kind": "diagnosis-started",
+     "date": {
+      "value": "2025-05",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "safety-diagnosis",
+     "date": {
+      "value": "2025-08",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "rebuild"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/13073"
+    },
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "c-13072",
+   "officialName": "하대원동 119번지 소규모주택정비",
+   "address": {
+    "lot": "하대원동 119"
+   },
+   "addressSources": [
+    "C"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 2670.4,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "known",
+     "value": 117,
+     "source": "C",
+     "asOf": "2026-12-23"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "known",
+    "value": 249.9,
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "developerKind": {
+    "state": "known",
+    "value": "association",
+    "source": "C",
+    "asOf": "2026-12-23"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2019-04",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "contractor-selected",
+     "date": {
+      "value": "2019-07",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "party": "계룡"
+    },
+    {
+     "kind": "committee-review",
+     "date": {
+      "value": "2020-10",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "result": "conditional"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2021-08",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "management-plan-approved",
+     "date": {
+      "value": "2021-08",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "relocation-completed",
+     "date": {
+      "value": "2021-12",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "demolition-permitted",
+     "date": {
+      "value": "2022-05",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2022-11",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2023-10",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "minor"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2025-01",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page",
+     "change": "major"
+    },
+    {
+     "kind": "completion-approved",
+     "date": {
+      "value": "2025-04",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    },
+    {
+     "kind": "transfer-notice",
+     "date": {
+      "value": "2025-08",
+      "precision": "month"
+     },
+     "source": "C",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "C",
+     "url": "https://www.seongnam.go.kr/ct-pm11030403/13072"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "n-bd17",
+   "officialName": "17구역(이매촌1)",
+   "address": {},
+   "addressSources": [
+    "N2"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-collected"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "known",
+     "value": 1734,
+     "source": "N2",
+     "asOf": "2026-12-15"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "committee-review",
+     "date": null,
+     "reportedOn": "2026-12-15",
+     "result": "passed",
+     "source": "N2",
+     "grade": "bulletin"
+    }
+   ],
+   "links": [
+    {
+     "source": "N2",
+     "url": "https://snvision.seongnam.go.kr/23849"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "n-bd22",
+   "officialName": "22구역(시범단지1)",
+   "address": {},
+   "addressSources": [
+    "N2"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-collected"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "known",
+     "value": 4200,
+     "source": "N2",
+     "asOf": "2026-12-15"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "committee-review",
+     "date": null,
+     "reportedOn": "2026-12-15",
+     "result": "passed",
+     "source": "N2",
+     "grade": "bulletin"
+    }
+   ],
+   "links": [
+    {
+     "source": "N2",
+     "url": "https://snvision.seongnam.go.kr/23849"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "n-bd33",
+   "officialName": "33구역(파크타운)",
+   "address": {},
+   "addressSources": [
+    "N2"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-collected"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "known",
+     "value": 3025,
+     "source": "N2",
+     "asOf": "2026-12-15"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "committee-review",
+     "date": null,
+     "reportedOn": "2026-12-15",
+     "result": "passed",
+     "source": "N2",
+     "grade": "bulletin"
+    }
+   ],
+   "links": [
+    {
+     "source": "N2",
+     "url": "https://snvision.seongnam.go.kr/23849"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "n-bd34",
+   "officialName": "34구역(푸른마을)",
+   "address": {},
+   "addressSources": [
+    "N2"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-collected"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "known",
+     "value": 2598,
+     "source": "N2",
+     "asOf": "2026-12-15"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "committee-review",
+     "date": null,
+     "reportedOn": "2026-12-15",
+     "result": "passed",
+     "source": "N2",
+     "grade": "bulletin"
+    }
+   ],
+   "links": [
+    {
+     "source": "N2",
+     "url": "https://snvision.seongnam.go.kr/23849"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "n-bd38",
+   "officialName": "38구역(한솔마을2)",
+   "address": {},
+   "addressSources": [
+    "N2"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-collected"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "known",
+     "value": 1872,
+     "source": "N2",
+     "asOf": "2026-12-15"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "committee-review",
+     "date": null,
+     "reportedOn": "2026-12-15",
+     "result": "passed",
+     "source": "N2",
+     "grade": "bulletin"
+    }
+   ],
+   "links": [
+    {
+     "source": "N2",
+     "url": "https://snvision.seongnam.go.kr/23849"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "r-hansol5",
+   "officialName": "정자동 한솔마을5단지",
+   "address": {},
+   "addressSources": [
+    "RM"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2010-09",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2021-02",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "RM",
+     "url": "https://www.seongnam.go.kr/ct-cn050103"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "r-mujigae4",
+   "officialName": "구미동 무지개마을4단지",
+   "address": {},
+   "addressSources": [
+    "RM"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2015-09",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2021-04",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2023-11",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "RM",
+     "url": "https://www.seongnam.go.kr/ct-cn050103"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "r-neuti3",
+   "officialName": "정자동 느티마을3단지",
+   "address": {},
+   "addressSources": [
+    "RM"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2014-12",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2022-04",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2023-12",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "RM",
+     "url": "https://www.seongnam.go.kr/ct-cn050103"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "r-neuti4",
+   "officialName": "정자동 느티마을4단지",
+   "address": {},
+   "addressSources": [
+    "RM"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2014-12",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2022-04",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    },
+    {
+     "kind": "construction-started",
+     "date": {
+      "value": "2024-01",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "RM",
+     "url": "https://www.seongnam.go.kr/ct-cn050103"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "r-maehwa1",
+   "officialName": "야탑동 매화마을1단지",
+   "address": {},
+   "addressSources": [
+    "RM"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2011-01",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2022-05",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "RM",
+     "url": "https://www.seongnam.go.kr/ct-cn050103"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "r-maehwa2",
+   "officialName": "야탑동 매화마을2단지",
+   "address": {},
+   "addressSources": [
+    "RM"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2021-05",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    },
+    {
+     "kind": "project-plan-approved",
+     "date": {
+      "value": "2025-10",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "RM",
+     "url": "https://www.seongnam.go.kr/ct-cn050103"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "r-hansol6",
+   "officialName": "정자동 한솔마을6단지",
+   "address": {},
+   "addressSources": [
+    "RM"
+   ],
+   "areaM2": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "units": {
+    "existing": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "association-established",
+     "date": {
+      "value": "2026-01",
+      "precision": "month"
+     },
+     "source": "RM",
+     "grade": "page"
+    }
+   ],
+   "links": [
+    {
+     "source": "RM",
+     "url": "https://www.seongnam.go.kr/ct-cn050103"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "g-seonkyung2",
+   "officialName": "선경상대원2차아파트",
+   "address": {
+    "lot": "상대원동 279-1"
+   },
+   "addressSources": [
+    "G"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 83823,
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 2510,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1994",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "planRef": "2030",
+     "source": "G",
+     "grade": "dataset"
+    }
+   ],
+   "links": [
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "g-cheonggu",
+   "officialName": "청구아파트",
+   "address": {
+    "lot": "신흥동 2464-1"
+   },
+   "addressSources": [
+    "G"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 17942,
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 493,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1994",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "planRef": "2030",
+     "source": "G",
+     "grade": "dataset"
+    }
+   ],
+   "links": [
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "g-ilseong",
+   "officialName": "일성아파트",
+   "address": {
+    "lot": "상대원동 178-6"
+   },
+   "addressSources": [
+    "G"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 8024,
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 270,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1993",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "planRef": "2030",
+     "source": "G",
+     "grade": "dataset"
+    }
+   ],
+   "links": [
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "g-hwangsong",
+   "officialName": "시영(황송마을)아파트",
+   "address": {
+    "lot": "금광동 2450-1"
+   },
+   "addressSources": [
+    "G"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 34220,
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 990,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1993",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "planRef": "2030",
+     "source": "G",
+     "grade": "dataset"
+    }
+   ],
+   "links": [
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "g-doosan",
+   "officialName": "두산아파트",
+   "address": {
+    "lot": "신흥동 2024"
+   },
+   "addressSources": [
+    "G"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 21590,
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 570,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1993",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "planRef": "2030",
+     "source": "G",
+     "grade": "dataset"
+    }
+   ],
+   "links": [
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "g-hanshin",
+   "officialName": "한신아파트",
+   "address": {
+    "lot": "신흥동 2463-1"
+   },
+   "addressSources": [
+    "G"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 22374,
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 585,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1990",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "planRef": "2030",
+     "source": "G",
+     "grade": "dataset"
+    }
+   ],
+   "links": [
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "id": "g-nongol",
+   "officialName": "선경논골아파트",
+   "address": {
+    "lot": "단대동 6"
+   },
+   "addressSources": [
+    "G"
+   ],
+   "areaM2": {
+    "state": "known",
+    "value": 8533,
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "units": {
+    "existing": {
+     "state": "known",
+     "value": 426,
+     "source": "G",
+     "asOf": "2025-09-30"
+    },
+    "planned": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "sale": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "rental": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "unspecified": {
+     "state": "missing",
+     "reason": "not-in-source"
+    },
+    "officetel": {
+     "state": "missing",
+     "reason": "not-in-source"
+    }
+   },
+   "builtYear": {
+    "state": "known",
+    "value": "1991",
+    "source": "G",
+    "asOf": "2025-09-30"
+   },
+   "farLimit": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "developerKind": {
+    "state": "missing",
+    "reason": "not-in-source"
+   },
+   "publicDeveloper": false,
+   "sourceStages": [],
+   "events": [
+    {
+     "kind": "basic-plan",
+     "date": {
+      "value": "2019-05-27",
+      "precision": "day"
+     },
+     "planRef": "2030",
+     "source": "G",
+     "grade": "dataset"
+    }
+   ],
+   "links": [
+    {
+     "source": "G",
+     "url": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=S62GFEEN7JMLMA0PH6CF19108891&infSeq=1"
+    }
+   ],
+   "checkedOn": "2026-12-23"
+  }
+ ]
+}

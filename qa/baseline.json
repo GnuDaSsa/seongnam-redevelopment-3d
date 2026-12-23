@@ -1,0 +1,14 @@
+{
+  "projects": { "total": 70, "fromCity": 51, "extra": 19 },
+  "byType": { "redevelopment": 19, "reconstruction": 15, "street-housing": 14, "special-zone": 9, "remodeling": 7, "management-area": 2, "residential-environment": 2, "small-scale": 1, "urban-complex": 1 },
+  "byGu": { "수정구": 22, "중원구": 32, "분당구": 16 },
+  "byTrack": { "association": 46, "public": 24 },
+  "byGrade": { "outline": 19, "point": 47, "dong": 4, "none": 0 },
+  "byPhase": { "plan": 17, "zone": 3, "body": 17, "approval": 14, "works": 8, "done": 9, "unknown": 2 },
+  "cityEvents": { "lines": 390, "skipped": 3, "split": 4, "deduped": 5, "events": 386 },
+  "dongs": 4,
+  "shapes": 31,
+  "policies": 11,
+  "policyLinks": 101,
+  "sourceRows": { "C": 71, "M": 11, "G": 39, "A": 433, "R": 4708 }
+}

@@ -1,0 +1,116 @@
+// 현재 단계 판정. docs/DATA_MODEL.md 4절·6절.
+import { eventDay } from './classify.ts'
+import type { DiagnosisResult, EventKind, Phase, ProjectEvent, ProjectType, StageState, StepId, Track } from './types.ts'
+
+export const PHASE_OF_STEP: Record<StepId, Phase> = {
+  plan: 'plan', diagnosis: 'plan',
+  zone: 'zone',
+  committee: 'body', association: 'body', developer: 'body', review: 'body',
+  'project-plan': 'approval', 'management-plan': 'approval',
+  relocation: 'works', construction: 'works',
+  completion: 'done', transfer: 'done',
+}
+
+export const PHASES: readonly Phase[] = ['plan', 'zone', 'body', 'approval', 'works', 'done']
+
+const ALWAYS_PUBLIC: ReadonlySet<ProjectType> = new Set<ProjectType>(['special-zone', 'urban-complex', 'residential-environment', 'management-area'])
+
+/** 방식 고르기. publicDeveloper: 원천의 시행자 글이 LH·주택공사·市 */
+export function trackOf(type: ProjectType, events: readonly ProjectEvent[], publicDeveloper: boolean): Track {
+  return ALWAYS_PUBLIC.has(type) || publicDeveloper || events.some((e) => e.kind === 'developer-designated') ? 'public' : 'association'
+}
+
+const AFTER_APPROVAL: StepId[] = ['relocation', 'construction', 'completion', 'transfer']
+
+export function stepsFor(type: ProjectType, track: Track): StepId[] {
+  switch (type) {
+    case 'redevelopment':
+      return track === 'public'
+        ? ['plan', 'zone', 'developer', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
+        : ['plan', 'zone', 'committee', 'association', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
+    case 'reconstruction':
+      return ['plan', 'diagnosis', 'zone', 'committee', 'association', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
+    case 'street-housing':
+    case 'small-scale':
+      return ['association', 'review', 'project-plan', ...AFTER_APPROVAL]
+    case 'management-area':
+      return ['plan', 'zone']
+    case 'residential-environment':
+      return ['plan', 'zone', 'project-plan', 'construction', 'completion']
+    case 'special-zone':
+      return ['plan', 'zone', 'developer', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
+    case 'urban-complex':
+      return ['plan', 'zone', 'developer', 'project-plan', 'construction', 'completion']
+    case 'remodeling':
+      return ['association', 'project-plan', 'construction', 'completion']
+  }
+}
+
+const STEP_OF_KIND: Partial<Record<EventKind, StepId>> = {
+  'basic-plan': 'plan', 'candidate-selected': 'plan', 'plan-requested': 'plan', 'rights-base-date': 'plan',
+  'public-review': 'plan', 'lead-district-selected': 'plan', 'lead-district-designated': 'plan',
+  'preliminary-survey': 'plan', 'diagnosis-requested': 'plan', 'diagnosis-started': 'plan',
+  'zone-designated': 'zone', 'area-plan-approved': 'zone',
+  'promotion-committee-approved': 'committee',
+  'association-established': 'association',
+  'developer-designated': 'developer', 'residents-council-approved': 'developer',
+  'project-plan-approved': 'project-plan',
+  'management-plan-approved': 'management-plan',
+  'relocation-started': 'relocation', 'relocation-completed': 'relocation', 'demolition-permitted': 'relocation',
+  'demolition-started': 'relocation', 'demolition-completed': 'relocation',
+  'construction-started': 'construction',
+  'completion-approved': 'completion',
+  'transfer-notice': 'transfer',
+}
+
+/** 사건이 가는 칸. 칸이 없으면 null(타임라인에만 보인다). */
+export function stepOf(event: ProjectEvent, type: ProjectType): StepId | null {
+  const small = type === 'street-housing' || type === 'small-scale'
+  if (event.kind === 'committee-review') return small ? 'review' : 'plan'
+  if (event.kind === 'safety-diagnosis') return event.result === 'rebuild' || event.result === 'conditional-rebuild' ? 'diagnosis' : null
+  if (event.kind === 'management-plan-approved' && small) return 'project-plan'
+  return STEP_OF_KIND[event.kind] ?? null
+}
+
+const reached = (event: ProjectEvent, asOf: string) => {
+  const day = eventDay(event)
+  return !event.planned && day !== '' && day <= asOf.slice(0, day.length)
+}
+
+export function stageOf(type: ProjectType, events: readonly ProjectEvent[], asOf: string, publicDeveloper = false): StageState {
+  const track = trackOf(type, events, publicDeveloper)
+  const order = stepsFor(type, track)
+  const past = events.filter((e) => reached(e, asOf)).sort((a, b) => eventDay(a).localeCompare(eventDay(b)))
+
+  const byStep = new Map<StepId, ProjectEvent[]>()
+  const changes = new Map<StepId, number>()
+  for (const event of past) {
+    const step = stepOf(event, type)
+    if (!step || !order.includes(step)) continue
+    if (event.change) changes.set(step, (changes.get(step) ?? 0) + 1)
+    else byStep.set(step, [...(byStep.get(step) ?? []), event])
+  }
+  const at = order.reduce((last, id, i) => (byStep.has(id) ? i : last), -1)
+  const step = at < 0 ? null : order[at]
+
+  // 멈춤 뒤에 다시 지정한 일이 없을 때만 halted
+  const stop = past.map((e) => e.kind === 'zone-cancelled' || e.kind === 'designation-cancelled').lastIndexOf(true)
+  const halted = stop >= 0 && !past.slice(stop + 1).some((e) => e.kind === 'zone-designated' || e.kind === 'developer-designated')
+
+  const diagnosis = [...past].reverse().find((e) => (e.kind === 'preliminary-survey' || e.kind === 'safety-diagnosis') && e.result)?.result as DiagnosisResult | undefined
+
+  return {
+    track,
+    step,
+    phase: step ? PHASE_OF_STEP[step] : null,
+    status: halted ? 'halted' : step === 'completion' || step === 'transfer' ? 'completed' : events.length === 0 ? 'unknown' : 'active',
+    latest: past.at(-1) ?? null,
+    ...(diagnosis ? { diagnosis } : {}),
+    steps: order.map((id, i) => {
+      const found = byStep.get(id)
+      const state = at < 0 ? 'no-record' : i === at ? 'current' : i > at ? 'next' : found ? 'done' : 'no-record'
+      const date = found?.find((e) => e.date)?.date
+      return { id, state, ...(date ? { date } : {}), changes: changes.get(id) ?? 0 }
+    }),
+  }
+}

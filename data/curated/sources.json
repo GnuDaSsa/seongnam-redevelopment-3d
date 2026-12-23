@@ -110,13 +110,25 @@
   {
     "id": "B",
     "title": "바탕 지도(건물·도로·지형)",
-    "provider": "OpenStreetMap 기여자 · Overture Maps · AWS Terrain Tiles",
+    "provider": "OpenStreetMap 기여자 · East Asian Buildings · AWS Terrain Tiles",
     "url": "https://www.openstreetmap.org/copyright",
     "retrieved": "2026-12-23",
     "asOf": null,
-    "license": "ODbL 등. 건물 자료의 원 추출일·판 기록 없음",
+    "license": "OpenStreetMap ODbL-1.0 + East Asian Buildings(doi:10.5281/zenodo.8174931) CC BY 4.0",
     "grade": "openmap",
-    "inRepo": "conditional",
-    "rows": 36420
+    "inRepo": "committed",
+    "rows": 43170
+  },
+  {
+    "id": "J",
+    "title": "지번 좌표(상가정보 · 성남시 시설물 자료)",
+    "provider": "소상공인시장진흥공단 · 성남시",
+    "url": "https://www.data.go.kr/data/15083033/fileData.do",
+    "retrieved": "2026-12-23",
+    "asOf": "2026-09-30",
+    "license": "이용허락범위 제한 없음",
+    "grade": "dataset",
+    "inRepo": "committed",
+    "rows": 9585
   }
 ]

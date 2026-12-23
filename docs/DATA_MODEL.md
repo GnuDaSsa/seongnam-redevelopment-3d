@@ -101,7 +101,7 @@ export type StepId =
 
 export type Status = 'active' | 'completed' | 'halted' | 'unknown'
 
-export type SourceId = 'C' | 'M' | 'G' | 'A' | 'R' | 'O' | 'RM' | 'N2' | 'L' | 'B'
+export type SourceId = 'C' | 'M' | 'G' | 'A' | 'R' | 'O' | 'RM' | 'N2' | 'L' | 'B' | 'J'
 
 /** page: 기관 공식 페이지에 적힌 값 · dataset: 기관 공개 데이터 · bulletin: 시 소식지 · openmap: 공개 지도 */
 export type EvidenceGrade = 'page' | 'dataset' | 'bulletin' | 'openmap'
@@ -789,7 +789,7 @@ export interface SourceInfo {
   "byGrade": { "outline": 19, "point": 47, "dong": 4, "none": 0 },
   "byPhase": { "plan": 17, "zone": 3, "body": 17, "approval": 14, "works": 8, "done": 9, "unknown": 2 },
   "cityEvents": { "lines": 390, "skipped": 3, "split": 4, "deduped": 5, "events": 386 },
-  "dongs": 13,
+  "dongs": 4,
   "shapes": 31,
   "policies": 11,
   "policyLinks": 101,
