@@ -1,6 +1,6 @@
 {
   "currentGoal": "성남 재개발·재건축 3D 지도 v1 을 로컬 서버에서 소유자에게 보여 준다",
-  "status": "designed",
+  "status": "in_progress",
   "currentContract": "docs/contracts/01-scaffold-basemap.md",
   "contracts": {
     "01-scaffold-basemap": "todo",
@@ -17,11 +17,11 @@
     "법정 경계 자료를 받을지(브이월드 로그인, 성남시 제공 신청)",
     "공공주택지구·도시개발 12건을 나중에 넣을지"
   ],
-  "nextStep": "메인 세션이 계약 01 과 02 를 동시에 맡긴다. 그 전에 git 첫 커밋은 .gitignore 가 들어간 상태에서만 한다.",
-  "lastUpdated": "2026-12-23",
+  "nextStep": "독립 검증(자료·화면) 결과 판정과 수정 → 소유자 확인 → 공개 저장소 → agy 검토.",
+  "lastUpdated": "2026-12-23T14:16:48.870378+00:00",
   "verification": {
-    "lastCommand": "",
-    "lastResult": "not-run",
-    "notes": "설계 문서만 있다. 코드와 검사 명령은 아직 없다."
+    "lastCommand": "npm run verify",
+    "lastResult": "passed",
+    "notes": "정책 20묶음, 브라우저 15개 시나리오. 실제 휴대전화와 고시문 대조는 하지 않음."
   }
 }

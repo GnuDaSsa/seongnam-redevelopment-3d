@@ -27,3 +27,10 @@
 - B 건물 자료의 원 추출일과 판본.
 
 03 계약이 채운다
+
+## 갱신 방법
+
+1. 원천을 `data/source/<원천>/` 에 새로 받고 `SOURCE.md` 의 날짜를 고친다.
+2. `npm run data:normalize` → `npm run data:build` → `npm run map:build` → `npm run font:build` 순서로 돌린다.
+3. 건수가 바뀌면 까닭을 `docs/decisions.md` 에 적은 뒤 `qa/baseline.json` 을 고친다.
+4. `npm run verify` 를 통과시킨다.

@@ -5,12 +5,12 @@
  * 포트는 QA_PORT 로 바꾼다. 결과는 qa/verify.json (저장소에는 올리지 않는다).
  */
 import { spawn } from 'node:child_process'
-import { existsSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const quick = process.argv.includes('--quick')
-const port = process.env.QA_PORT ?? '48290'
+const port = process.env.QA_PORT ?? '4174'
 const base = `http://127.0.0.1:${port}/`
 const bin = (name) => fileURLToPath(new URL(`../node_modules/.bin/${name}`, import.meta.url))
 
@@ -41,13 +41,6 @@ async function browser() {
   }
 }
 
-/** 검사 파일이 아직 없는 단계는 실패가 아니라 「아직 없음」으로 건너뛴다. */
-const stageIf = (file, name, stage) => {
-  if (existsSync(new URL(`../${file}`, import.meta.url))) return [[name, stage]]
-  console.log(`아직 없음  ${name} (${file})`)
-  return []
-}
-
 // 같은 묶음은 서로 기대지 않으므로 동시에 돌린다. 묶음 하나가 실패하면 다음 묶음으로 가지 않는다.
 const groups = [
   [
@@ -56,12 +49,10 @@ const groups = [
     ['단위 테스트', () => run(bin('vitest'), ['run'])],
   ],
   [['빌드', () => run(bin('vite'), ['build'])]],
-  [
-    ...stageIf('qa/policy.mjs', '정책 검사', () => run(process.execPath, ['qa/policy.mjs'])),
-    ...(quick ? [] : stageIf('qa/e2e.mjs', '브라우저 검증', browser)),
-  ],
+  [['정책 검사', () => run(process.execPath, ['qa/policy.mjs'])], ...(quick ? [] : [['브라우저 검증', browser]])],
 ]
 const results = []
+const began = Date.now()
 for (const group of groups) {
   await Promise.all(group.map(async ([name, stage]) => {
     const t = Date.now()
@@ -75,5 +66,5 @@ for (const group of groups) {
 }
 const passed = results.length === groups.flat().length && results.every((r) => r.ok)
 writeFileSync(fileURLToPath(new URL('./verify.json', import.meta.url)), `${JSON.stringify({ at: new Date().toISOString(), mode: quick ? 'quick' : 'full', passed, results }, null, 2)}\n`)
-console.log(passed ? '전체 통과' : '검증 실패')
+console.log(`${passed ? '전체 통과' : '검증 실패'} · ${((Date.now() - began) / 1000).toFixed(1)}s`)
 process.exit(passed ? 0 : 1)
