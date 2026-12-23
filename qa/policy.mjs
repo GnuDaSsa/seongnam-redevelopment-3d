@@ -9,7 +9,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'n
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync, gzipSync } from 'node:zlib'
-import { copyCheck } from './lib/copy-check.mjs'
+import { NAME_LIMIT, compareCounts, copyCheck, grown, longNames, pieces } from './lib/copy-check.mjs'
 import { fontProblems } from './lib/font-size.mjs'
 
 const root = realpathSync(fileURLToPath(new URL('..', import.meta.url)))
@@ -140,6 +140,9 @@ check(plan2030.length === 17, `plan-2030 연결 ${plan2030.length}건(17건이�
 for (const id of ['g-seonkyung2', 'g-cheonggu', 'g-ilseong', 'g-hwangsong', 'g-doosan', 'g-hanshin', 'g-nongol']) {
   check(plan2030.find((l) => l.projectId === id)?.source === 'G', `${id}: plan-2030 연결(원천 G)이 없다`)
 }
+// 신흥3 시공자 선정의 근거는 그 기사 원천(N3)이다(#20).
+const contractor = projects.find((p) => p.id === 'c-27031')?.events.filter((e) => e.kind === 'contractor-selected' && e.source !== 'C') ?? []
+check(contractor.length === 1 && contractor[0].source === 'N3', 'c-27031: 시공자 선정의 근거 원천이 N3 이 아니다')
 const far = projects.find((p) => p.id === 'c-13072')?.farLimit
 check(far && ![far, ...(far.alternates ?? [])].some((v) => v.value === 30.96), 'c-13072: 용적률 칸에 건폐율 값이 있다')
 
@@ -243,12 +246,14 @@ const hasCommits = isRepo && tryGit(['rev-parse', '--verify', '-q', 'HEAD']) !==
 // 5.2 원문 대조 준비: 원천이 로컬에 있을 때만. 판정은 lib/copy-check.mjs, 이름은 자료에서 읽는다.
 const CITY = 'data/source/seongnam-city-projects/projects.json'
 const texts = json('public/data/texts.json')
-const names = [
-  ...policyFile.policies.map((p) => p.name),
-  ...sources.flatMap((s) => [s.title, s.provider]),
-  ...projects.flatMap((p) => [p.name, p.officialName, p.location.gu, p.location.dong, p.location.adminDong, ...Object.values(p.location.address)]),
-  ...[...Object.values(texts.types), ...Object.values(texts.steps)].map((t) => t.name),
-].filter(Boolean)
+const nameFields = [
+  ...policyFile.policies.map((p) => [`policies.json ${p.id}.name`, p.name]),
+  // 제공 기관은 저작권 표시라 줄이지 않는다. 「 · 」로 나열한 기관을 하나씩 센다.
+  ...sources.flatMap((s) => [[`sources.json ${s.id}.title`, s.title], ...s.provider.split(' · ').map((name) => [`sources.json ${s.id}.provider`, name])]),
+  ...projects.flatMap((p) => [['name', p.name], ['officialName', p.officialName], ['gu', p.location.gu], ['dong', p.location.dong], ['adminDong', p.location.adminDong], ...Object.entries(p.location.address)].map(([k, v]) => [`projects.json ${p.id}.${k}`, v])),
+  ...Object.entries({ ...texts.types, ...texts.steps }).map(([k, t]) => [`texts.json ${k}.name`, t.name]),
+].filter(([, text]) => text).map(([where, text]) => ({ where, text }))
+const names = nameFields.map((f) => f.text)
 const copy = existsSync(at(CITY)) ? copyCheck(json(CITY).flatMap((row) => (row.history ?? []).map((text) => ({ id: row.id, text }))), names) : null
 /** 걸린 곳과 길이만 적는다. 원문은 찍지 않는다. */
 const copied = (text, where) => {
@@ -259,12 +264,13 @@ const copiedData = (value, where, path = '') => {
   if (typeof value === 'string') copied(value, `${where}${path}`)
   else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) copiedData(v, where, `${path}.${v?.id ?? k}`)
 }
-/** 5.2 가 정한 자료 폴더. 그 밖(문서·코드)에 옮겨 적은 것은 파일 이름만 경고로 알린다. */
+/** 5.2 가 정한 자료 폴더. 그 밖(문서·코드)은 파일마다 걸린 조각 수가 기준값보다 늘지 않아야 한다. */
 const DATA_DIRS = /^(public\/data|data\/curated|data\/normalized)\//
-const quoted = new Set()
+const outside = {}
 rule('5.2 원천 이력 문장')
+for (const { where, length } of longNames(nameFields)) check(false, `${where}: 이름 칸의 글 ${length}자(${NAME_LIMIT}자까지)`)
 if (copy) for (const [f, data] of parsed) copiedData(data, f)
-else skipped.push('5.2 원천 이력 문장 대조: 원본 없음, 건너뜀')
+else skipped.push('5.2 원천 이력 문장 대조(자료 폴더와 그 밖의 파일·이력): 원본 없음, 건너뜀')
 
 rule('5.3 허용한 칸만')
 const words = (s) => s.split(/\s+/)
@@ -320,7 +326,7 @@ else {
   /** 로컬 전용 원천은 이름을 바꿔 올려도 잡는다. */
   const G_HEADER = ['시군명', '사업단계', '사업유형', '정비구역명'].join(',')
   const binary = (buffer) => buffer.subarray(0, 8000).includes(0)
-  const inspect = (buffer, path, where) => {
+  const inspect = (buffer, path, where, current = false) => {
     let body = buffer
     if (path.endsWith('.gz')) body = gunzipSync(buffer)
     if (binary(body) || path === 'package-lock.json') return
@@ -330,7 +336,9 @@ else {
     check(!(/"history"\s*:\s*\[/.test(text) && /"attachments"\s*:\s*\[/.test(text)), `${where}: 시청 원본 모양의 JSON`)
     if (!copy) return
     if (!DATA_DIRS.test(path)) {
-      if (copy.find(text).length) quoted.add(path)
+      // 이력의 것은 아래에서 커밋 앞뒤를 견준다.
+      const count = current ? pieces(copy, text) : 0
+      if (count) outside[path] = count
       return
     }
     if (/\.(geo)?json$/.test(path)) { try { copiedData(JSON.parse(text), where); return } catch { /* 깨진 JSON 은 글로 본다 */ } }
@@ -341,7 +349,13 @@ else {
   for (const f of tracked) if (existsSync(at(f))) {
     const buffer = readFileSync(at(f))
     seen.add(createHash('sha1').update(`blob ${buffer.length}\0`).update(buffer).digest('hex'))
-    inspect(buffer, f, f)
+    inspect(buffer, f, f, true)
+  }
+  if (copy) {
+    rule('5.2 원천 이력 문장')
+    const { over, under } = compareCounts(outside, baseline.copied.files)
+    for (const f of over) check(false, `${f.file}: 원천 이력 글 조각 ${f.count}개(기준값 ${f.allowed}). 옮겨 적은 글을 지운다`)
+    for (const f of under) warnings.push(`${f.file}: 원천 이력 글 조각이 ${f.allowed} → ${f.count} 로 줄었다. qa/baseline.json 의 copied.files 를 낮춘다`)
   }
 
   if (hasCommits) {
@@ -364,6 +378,22 @@ else {
       .filter((f) => forbidden(f))
     if (!locals.length) skipped.push('5.1 로컬 전용 파일과 내용 대조: 원천이 이 환경에 없음')
     else git(['hash-object', ...locals]).split('\n').filter(Boolean).forEach((id, i) => check(!all.has(id), `${locals[i]} 와 같은 내용이 이력에 있다`))
+
+    // 기준 커밋 뒤의 커밋은 자료 폴더 밖 파일의 조각 수를 늘리지 못한다(늘렸다가 지운 것도 남는다).
+    if (copy) {
+      rule('5.2 원천 이력 문장')
+      const { since } = baseline.copied
+      if (git(['rev-parse', '--is-shallow-repository']).trim() === 'true') skipped.push('5.2 커밋별 조각 수: 얕은 복제')
+      else if (check(tryGit(['cat-file', '-e', `${since}^{commit}`]) !== null, 'qa/baseline.json 의 copied.since 커밋이 없다')) {
+        const log = git(['-c', 'core.quotePath=false', 'log', '--all', `^${since}`, '--diff-merges=first-parent', '--raw', '--no-abbrev', '-M', '--format=%x01%h'])
+        const count = (blob) => {
+          const buffer = git(['cat-file', 'blob', blob], { encoding: null })
+          return binary(buffer) ? 0 : pieces(copy, buffer.toString('utf8'))
+        }
+        const skip = (path) => DATA_DIRS.test(path) || path === 'package-lock.json' || /\.(gz|png|woff2|bin)$/.test(path)
+        for (const g of grown(log, count, skip)) check(false, `커밋 ${g.commit} ${g.path}: 원천 이력 글 조각 ${g.was} → ${g.now}`)
+      }
+    }
 
     rule('5.7 커밋 글과 작성자')
     for (const entry of git(['log', '--all', '--format=%h%x00%ae%x00%ce%x00%an %cn%x00%B%x01']).split('\x01').filter((e) => e.trim())) {
@@ -404,7 +434,7 @@ if (check(existsSync(at('dist/index.html')), 'dist 가 없다. npm run build 를
   if (kb + worker > 450) warnings.push(`지도 워커까지 더하면 ${(kb + worker).toFixed(0)}KB 로 450KB 를 넘는다(대피지도와 같이 index.html 이 부르는 JS 로 판정)`)
 }
 
-if (quoted.size) warnings.push(`자료 폴더 밖 ${quoted.size}개 파일에 시청 이력 줄과 같은 글이 있다(지금 파일·이력): ${[...quoted].join(', ')}`)
+if (Object.keys(outside).length) warnings.push(`자료 폴더 밖 ${Object.keys(outside).length}개 파일에 시청 이력과 같은 조각 ${Object.values(outside).reduce((a, b) => a + b, 0)}개(기준값까지 허용)`)
 skipped.forEach((s) => console.log(`건너뜀  ${s}`))
 warnings.forEach((w) => console.log(`경고  ${w}`))
 if (weight) console.log(weight)

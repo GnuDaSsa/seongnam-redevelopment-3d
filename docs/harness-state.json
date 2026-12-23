@@ -1,7 +1,7 @@
 {
   "currentGoal": "성남 재개발·재건축 3D 지도 v1 을 로컬 서버에서 소유자에게 보여 준다",
   "status": "in_progress",
-  "currentContract": "docs/contracts/08-review-r1.md",
+  "currentContract": "docs/contracts/09-review-r2.md",
   "contracts": {
     "01-scaffold-basemap": "done",
     "02-curated-content": "done",
@@ -10,7 +10,8 @@
     "05-panels": "done",
     "06-verify-harness": "done",
     "07-data-update": "done",
-    "08-review-r1": "done"
+    "08-review-r1": "done",
+    "09-review-r2": "done"
   },
   "blockers": [],
   "ownerDecisionsPending": [
@@ -19,11 +20,11 @@
     "법정 경계 자료를 받을지(브이월드 로그인, 성남시 제공 신청)",
     "공공주택지구·도시개발 12건을 나중에 넣을지"
   ],
-  "nextStep": "agy 검토 r2 → 판정·수정.",
-  "lastUpdated": "2026-12-23T23:16:32.130285+00:00",
+  "nextStep": "agy 검토 r3(마지막) → 판정·수정 → 소유자 확인.",
+  "lastUpdated": "2026-12-23T23:47:53.480824+00:00",
   "verification": {
     "lastCommand": "npm run verify",
     "lastResult": "passed",
-    "notes": "정책 22묶음, 브라우저 38개 시나리오. 실제 휴대전화, Safari, 삼성 인터넷, 고시문 대조는 하지 않음."
+    "notes": "정책 22묶음, 브라우저 44개 시나리오. 실제 휴대전화, Safari, 삼성 인터넷, 고시문 대조는 하지 않음."
   }
 }

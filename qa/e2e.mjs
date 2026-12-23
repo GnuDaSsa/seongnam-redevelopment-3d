@@ -263,7 +263,7 @@ const details = () => scenario('5·13 상세 5건과 늘 보이는 출처 표시
   await inspectScreen(page, '양지동 427 상세')
   await back(page)
   await pick(page, 'c-27003')
-  await has(detail, '자료마다 다름', '마지막 기록 2022년 7월')
+  await has(detail, '자료마다 다름', '3년 넘게 새 기록이 없습니다(마지막 기록 2022년 7월). 사업이 멈췄는지, 자료가 갱신되지 않은 것인지는 알 수 없습니다.')
   await inspectScreen(page, '상대원2 상세')
   assert.deepEqual(page.errors, [], '콘솔 오류')
 }))
@@ -591,15 +591,10 @@ const largeText = (context) => context.route(BASE, async (route) => {
   await route.fulfill({ response, body: (await response.text()).replace('</head>', '<style>html { font-size: 200% }</style></head>') })
 })
 
-const tiltAndChooser = () => scenario('R6 입체→탑뷰 확대 유지, 겹친 점 고르기(화살표·Enter·Esc)', () => withApp(DESKTOP, async (page) => {
+/** 첫 화면에서 점이 겹쳐 고르는 창이 뜨는 자리 */
+async function overlapPoint(page) {
   await ready(page)
   await mapIdle(page)
-  const before = await camera(page)
-  await page.getByRole('button', { name: '기울여 보기(입체)' }).click()
-  await until(page, () => !window.__qa().isMoving() && window.__qa().getPitch() > 50)
-  await page.getByRole('button', { name: '위에서 보기(탑뷰)' }).click()
-  await until(page, () => !window.__qa().isMoving() && window.__qa().getPitch() < 1)
-  assert.ok(Math.abs((await camera(page)).zoom - before.zoom) < 0.01, '확대가 달라졌다')
   await settle(page)
   const anchors = data('projects.json').projects.filter((p) => p.location.grade === 'point').map((p) => p.location.anchor)
   const at = await page.evaluate((list) => {
@@ -609,6 +604,19 @@ const tiltAndChooser = () => scenario('R6 입체→탑뷰 확대 유지, 겹친 
       && document.elementFromPoint(a.x, a.y)?.tagName === 'CANVAS' && !m.queryRenderedFeatures([a.x, a.y], { layers: ['project-badge'] }).length)
   }, anchors)
   assert.ok(at, '첫 화면에 겹친 점이 없다')
+  return at
+}
+
+const tiltAndChooser = () => scenario('R6 입체→탑뷰 확대 유지, 겹친 점 고르기(화살표·Enter·Esc)', () => withApp(DESKTOP, async (page) => {
+  await ready(page)
+  await mapIdle(page)
+  const before = await camera(page)
+  await page.getByRole('button', { name: '기울여 보기(입체)' }).click()
+  await until(page, () => !window.__qa().isMoving() && window.__qa().getPitch() > 50)
+  await page.getByRole('button', { name: '위에서 보기(탑뷰)' }).click()
+  await until(page, () => !window.__qa().isMoving() && window.__qa().getPitch() < 1)
+  assert.ok(Math.abs((await camera(page)).zoom - before.zoom) < 0.01, '확대가 달라졌다')
+  const at = await overlapPoint(page)
   const chooser = page.getByRole('dialog', { name: '겹친 사업 고르기' })
   const options = chooser.locator('li button')
   const focused = (n) => options.nth(n).evaluate((el) => el === document.activeElement)
@@ -860,7 +868,7 @@ const keepFilters = () => scenario('#11 동 목록의 「전체 보기」는 필
   const open = `${BASE}#dong=${encodeURIComponent('양지동')}`
   await withApp(MOBILE, async (page) => {
     await page.locator('.notice--view').waitFor()
-    await sheetTo(page, 'high')
+    await page.locator('.list__find').click()
     await page.getByRole('combobox', { name: '정렬' }).selectOption('name')
     await page.getByRole('button', { name: /^구/ }).click()
     await page.getByRole('button', { name: '수정구', exact: true }).click()
@@ -953,13 +961,179 @@ const focusKept = () => scenario('#12 누르면 사라지는 단추 뒤의 초�
   assert.equal(await focused(), '.list__count', '「전체 보기」 뒤 건수 줄')
 }))
 
+// ── 계약 09 완료 조건(#13 #14 #15 #17 #20 #22 #23 #24. #16 은 5, #18·#19 는 단위 테스트) ──
+const top = async (locator) => (await locator.boundingBox()).y
+
+const foldedFind = () => scenario('#13 좁힌 목록: 중간 시트는 「검색·필터」 뒤, 펼치거나 높으면 카드 위(390·360)', async () => {
+  for (const width of [390, 360]) {
+    await withApp({ ...MOBILE, viewport: { width, height: 844 } }, async (page) => {
+      for (const hash of [`dong=${encodeURIComponent('양지동')}`, 'lens=redevelopment:committee:association']) {
+        const where = `${width}px ${hash.split('=')[0]}`
+        await page.goto(`${BASE}#${hash}`)
+        await page.locator('.notice--view').waitFor()
+        const find = page.locator('.list__find')
+        const search = page.locator('input.search')
+        const card = page.locator('.card').first()
+        await narrowedAtMid(page, where)
+        assert.equal(await find.getAttribute('aria-expanded'), 'false', `${where}: 처음부터 펼쳐져 있다`)
+        assert.equal(await search.count(), 0, `${where}: 접었는데 검색 칸이 있다`)
+        await find.click()
+        assert.equal(await find.getAttribute('aria-expanded'), 'true')
+        assert.ok(await top(search) < await top(card) && await top(page.locator('.filters')) < await top(card), `${where}: 검색·필터가 카드 뒤에 있다`)
+        await page.locator('[data-group="gus"]').click()
+        await page.getByRole('button', { name: '수정구', exact: true }).click()
+        await find.click()
+        assert.equal(await search.count(), 0)
+        assert.equal((await find.innerText()).trim(), '검색·필터 1', `${where}: 고른 필터 수`)
+        assert.ok(await find.evaluate((el) => el.classList.contains('list__find--on')), `${where}: 고른 필터가 있다는 표시`)
+        await mobileLayout(page, where)
+        await sheetTo(page, 'high')
+        assert.equal(await find.count(), 0, `${where}: 높은 시트에 펼침 단추`)
+        assert.ok(await top(search) < await top(card), `${where}: 높은 시트에서 검색이 카드 뒤에 있다`)
+        await sheetTo(page, 'mid')
+      }
+    })
+  }
+})
+
+const trackedSteps = () => scenario('#14 시행 방식: 이름·설명, 고른 방식만 센 건수와 목록, 주소 lens·track', () => withApp(MOBILE, async (page) => {
+  const { projects } = data('projects.json')
+  const here = (type, step, track) => projects.filter((p) => p.type === type && p.stage.step === step && (!track || p.stage.track === track)).length
+  const query = () => Object.fromEntries(new URLSearchParams(new URL(page.url()).hash.slice(1)))
+  const chip = (name) => page.locator('.procedure__track').getByRole('button', { name, exact: true })
+  const counts = () => page.locator('.procedure li').evaluateAll((items) => items.map((li) => Number(li.textContent.match(/지금 이 단계인 사업 (\d+)곳/)?.[1])))
+  const { stepsFor } = await dev.ssrLoadModule('/src/model/stage.ts')
+  await page.goto(`${BASE}#tab=policies`)
+  await chip('조합 방식').waitFor()
+  await sheetTo(page, 'high')
+  assert.equal(await page.locator('.procedure__track legend').innerText(), '시행 방식')
+  assert.ok((await page.locator('.procedure__track legend').boundingBox()).width > 20, '「시행 방식」 이 눈에 보이지 않는다')
+  assert.ok(await page.getByText('조합 방식은 소유자들이 조합을 만들어 사업을 맡고, 공공·지정 시행은 지정된 공공기관이나 신탁회사 등이 맡습니다.').isVisible(), '방식 설명')
+  for (const [track, name] of [['association', '조합 방식'], ['public', '공공·지정 시행']]) {
+    if (track === 'public') await chip(name).click()
+    assert.deepEqual(await counts(), stepsFor('redevelopment', track).map((step) => here('redevelopment', step, track)), `${name}: 단계별 건수`)
+  }
+  await until(page, () => new URLSearchParams(location.hash.slice(1)).get('track') === 'public')
+  await page.reload()
+  await chip('공공·지정 시행').waitFor()
+  assert.equal(await chip('공공·지정 시행').getAttribute('aria-pressed'), 'true', '주소의 방식이 남지 않았다')
+  const n = here('redevelopment', 'developer', 'public')
+  const listed = async (title, where) => {
+    await counted(page, `70곳 가운데 ${n}곳`)
+    assert.equal(await page.locator('.notice--view p').innerText(), title, where)
+    assert.equal(await page.locator('.card').count(), n, where)
+  }
+  await page.locator('.procedure li', { has: page.locator('.procedure__name', { hasText: '사업시행자 지정' }) }).getByRole('button').click()
+  await listed('재개발(공공·지정 시행) · 지금 사업시행자 지정 단계', '넘어간 목록')
+  assert.equal(query().lens, 'redevelopment:developer:public')
+  await page.reload()
+  await listed('재개발(공공·지정 시행) · 지금 사업시행자 지정 단계', '다시 연 목록')
+  await page.goto(`${BASE}#lens=redevelopment:developer`)
+  await listed('재개발 · 지금 사업시행자 지정 단계', '방식이 없는 옛 주소')
+
+  await page.goto(`${BASE}#tab=policies&proc=special-zone`)
+  await chip('공공·지정 시행').waitFor()
+  const unknown = here('special-zone', 'plan', 'undecided')
+  assert.ok(unknown > 0, '방식 자료가 없는 사업이 없어 검사할 수 없다')
+  const first = page.locator('.procedure li').first()
+  assert.equal(await first.locator('.procedure__unknown').innerText(), `시행 방식 자료가 없는 ${unknown}곳은 세지 않았습니다.`)
+  assert.ok((await first.innerText()).includes('지금 이 단계인 사업 0곳'), '방식을 모르는 사업을 셌다')
+}))
+
+const policyWords = () => scenario('#15 #17 #20 법 카드의 쉬운 뜻·주택법 「허가와 승인」, 신흥3 기사 원천', () => withApp(DESKTOP, async (page) => {
+  await ready(page)
+  await page.getByRole('tab', { name: '제도' }).click()
+  const card = (id) => page.locator(`#policy-${id}`)
+  await card('law-housing').waitFor()
+  for (const [id, words] of [['law-urban-renewal', ['토지등소유자', '구분소유자']], ['law-small-scale', ['토지등소유자', '구분소유자']]]) {
+    const body = await card(id).textContent()
+    for (const word of words) assert.equal(body[body.indexOf(word) + word.length], '(', `${id}: 처음 나온 「${word}」 에 뜻이 없다`)
+  }
+  assert.ok((await card('law-old-town').textContent()).includes('땅 넓이에 견준 건물 지상층 바닥 넓이의 비율'), '용적률의 뜻')
+  await card('law-housing').locator('summary').click()
+  await has(card('law-housing'), '2026년 9월 8일', '허가와 승인', '30세대 이상이면 사업계획승인', '제66조, 제15조, 시행령 제27조')
+  await inspectScreen(page, '법 카드')
+  await page.getByRole('tab', { name: '사업' }).click()
+  await pick(page, 'c-27031')
+  assert.match(await page.locator('.detail .links a', { hasText: '비전성남 기사' }).getAttribute('href'), /uid=22380$/)
+  await page.getByRole('button', { name: '자료 안내' }).click()
+  await has(page.getByRole('dialog'), '비전성남 기사(신흥3 시공자 선정)', '비전성남 기사(분당 2026년 선정 구역)')
+}))
+
+const policyEscape = () => scenario('#22 제도 탭의 Esc 는 숨은 사업 선택과 주소를 바꾸지 않는다', () => withApp(DESKTOP, async (page) => {
+  await ready(page)
+  await pick(page, 'c-27001')
+  await page.getByRole('tab', { name: '제도' }).click()
+  await page.locator('.policy').first().waitFor()
+  const before = page.url()
+  assert.match(before, /p=c-27001/)
+  await page.keyboard.press('Escape')
+  await settle(page)
+  assert.equal(page.url(), before, '주소가 바뀌었다')
+  await page.getByRole('tab', { name: '사업' }).click()
+  await page.locator('.detail h2', { hasText: '은행주공' }).waitFor()
+}))
+
+const chooserFocus = () => scenario('#23 고르는 창: 「닫기」의 화살표, Tab 으로 벗어나면 닫힘, 닫으면 지도로 초점', () => withApp(DESKTOP, async (page) => {
+  const at = await overlapPoint(page)
+  const chooser = page.getByRole('dialog', { name: '겹친 사업 고르기' })
+  const close = chooser.getByRole('button', { name: '닫기' })
+  const options = chooser.locator('li button')
+  const focused = (locator) => locator.evaluate((el) => el === document.activeElement)
+  const open = async () => {
+    await page.mouse.click(at.x, at.y)
+    await chooser.waitFor()
+  }
+  const backOnMap = async (how) => {
+    await chooser.waitFor({ state: 'detached' })
+    assert.equal(await page.evaluate(() => document.activeElement.tagName), 'CANVAS', `${how}: 초점이 지도로 돌아오지 않았다`)
+  }
+  await open()
+  await close.focus()
+  await page.keyboard.press('ArrowDown')
+  assert.ok(await focused(options.first()), '「닫기」에서 아래 화살표')
+  await close.focus()
+  await page.keyboard.press('ArrowUp')
+  assert.ok(await focused(options.last()), '「닫기」에서 위 화살표')
+  await page.keyboard.press('Tab')
+  await backOnMap('마지막 항목에서 Tab')
+  await open()
+  await close.focus()
+  await page.keyboard.press('Shift+Tab')
+  await backOnMap('「닫기」에서 Shift+Tab')
+  await open()
+  await page.keyboard.press('Escape')
+  await backOnMap('Esc')
+  await open()
+  await close.click()
+  await backOnMap('「닫기」')
+  await noDetail(page)
+}))
+
+const skipFromHigh = () => scenario('#24 높은 시트의 건너뛰기: 중간으로 낮추고 지도 단추로(보통·200%·320×568)', async () => {
+  for (const [label, options, before] of [['390×844', MOBILE], ['390×844 200%', MOBILE, largeText], ['320×568', { ...MOBILE, viewport: { width: 320, height: 568 } }]]) {
+    await withApp(options, async (page) => {
+      await ready(page)
+      if (before) assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), '32px')
+      if (!(await page.locator('.sheet--high').count())) await sheetTo(page, 'high')
+      await page.locator('.skip').focus()
+      await page.keyboard.press('Enter')
+      await page.locator('.sheet--mid').waitFor()
+      await until(page, () => !!document.activeElement.closest('.app__controls'))
+      await settle(page)
+      await onTop(page, page.locator('.app__controls button:focus'), `${label}: 초점을 받은 지도 단추`)
+    }, { before })
+  }
+})
+
 /** context 를 동시에 3개까지만 연다. mobileShots 는 안에서 하나를 더 열므로 마지막에 혼자 돌린다. */
 const queue = [mapJob, firstScreen, details, mobile, policies, filtering, keyboard, sourcesDialog, still,
   () => followSearch(DESKTOP, '1440'), () => followSearch(MOBILE, '390'), controlGap, addresses, narrowing,
   () => fits('글자 200% 1440×900', { width: 1440, height: 900 }, true), () => fits('글자 200% 390×844', { width: 390, height: 844 }, true),
   ...[[960, 640], [320, 568], [844, 390], [720, 450]].map(([width, height]) => () => fits(`${width}×${height}`, { width, height })),
   tiltAndChooser, skipAndEscape, tileFailure,
-  lensAtMid, plainNow, plainDesktop, boundaryLine, filterRow, openTrack, keepFilters, lowTab, focusKept]
+  lensAtMid, plainNow, plainDesktop, boundaryLine, filterRow, openTrack, keepFilters, lowTab, focusKept,
+  foldedFind, trackedSteps, policyWords, policyEscape, chooserFocus, skipFromHigh]
 try {
   await Promise.all([0, 1, 2].map(async () => { while (queue.length) await queue.shift()() }))
   await mobileShots()
