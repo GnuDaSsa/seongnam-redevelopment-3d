@@ -1,4 +1,4 @@
-import type { ProjectType, StepId } from '../model/types.ts'
+import type { ProjectType, StepId, Track } from '../model/types.ts'
 import { NO_FILTERS, type Filters, type Lens, type Sort } from './filters.ts'
 
 export type Tab = 'projects' | 'policies'
@@ -14,10 +14,12 @@ export interface Ui {
   policyId: string | null
   /** 유형별 절차에서 고른 유형 */
   procedure: ProjectType
+  /** 유형별 절차에서 고른 시행 방식. null 이면 그 유형의 처음 방식 */
+  track: Track | null
   sheet: SheetSize
 }
 
-export const INITIAL_UI: Ui = { tab: 'projects', filters: NO_FILTERS, sort: 'recent', selectedId: null, dong: null, policyId: null, procedure: 'redevelopment', sheet: 'mid' }
+export const INITIAL_UI: Ui = { tab: 'projects', filters: NO_FILTERS, sort: 'recent', selectedId: null, dong: null, policyId: null, procedure: 'redevelopment', track: null, sheet: 'mid' }
 
 export type Action =
   | { do: 'tab'; tab: Tab }
@@ -28,6 +30,7 @@ export type Action =
   | { do: 'lens'; lens: Lens | null }
   | { do: 'policy'; id: string }
   | { do: 'procedure'; type: ProjectType; step?: StepId }
+  | { do: 'track'; track: Track }
   | { do: 'sheet'; sheet: SheetSize }
   | { do: 'clear' }
   /** 주소에서 읽은 화면 */
@@ -43,7 +46,8 @@ export function reduce(ui: Ui, action: Action): Ui {
     // 걸러 보기는 다른 필터를 비워, 제도 화면에서 본 건수와 목록이 같게 한다.
     case 'lens': return { ...ui, tab: 'projects', selectedId: null, dong: null, filters: { ...NO_FILTERS, lens: action.lens }, sheet: 'mid' }
     case 'policy': return { ...ui, tab: 'policies', policyId: action.id, sheet: 'high' }
-    case 'procedure': return { ...ui, procedure: action.type }
+    case 'procedure': return { ...ui, procedure: action.type, track: null }
+    case 'track': return { ...ui, track: action.track }
     case 'sheet': return { ...ui, sheet: action.sheet }
     case 'clear': return { ...ui, selectedId: null, dong: null }
     case 'restore': {

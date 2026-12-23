@@ -1,12 +1,12 @@
 // 목록·지도에 함께 쓰는 걸러 보기. 순수 함수만 둔다.
 import { eventDay } from '../model/classify.ts'
-import type { Phase, PolicyLink, Project, ProjectLocation, ProjectType, StepId } from '../model/types.ts'
+import type { Phase, PolicyLink, Project, ProjectLocation, ProjectType, StepId, Track } from '../model/types.ts'
 
 export type PhaseKey = Phase | 'unknown'
 export type Gu = ProjectLocation['gu']
 export type Sort = 'recent' | 'name'
 /** 제도 화면에서 넘어온 걸러 보기 */
-export type Lens = { policyId: string } | { type: ProjectType; step: StepId }
+export type Lens = { policyId: string } | { type: ProjectType; step: StepId; track?: Track }
 
 export interface Filters {
   query: string
@@ -35,7 +35,7 @@ export function filterProjects(projects: readonly Project[], f: Filters, links: 
     && (f.includeCompleted || p.stage.status !== 'completed')
     && (!linked || linked.has(p.id))
     && (!f.differs || p.conflicts.length > 0)
-    && (!lens || !('type' in lens) || (p.type === lens.type && p.stage.step === lens.step)),
+    && (!lens || !('type' in lens) || (p.type === lens.type && p.stage.step === lens.step && (!lens.track || p.stage.track === lens.track))),
   )
 }
 

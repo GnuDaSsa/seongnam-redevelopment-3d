@@ -66,6 +66,11 @@
 .list__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .app .list__count { font: var(--text-card-title); color: var(--navy); }
 .select { padding: 0 10px; }
+.list__bar { flex-wrap: wrap; }
+.list__find { margin-left: auto; padding: 0 10px; white-space: nowrap; }
+.list__find--on, .list__find[aria-expanded='true'] { border-color: var(--navy); background: var(--navy-soft); }
+.procedure__track legend { margin-bottom: 4px; padding: 0; color: var(--navy); font-weight: 600; }
+.procedure__track p { width: 100%; }
 .cards { display: flex; flex-direction: column; gap: var(--card-gap); }
 .card {
   display: flex;
@@ -289,6 +294,14 @@
 .app--sheet .notice--view p { flex: 1 1 12rem; font: var(--text-note); }
 .app--sheet .notice--view .button { flex: none; }
 @media (max-width: 374px) {
+  /* 좁은 화면의 중간 시트: 설명이 세 줄이어도 「최근 일」이 보이게 줄 사이를 좁힌다(글자 크기는 그대로). */
+  .app .sheet--mid .detail__head h2 { line-height: 1.2; }
+  .app .sheet--mid .detail__head p { line-height: 1.3; }
+  .app .sheet--mid .now__step { line-height: 1.2; }
+  .app .sheet--mid .now__plain { line-height: 1.4; }
+  .sheet--mid .detail .now { gap: 2px; padding-block: 6px; }
+  .app .list__find, .app .list__bar .select { padding: 0 6px; font-size: 0.875rem; }
+  .app .list__bar .list__count { font-size: 0.9375rem; }
   .app .filters__toggle { padding: 0 4px; font-size: 0.875rem; }
 }
 

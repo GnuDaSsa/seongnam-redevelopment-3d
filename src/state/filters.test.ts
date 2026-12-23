@@ -44,6 +44,12 @@ describe('걸러 보기', () => {
     expect(filterProjects(all, { ...NO_FILTERS, differs: true }, links)).toHaveLength(all.filter((p) => p.conflicts.length).length)
   })
 
+  it('시행 방식을 고른 걸러 보기는 그 방식만 센다', () => {
+    const zone = (track?: 'association' | 'public') => filterProjects(all, { ...NO_FILTERS, lens: { type: 'redevelopment', step: 'developer', track } }, links)
+    expect(zone('association')).toHaveLength(0)
+    expect(zone('public')).toHaveLength(zone().length)
+  })
+
   it('최근 일 순은 늦은 날짜가 먼저, 동률은 이름순', () => {
     const sorted = sortProjects(all, 'recent')
     const days = sorted.map((p) => (p.stage.latest ? eventDay(p.stage.latest) : ''))

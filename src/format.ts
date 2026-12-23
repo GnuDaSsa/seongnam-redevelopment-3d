@@ -81,7 +81,7 @@ export function eventName(event: ProjectEvent): string {
 
 export const SOURCE_NAME: Record<SourceId, string> = {
   C: '성남시', M: '국토부', G: '경기도', A: '성남시', R: '한국부동산원', O: 'OpenStreetMap',
-  RM: '성남시', N2: '비전성남', L: '국가법령정보센터', B: 'OpenStreetMap', J: '공공 지번 자료',
+  RM: '성남시', N2: '비전성남', N3: '비전성남', L: '국가법령정보센터', B: 'OpenStreetMap', J: '공공 지번 자료',
 }
 
 export const GRADE_NAME: Record<EvidenceGrade, string> = { page: '기관 페이지', dataset: '기관 데이터', bulletin: '시 소식지', openmap: '공개 지도' }

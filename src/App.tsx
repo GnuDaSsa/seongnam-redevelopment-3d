@@ -255,12 +255,17 @@ export default function App() {
     dispatch({ do: 'select', id: null })
   }
 
+  /** 고르는 창을 닫으면 누르던 곳인 지도로 초점을 돌려준다. */
+  const closeChooser = () => {
+    setChoice(null)
+    container.current?.querySelector('canvas')?.focus({ preventScroll: true })
+  }
   const escape = useRef(() => {})
   useEffect(() => {
     escape.current = () => {
       if (document.querySelector('dialog[open]')) return
-      if (choice) setChoice(null)
-      else if (ui.selectedId) back()
+      if (choice) closeChooser()
+      else if (ui.tab === 'projects' && ui.selectedId) back()
     }
   })
   useEffect(() => {
@@ -277,7 +282,20 @@ export default function App() {
       try { localStorage.setItem('legend', legend ? '0' : '1') } catch { /* 저장을 막은 브라우저 */ }
     }
   }
-  const skipToMap = () => document.querySelector<HTMLElement>('.app__controls button, .topbar button')?.focus()
+  // 높은 시트에는 지도 단추가 없다. 중간으로 낮추고, 단추가 그려진 뒤에 간다.
+  const skipping = useRef(false)
+  const focusControls = () => document.querySelector<HTMLElement>('.app__controls button')?.focus()
+  const skipToMap = () => {
+    if (mobile && ui.sheet === 'high') {
+      skipping.current = true
+      dispatch({ do: 'sheet', sheet: 'mid' })
+    } else focusControls()
+  }
+  useEffect(() => {
+    if (!skipping.current || ui.sheet === 'high') return
+    skipping.current = false
+    focusControls()
+  }, [ui.sheet])
 
   const changeView = (next: 'top' | 'tilt') => {
     setView(next)
@@ -297,10 +315,12 @@ export default function App() {
     <PolicyTab
       data={data}
       type={ui.procedure}
+      track={ui.track}
+      onTrack={(track) => dispatch({ do: 'track', track })}
       focusId={ui.policyId}
       onType={(type) => dispatch({ do: 'procedure', type })}
       // 같은 걸러 보기를 다시 눌러도 지도를 그리로 옮긴다.
-      onShowStep={(type, step) => { landing.current = true; setReturnTo(null); fitted.current = ''; setRefit((n) => n + 1); dispatch({ do: 'lens', lens: { type, step } }) }}
+      onShowStep={(type, step, track) => { landing.current = true; setReturnTo(null); fitted.current = ''; setRefit((n) => n + 1); dispatch({ do: 'lens', lens: { type, step, ...(track && { track }) } }) }}
       onShowPolicy={(policyId) => { landing.current = true; setReturnTo(null); fitted.current = ''; setRefit((n) => n + 1); dispatch({ do: 'lens', lens: { policyId } }) }}
     />
   ) : selected ? (
@@ -324,7 +344,7 @@ export default function App() {
       policies={data.policies}
       returnTo={returnTo}
       compact={compact}
-      sheet={mobile}
+      tight={mobile && ui.sheet === 'mid'}
       folded={mobile && ui.sheet === 'low'}
       landingRef={landing}
       onReset={() => dispatch({ do: 'filters', change: NO_FILTERS })}
@@ -376,7 +396,7 @@ export default function App() {
           at={choice.at}
           area={chooserArea}
           onPick={(id) => { setChoice(null); dispatch({ do: 'select', id }) }}
-          onClose={() => setChoice(null)}
+          onClose={closeChooser}
         />
       )}
       {sources && <SourcesDialog file={data?.file ?? null} sources={data?.sources ?? []} onClose={() => setSources(false)} />}

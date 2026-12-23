@@ -1,5 +1,5 @@
-import { useEffect, useRef, type RefObject } from 'react'
-import { stepLabel, TYPE_LABEL } from '../model/labels.ts'
+import { useEffect, useRef, useState, type RefObject } from 'react'
+import { stepLabel, TRACK_LABEL, TYPE_LABEL } from '../model/labels.ts'
 import type { Policy, Project } from '../model/types.ts'
 import { countText, type Filters as Value, type Lens, type Sort } from '../state/filters.ts'
 import { Filters } from './Filters.tsx'
@@ -14,8 +14,8 @@ export interface ListProps {
   policies: Policy[]
   /** 상세에서 돌아왔을 때 초점을 돌려줄 사업 */
   returnTo: string | null
-  /** 휴대전화 아래 시트 */
-  sheet: boolean
+  /** 휴대전화의 중간 시트. 좁혀 본 목록에서는 검색·필터를 접어 둔다 */
+  tight: boolean
   /** 낮은 시트 */
   folded: boolean
   /** 제도 화면의 단추로 막 넘어왔다. 그 단추는 사라졌으므로 건수 줄이 초점을 받는다. */
@@ -32,7 +32,7 @@ export interface ListProps {
 }
 
 const lensTitle = (lens: Lens, policies: Policy[]) =>
-  'policyId' in lens ? `${policies.find((p) => p.id === lens.policyId)?.name} 관련 사업` : `${TYPE_LABEL[lens.type]} · 지금 ${stepLabel(lens.step, lens.type)} 단계`
+  'policyId' in lens ? `${policies.find((p) => p.id === lens.policyId)?.name} 관련 사업` : `${TYPE_LABEL[lens.type]}${lens.track ? `(${TRACK_LABEL[lens.track]})` : ''} · 지금 ${stepLabel(lens.step, lens.type)} 단계`
 
 export function ProjectList(props: ListProps) {
   const { projects, total, filters, sort, dong, returnTo } = props
@@ -57,7 +57,13 @@ export function ProjectList(props: ListProps) {
     count.current?.focus()
     act()
   }
-  const narrowedView = Boolean(dong || filters.lens)
+  // 중간 시트에서 좁혀 볼 때는 첫 카드가 보이도록 검색·필터를 단추 뒤에 접어 둔다.
+  const foldable = props.tight && Boolean(dong || filters.lens)
+  const [opened, setOpened] = useState<string>()
+  const viewKey = JSON.stringify([dong, filters.lens])
+  const showFind = !foldable || opened === viewKey
+  const applied = filters.types.length + filters.phases.length + filters.gus.length
+    + Number(Boolean(filters.query.trim())) + Number(filters.differs) + Number(!filters.includeCompleted)
   const find = [
     <input key="search" type="search" className="search" aria-label="사업 이름, 동, 구, 주소로 찾기" placeholder="사업 이름, 동, 구" autoComplete="off" value={filters.query} onChange={(e) => props.onFilters({ query: e.target.value })} />,
     <Filters key="filters" value={filters} closeOnPick={props.compact} folded={props.folded} onChange={props.onFilters} onOpen={props.onOpenFilter} />,
@@ -65,6 +71,11 @@ export function ProjectList(props: ListProps) {
   const result = [
     <div key="bar" className="list__bar">
       <p ref={count} className="list__count" tabIndex={-1} aria-live="polite">{countText(projects.length, total)}</p>
+      {foldable && (
+        <button type="button" className={applied ? 'button list__find list__find--on' : 'button list__find'} aria-expanded={showFind} onClick={() => setOpened(showFind ? undefined : viewKey)}>
+          검색·필터{applied > 0 && ` ${applied}`}
+        </button>
+      )}
       <select className="select" aria-label="정렬" value={sort} onChange={(e) => props.onSort(e.target.value as Sort)}>
         <option value="recent">최근 일 순</option>
         <option value="name">이름순</option>
@@ -95,8 +106,8 @@ export function ProjectList(props: ListProps) {
           <button type="button" className="button" onClick={leave(props.onClearLens)}>전체 보기</button>
         </div>
       )}
-      {/* 휴대전화에서 좁혀 볼 때는 중간 시트에 카드가 보이도록 찾기 도구를 목록 뒤에 둔다. */}
-      {props.sheet && narrowedView ? [...result, ...find] : [...find, ...result]}
+      {/* 접을 수 있을 때는 펼침 단추가 있는 건수 줄 바로 아래에 연다. */}
+      {foldable ? [result[0], ...(showFind ? find : []), ...result.slice(1)] : [...find, ...result]}
     </div>
   )
 }

@@ -17,6 +17,14 @@ describe('주소에 싣는 화면', () => {
     expect(fromHash('#q=상대원').filters.query).toBe('')
   })
 
+  it('걸러 보기의 시행 방식도 싣고, 방식이 없는 옛 주소도 연다', () => {
+    const lens = { type: 'redevelopment' as const, step: 'zone' as const, track: 'public' as const }
+    const ui = { ...INITIAL_UI, track: 'public' as const, filters: { ...NO_FILTERS, lens } }
+    expect(fromHash(toHash(ui)).filters.lens).toEqual(lens)
+    expect(fromHash(toHash(ui)).track).toBe('public')
+    expect(fromHash('#lens=redevelopment:zone').filters.lens).toEqual({ type: 'redevelopment', step: 'zone' })
+  })
+
   it('모르는 값은 버린다', () => {
     const read = fromHash('#type=x,reconstruction&phase=zz&gu=서울&lens=aa:bb&proc=constructor&tab=q')
     expect(read.filters).toEqual({ ...NO_FILTERS, types: ['reconstruction'] })

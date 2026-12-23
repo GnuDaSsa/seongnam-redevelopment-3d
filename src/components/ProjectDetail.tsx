@@ -42,7 +42,11 @@ function shortPlace({ location: { grade, method } }: Project) {
   return '이 근처에 표시한 위치'
 }
 
-const LINK_NAME: Partial<Record<SourceId, string>> = { C: '성남시 사업 페이지', RM: '성남시 리모델링 지원 표', M: '국토부 통합 자료', G: '경기도 추진현황 자료', N2: '비전성남 기사' }
+/** null 은 「원천 이름 + 자료」. 원천이 늘면 여기서 타입 검사가 걸려 이름을 정하게 된다. */
+const LINK_NAME: Record<SourceId, string | null> = {
+  C: '성남시 사업 페이지', RM: '성남시 리모델링 지원 표', M: '국토부 통합 자료', G: '경기도 추진현황 자료', N2: '비전성남 기사', N3: '비전성남 기사',
+  A: null, R: null, O: null, L: null, B: null, J: null,
+}
 const CONFLICT_NAME: Partial<Record<Conflict['field'], string>> = { stage: '단계', completion: '준공 여부', location: '위치' }
 
 const Differs = ({ conflict }: { conflict: Conflict }) => (
@@ -108,7 +112,7 @@ export function ProjectDetail({ project: p, asOf, policies, links, texts, onMore
           <p className="now__latest"><span>최근 진단</span>{DIAGNOSIS_LABEL[stage.diagnosis]}</p>
         )}
       </section>
-      {stale && <p className="warn">마지막 기록 {formatDay(stale.slice(0, 7))}</p>}
+      {stale && <p className="warn">3년 넘게 새 기록이 없습니다(마지막 기록 {formatDay(stale.slice(0, 7))}). 사업이 멈췄는지, 자료가 갱신되지 않은 것인지는 알 수 없습니다.</p>}
       {p.conflicts.filter((c) => c.field === 'stage' || c.field === 'completion').map((c) => <Differs key={c.field} conflict={c} />)}
 
       <section>

@@ -28,8 +28,16 @@ export function ProjectChooser({ projects, at, area, onPick, onClose }: { projec
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault()
       const all = [...ref.current!.querySelectorAll<HTMLElement>('li button')]
-      const next = all.indexOf(document.activeElement as HTMLElement) + (e.key === 'ArrowDown' ? 1 : -1)
+      const at = all.indexOf(document.activeElement as HTMLElement)
+      // 「닫기」(-1)에서는 아래가 첫 항목, 위가 마지막 항목
+      const next = e.key === 'ArrowDown' ? at + 1 : at < 0 ? -1 : at - 1
       all[(next + all.length) % all.length]?.focus()
+    } else if (e.key === 'Tab') {
+      // 창의 처음이나 끝을 벗어나는 Tab 은 창을 닫고 지도로 돌아간다.
+      const all = [...ref.current!.querySelectorAll<HTMLElement>('button')]
+      if (document.activeElement !== all[e.shiftKey ? 0 : all.length - 1]) return
+      e.preventDefault()
+      onClose()
     }
   }
 

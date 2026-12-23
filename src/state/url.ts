@@ -2,11 +2,11 @@
 // 검색어는 싣지 않는다. 방문 기록과 공유 주소에 남기 때문이다(docs/POLICY.md 4.4).
 import { PHASE_LABEL, TYPE_LABEL } from '../model/labels.ts'
 import { stepsFor } from '../model/stage.ts'
-import type { ProjectType, StepId } from '../model/types.ts'
+import type { ProjectType, StepId, Track } from '../model/types.ts'
 import { NO_FILTERS, type Gu, type Lens, type PhaseKey } from './filters.ts'
 import { INITIAL_UI, type Ui } from './ui.ts'
 
-export type Shared = Pick<Ui, 'tab' | 'filters' | 'sort' | 'selectedId' | 'dong' | 'policyId' | 'procedure'>
+export type Shared = Pick<Ui, 'tab' | 'filters' | 'sort' | 'selectedId' | 'dong' | 'policyId' | 'procedure' | 'track'>
 
 const GUS: Gu[] = ['수정구', '중원구', '분당구']
 
@@ -21,22 +21,26 @@ export function toHash(ui: Shared): string {
   if (f.gus.length) q.set('gu', f.gus.join(','))
   if (!f.includeCompleted) q.set('done', '0')
   if (f.differs) q.set('diff', '1')
-  if (f.lens) q.set('lens', 'policyId' in f.lens ? f.lens.policyId : `${f.lens.type}:${f.lens.step}`)
+  if (f.lens) q.set('lens', 'policyId' in f.lens ? f.lens.policyId : [f.lens.type, f.lens.step, f.lens.track].filter(Boolean).join(':'))
   if (ui.sort !== INITIAL_UI.sort) q.set('sort', ui.sort)
   if (ui.policyId) q.set('card', ui.policyId)
   if (ui.procedure !== INITIAL_UI.procedure) q.set('proc', ui.procedure)
+  if (ui.track) q.set('track', ui.track)
   const text = q.toString()
   return text && `#${text}`
 }
 
 const isType = (t: string): t is ProjectType => Object.hasOwn(TYPE_LABEL, t)
 
+const readTrack = (text: string | null | undefined): Track | null => (text === 'association' || text === 'public' ? text : null)
+
 function readLens(text: string | null): Lens | null {
   if (!text) return null
-  const [type, step] = text.split(':')
+  const [type, step, trackText] = text.split(':')
   if (step === undefined) return { policyId: text }
   const known = isType(type) && (['association', 'public'] as const).some((track) => stepsFor(type, track).includes(step as StepId))
-  return known ? { type: type as ProjectType, step: step as StepId } : null
+  const track = readTrack(trackText)
+  return known ? { type: type as ProjectType, step: step as StepId, ...(track && { track }) } : null
 }
 
 /** 모르는 값은 조용히 버린다. 사업·동·제도 id 가 실제로 있는지는 자료를 읽은 뒤에 본다. */
@@ -51,6 +55,7 @@ export function fromHash(hash: string): Shared {
     policyId: q.get('card'),
     sort: q.get('sort') === 'name' ? 'name' : 'recent',
     procedure: isType(proc) ? proc : INITIAL_UI.procedure,
+    track: readTrack(q.get('track')),
     filters: {
       ...NO_FILTERS,
       types: list<ProjectType>('type', isType),
