@@ -48,6 +48,7 @@
 .app .tabs button[aria-selected='true'] { border-bottom-color: var(--gold); color: var(--on-navy); }
 .tabs :focus-visible, .topbar :focus-visible, .panel__title :focus-visible { outline-color: var(--focus-on-navy); outline-offset: -3px; }
 .panel__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px var(--panel-padding) 24px; }
+.app .panel__foot strong { color: var(--ink); font-weight: 600; }
 .app .panel__foot { flex: none; padding: 8px var(--panel-padding); border-top: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); font: var(--text-note); }
 
 /* ── 목록 ── */
@@ -55,8 +56,8 @@
 .notice { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border-radius: var(--radius); background: var(--gold-soft); }
 .search { width: 100%; padding: 0 14px; flex: none; }
 .filters { display: flex; flex-direction: column; gap: 8px; }
-.filters__row { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters__toggle { flex: 1; gap: 2px; padding: 0 6px; white-space: nowrap; }
+.filters__row { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters__toggle { flex: 1 0 auto; gap: 2px; padding: 0 6px; white-space: nowrap; }
 .filters__toggle[aria-pressed='true'], .filters__toggle[aria-expanded='true'] { border-color: var(--navy); background: var(--navy-soft); }
 .filters__options { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
 .filters__chosen { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -113,13 +114,15 @@
 .detail section { display: flex; flex-direction: column; gap: 8px; }
 .detail > section:not(.now) { padding-top: 16px; border-top: 1px solid var(--line); }
 .detail .now { gap: 8px; padding: 16px; border-left: 8px solid var(--tone); border-radius: var(--radius); background: var(--surface-2); }
+.now__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
 .now__label { color: var(--ink-2); font-weight: 600; }
+.app .now__plain { color: var(--ink); font: var(--text-body); }
 .app .now__step { font: 700 1.75rem/1.3 var(--font-sans); color: var(--navy); }
 .now__bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-top: 4px; }
 .now__bar span { height: 12px; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--surface); }
 .now__bar span.is-on { border-color: var(--navy); background: var(--tone); }
 .now__ends { display: flex; justify-content: space-between; margin-top: -6px !important; color: var(--ink-2); font: var(--text-note); }
-.now__latest span { display: block; color: var(--ink-2); font: var(--text-note); }
+.now__latest span { margin-right: 8px; color: var(--ink-2); font: var(--text-note); }
 .now__latest { font-weight: 600; }
 .app .warn { padding: 8px 12px; border-radius: var(--radius); background: var(--warn-soft); color: var(--warn); font-weight: 600; }
 
@@ -246,9 +249,9 @@
 
 /* 상세는 시트에서 「지금」이 바로 보이도록 탭과 이름 되풀이를 접는다. */
 .sheet:has(.detail) .tabs, .sheet:not(.sheet--low):has(.detail) .sheet__title { display: none; }
-.sheet--mid .detail { gap: 8px; }
+.sheet--mid .detail { gap: 4px; }
 .app .sheet--mid .panel__body { padding-top: 0; }
-.sheet--mid .detail .now { gap: 4px; padding: 10px 14px; }
+.sheet--mid .detail .now { gap: 4px; padding: 8px 14px; }
 .app .sheet--mid .now__step { font-size: 1.5rem; }
 .sheet--mid .now__bar, .sheet--mid .now__ends { display: none; }
 
@@ -277,8 +280,17 @@
 
 /* 중간 높이의 시트에도 카드 한 장이 다 들어가게 촘촘히 둔다. */
 .app--sheet .panel__body { padding-top: 8px; }
+.app--sheet .sheet--low .panel__body { padding-top: 0; }
 .app--sheet .list { gap: 6px; }
 .app--sheet .card { padding-block: 6px; }
+
+/* 좁혀 본 안내는 글과 단추를 한 줄에 두어 카드 자리를 남긴다. */
+.app--sheet .notice--view { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; padding: 4px 4px 4px 12px; }
+.app--sheet .notice--view p { flex: 1 1 12rem; font: var(--text-note); }
+.app--sheet .notice--view .button { flex: none; }
+@media (max-width: 374px) {
+  .app .filters__toggle { padding: 0 4px; font-size: 0.875rem; }
+}
 
 /* ── 낮은 화면: 목록이 한 건은 보이게 ── */
 @media (max-height: 599px) {

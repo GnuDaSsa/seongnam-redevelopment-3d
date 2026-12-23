@@ -1,5 +1,6 @@
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { useRef } from 'react'
+import { stepPlain, type Texts } from '../data/load.ts'
 import { DIAGNOSIS_LABEL, eventName, eventWhen, formatArea, formatDay, formatNumber, SOURCE_NAME } from '../format.ts'
 import { LOCATION_NOTE_LABEL, stepLabel } from '../model/labels.ts'
 import { PHASES } from '../model/stage.ts'
@@ -55,13 +56,14 @@ export interface DetailProps {
   asOf: string
   policies: Policy[]
   links: PolicyLink[]
+  texts: Texts
   /** 휴대전화에서 시트가 다 펼쳐지지 않았을 때 */
   onMore?: () => void
   onBack(): void
   onPolicy(id: string): void
 }
 
-export function ProjectDetail({ project: p, asOf, policies, links, onMore, onBack, onPolicy }: DetailProps) {
+export function ProjectDetail({ project: p, asOf, policies, links, texts, onMore, onBack, onPolicy }: DetailProps) {
   const root = useRef<HTMLElement>(null)
   useScreenFocus(root, p.id)
   const { stage, units } = p
@@ -78,7 +80,7 @@ export function ProjectDetail({ project: p, asOf, policies, links, onMore, onBac
     <article ref={root} className="detail">
       <div className="detail__bar">
         <button type="button" className="button" onClick={onBack}><ArrowLeft size={18} strokeWidth={1.75} aria-hidden />목록</button>
-        {onMore && <button type="button" className="button button--primary detail__more" onClick={onMore}>자세히</button>}
+        {onMore && <button type="button" className="button button--primary detail__more" onClick={() => { root.current?.querySelector('h2')?.focus({ preventScroll: true }); onMore() }}>자세히</button>}
       </div>
       <header className="detail__head">
         <h2 tabIndex={-1}>{p.name}</h2>
@@ -87,9 +89,12 @@ export function ProjectDetail({ project: p, asOf, policies, links, onMore, onBac
       </header>
 
       <section className={`now now--${stage.phase ?? 'unknown'}`} aria-label="지금 어디까지 왔나">
-        <p className="now__label">지금 어디까지 왔나</p>
+        <div className="now__top">
+          <p className="now__label">지금 어디까지 왔나</p>
+          {now && <PhaseChip phase={stage.phase} />}
+        </div>
         <p className="now__step">{now ? stepLabel(now.id, p.type) : '단계 자료 없음'}</p>
-        {now && <PhaseChip phase={stage.phase} />}
+        {now && <p className="now__plain">{stepPlain(texts, now.id, p.type)}</p>}
         {now && (
           <div className="now__bar" aria-hidden>
             {PHASES.map((phase, i) => <span key={phase} className={i <= at ? 'is-on' : undefined} />)}
@@ -116,7 +121,7 @@ export function ProjectDetail({ project: p, asOf, policies, links, onMore, onBac
 
       <section>
         <h3>진행 단계</h3>
-        <StageTimeline key={p.id} project={p} />
+        <StageTimeline key={p.id} project={p} texts={texts} />
       </section>
 
       <section>

@@ -61,6 +61,7 @@ export default function App() {
   const [ui, dispatch] = useReducer(reduce, undefined, initialUi)
   const [choice, setChoice] = useState<{ ids: string[]; at: { x: number; y: number } } | null>(null)
   const [returnTo, setReturnTo] = useState<string | null>(null)
+  const landing = useRef(false)
   /** 여백을 바꾸면 움직이던 지도가 멈춘다. 옮겨 갈 곳은 여백을 맞춘 뒤에 보낸다. */
   const goTo = useRef<Parameters<MapApi['focus']>[0] | null>(null)
   const side = useSide()
@@ -182,7 +183,7 @@ export default function App() {
     const full = location.href
     const parent = { ...shared, selectedId: null, dong: shared.selectedId ? shared.dong : null }
     history.replaceState({}, '', location.pathname + location.search + toHash(parent))
-    history.pushState({ from: level(parent) }, '', full)
+    history.pushState({ from: level(parent), hash: location.hash }, '', full)
   }, [])
   useEffect(() => {
     const url = location.pathname + location.search + toHash(ui)
@@ -193,9 +194,10 @@ export default function App() {
     }
     const from = at.current
     at.current = key
-    // 바로 앞 화면으로 돌아가는 것이면 기록을 쌓지 않고 되감는다.
-    if ((history.state as { from?: string } | null)?.from === key) history.back()
-    else history.pushState({ from }, '', url)
+    // 바로 앞 화면과 똑같아지면 기록을 쌓지 않고 되감는다. 필터·정렬이 달라졌으면 되감으면 사라지므로 새로 쌓는다.
+    const before = history.state as { from?: string; hash?: string } | null
+    if (before?.from === key && before.hash === toHash(ui)) history.back()
+    else history.pushState({ from, hash: location.hash }, '', url)
   }, [ui])
   useEffect(() => {
     const pop = () => {
@@ -298,8 +300,8 @@ export default function App() {
       focusId={ui.policyId}
       onType={(type) => dispatch({ do: 'procedure', type })}
       // 같은 걸러 보기를 다시 눌러도 지도를 그리로 옮긴다.
-      onShowStep={(type, step) => { fitted.current = ''; setRefit((n) => n + 1); dispatch({ do: 'lens', lens: { type, step } }) }}
-      onShowPolicy={(policyId) => { fitted.current = ''; setRefit((n) => n + 1); dispatch({ do: 'lens', lens: { policyId } }) }}
+      onShowStep={(type, step) => { landing.current = true; setReturnTo(null); fitted.current = ''; setRefit((n) => n + 1); dispatch({ do: 'lens', lens: { type, step } }) }}
+      onShowPolicy={(policyId) => { landing.current = true; setReturnTo(null); fitted.current = ''; setRefit((n) => n + 1); dispatch({ do: 'lens', lens: { policyId } }) }}
     />
   ) : selected ? (
     <ProjectDetail
@@ -307,6 +309,7 @@ export default function App() {
       asOf={data.file.asOf}
       policies={data.policies}
       links={data.links}
+      texts={data.texts}
       onMore={mobile && ui.sheet !== 'high' ? () => dispatch({ do: 'sheet', sheet: 'high' }) : undefined}
       onBack={back}
       onPolicy={(id) => dispatch({ do: 'policy', id })}
@@ -321,6 +324,9 @@ export default function App() {
       policies={data.policies}
       returnTo={returnTo}
       compact={compact}
+      sheet={mobile}
+      folded={mobile && ui.sheet === 'low'}
+      landingRef={landing}
       onReset={() => dispatch({ do: 'filters', change: NO_FILTERS })}
       onFilters={(change) => dispatch({ do: 'filters', change })}
       onSort={(sort) => dispatch({ do: 'sort', sort })}

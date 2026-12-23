@@ -22,7 +22,7 @@ export function Panel({ tab, view, onTab, children }: { tab: Tab; view: string; 
       </div>
       {/* 화면이 바뀌면 새로 그려 맨 위부터 보인다. */}
       <div key={view} className="panel__body" id="panel-body" role="tabpanel" aria-labelledby={`tab-${tab}`}>{children}</div>
-      <p className="panel__foot">공개 자료를 모아 보여 주는 참고용 지도입니다. 투자 판단 자료가 아닙니다.</p>
+      <p className="panel__foot"><strong>점선 윤곽은 법정 경계가 아닙니다.</strong> 공개 자료를 모은 참고용 지도이며 투자 판단 자료가 아닙니다.</p>
     </>
   )
 }

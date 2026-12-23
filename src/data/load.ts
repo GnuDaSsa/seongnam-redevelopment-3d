@@ -5,7 +5,11 @@ import type { Policy, PolicyLink, ProjectFile, ProjectType, SourceInfo, StepId }
 export interface Texts {
   types: Record<ProjectType, { name: string; intro: string }>
   steps: Record<StepId, { name: string; plain: string }>
+  /** 유형마다 뜻이 다른 칸의 설명 */
+  stepsByType?: Partial<Record<ProjectType, Partial<Record<StepId, { plain: string }>>>>
 }
+
+export const stepPlain = (texts: Texts, step: StepId, type: ProjectType) => texts.stepsByType?.[type]?.[step]?.plain ?? texts.steps[step].plain
 
 export interface AppData {
   file: ProjectFile

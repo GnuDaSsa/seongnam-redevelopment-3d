@@ -20,7 +20,7 @@ export function SourcesDialog({ file, sources, onClose }: { file: ProjectFile | 
           {file && <li>{file.counts.total}곳 가운데 {file.counts.byGrade.dong}곳은 동까지만 알고, {near}곳은 근처 지번으로 어림한 위치입니다. 점은 대표 지번 자리이고 구역의 중심이 아닙니다.</li>}
           <li>성남의 모든 정비사업이 들어 있다는 보장이 없습니다.</li>
           <li>날짜는 성남시 페이지에 적힌 값이고 고시문과 대조하지 않았습니다.</li>
-          <li>공개 자료를 모아 보여 주는 참고용 지도입니다. 투자 판단 자료가 아닙니다.</li>
+          <li>공개 자료를 모은 참고용 지도이며 투자 판단 자료가 아닙니다.</li>
         </ul>
         <h3>자료를 가져온 곳</h3>
         <table className="source-table">
