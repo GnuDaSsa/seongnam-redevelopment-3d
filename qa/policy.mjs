@@ -216,7 +216,7 @@ for (const [f, data] of parsed) each(data, (o, path) => {
 const FORBIDDEN = [
   /^data\/source\/seongnam-city-projects\/(?!SOURCE\.md$)/, /^data\/source\/gg-general-redevelopment\/(?!SOURCE\.md$)/,
   /^data\/local\//, /^public\/data-local\//, /(^|\/)drive-[^/]*\.bin$/, /(^|\/)minslab(\/|$)|minslab[^/]*\.(csv|json|js|ts|html)$/i,
-  /thejutaek(?!\.md$)|(?<!docs\/research\/reference-)thejutaek/i, /(^|\/)\.env(\..*)?$/, /^qa\/reviews\//, /^qa\/verify\.json$/,
+  /thejutaek/i, /(^|\/)\.env(\..*)?$/, /^qa\/reviews\//, /^qa\/verify\.json$/,
   /\.(hwpx?|pdf|xlsx?|zip|shp|dbf|pem|key)$/i,
 ]
 const forbidden = (path) => FORBIDDEN.some((p) => p.test(path))

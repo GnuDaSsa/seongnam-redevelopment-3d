@@ -66,7 +66,7 @@ npm run map:build
 © OpenStreetMap contributors (ODbL) · Overture Maps Foundation · East Asian Buildings (CC BY 4.0, [doi:10.5281/zenodo.8174931](https://doi.org/10.5281/zenodo.8174931)) · 지형 AWS Terrain Tiles.
 
 - 바탕 건물은 [Overture Maps](https://overturemaps.org) 에서 받은 성남시 경계 안 건물입니다. **대부분의 높이는 추정값**이므로 실제 층수와 다를 수 있습니다.
-- 자료의 이용 조건은 원천마다 다릅니다. [LICENSE-DATA.md](LICENSE-DATA.md) 를 보세요. 코드의 라이선스는 아직 정하지 않았습니다.
+- 자료의 이용 조건은 원천마다 다릅니다. [LICENSE-DATA.md](LICENSE-DATA.md) 를 보세요. 코드는 [MIT](LICENSE) 이고, 자료·타일·글꼴에는 MIT 가 적용되지 않습니다.
 
 ## 대피지도와의 관계
 
