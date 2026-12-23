@@ -4,7 +4,7 @@ import GeoJSONVT from 'geojson-vt'
 import vtpbf from 'vt-pbf'
 import { PNG } from 'pngjs'
 import type { Feature, Geometry } from 'geojson'
-import { BOUNDS, areaM2, hasDriveBuildings, inRing, joinRings, loadBoundaries, loadDriveBuildings, nearCity, readGz, root, src, type Pt, type Ring } from './lib/geo.ts'
+import { BOUNDS, areaM2, hasBaseBuildings, inRing, joinRings, loadBoundaries, loadBaseBuildings, nearCity, readGz, root, src, type Pt, type Ring } from './lib/geo.ts'
 
 const MINZOOM = 10
 const MAXZOOM = 14
@@ -16,10 +16,10 @@ type F = Feature<Geometry, Record<string, string | number>>
 const feature = (geometry: Geometry, properties: Record<string, string | number>): F => ({ type: 'Feature', geometry, properties })
 
 // 건물
-const drive = hasDriveBuildings() ? loadDriveBuildings() : []
-if (!drive.length) console.warn('바탕 건물 원천(data/source/basemap/drive-*.bin)이 없어 건물 없이 타일을 만듭니다.')
+const base = hasBaseBuildings() ? loadBaseBuildings() : []
+if (!base.length) console.warn('바탕 건물 원천(data/source/basemap/overture-buildings.json.gz)이 없어 건물 없이 타일을 만듭니다.')
 // 건물 번호(id = i + 1)와 순서는 자료 변환(계약 03)이 건물을 잇는 열쇠이므로 바꾸지 않는다.
-const buildings = drive.map((b, i) => ({ ...feature({ type: 'Polygon', coordinates: [b.ring] }, { h: Math.round(b.height) }), id: i + 1, area: areaM2(b.ring) }))
+const buildings = base.map((b, i) => ({ ...feature({ type: 'Polygon', coordinates: [b.ring] }, { h: Math.round(b.height) }), id: i + 1, area: areaM2(b.ring) }))
 
 // 도로·보행로
 interface Way { id: number; g: Ring; t: Record<string, string> }
@@ -100,9 +100,9 @@ const sources = {
   road: { from: 10, idx: index(roads, 3) },
   rail: { from: 12, idx: index(subway, 3) },
   building: { from: 14, idx: index(strip(buildings), 1.2, { minZoom: 14 }) },
-  // 축소 화면에서는 큰 건물만 싣는다.
-  building_mid: { from: 13, to: 13, as: 'building', idx: index(strip(buildings.filter((b) => b.area > 260)), 2) },
-  building_far: { from: 12, to: 12, as: 'building', idx: index(strip(buildings.filter((b) => b.area > 700 || (b.properties.h as number) > 45)), 3) },
+  // 축소 화면에서도 원도심 저층이 보이게 작은 건물까지 싣되, 아주 작은 것만 뺀다.
+  building_mid: { from: 13, to: 13, as: 'building', idx: index(strip(buildings.filter((b) => b.area > 20)), 1.5) },
+  building_far: { from: 12, to: 12, as: 'building', idx: index(strip(buildings.filter((b) => b.area > 45)), 1.2) },
   boundary: { from: 10, idx: index(boundary, 2) },
   veil: { from: 10, idx: index(veil, 2) },
   label: { from: 10, idx: index(labels, 0) },
@@ -185,6 +185,6 @@ for (let z = 10; z <= 12; z++) {
       demBytes += buf.length
     }
 }
-const by = (k: string) => drive.filter((b) => b.source === k).length
-console.log({ files, cityKB: Math.round(bytes / 1024), perZoomKB: Object.fromEntries(Object.entries(perZoom).map(([k, v]) => [k, Math.round(v / 1024)])), demKB: Math.round(demBytes / 1024), buildings: buildings.length, heightSource: { 기록높이: by('height'), 층수환산: by('levels'), 모델추정: by('model'), 유형추정: by('estimate'), Overture보충: by('infill') }, roads: roads.length, labels: labels.length })
+const by = (k: string) => base.filter((b) => b.heightSource === k).length
+console.log({ files, cityKB: Math.round(bytes / 1024), perZoomKB: Object.fromEntries(Object.entries(perZoom).map(([k, v]) => [k, Math.round(v / 1024)])), demKB: Math.round(demBytes / 1024), buildings: buildings.length, heightSource: { 기록높이: by('height'), 층수환산: by('levels'), 추정: by('estimate') }, roads: roads.length, labels: labels.length })
 console.log(`건물 ${buildings.length.toLocaleString('ko-KR')}동`)

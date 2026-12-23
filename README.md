@@ -17,11 +17,19 @@ npm run dev         # http://localhost:5174
 
 검사: `npm run verify:quick` (타입·린트·테스트·빌드). `npm run verify` 는 정책·브라우저 검사가 갖춰지면 함께 돌립니다.
 
-## 바탕 건물 타일이 저장소에 없을 수 있습니다
+## 바탕 건물
 
-`public/tiles/city/` 와 건물 원천 `data/source/basemap/drive-*.bin` 은 원 출처·판을 확인하기 전까지 저장소에 올리지 않습니다.
-그래서 저장소를 받은 뒤에는 `npm run map:build` 를 먼저 돌려야 지도가 보입니다. 건물 원천이 없으면 도로·땅·물·지형만 있는
-건물 없는 지도가 만들어집니다. 건물까지 보려면 위 두 파일을 `data/source/basemap/` 에 넣고 다시 만듭니다.
+바탕 건물은 [Overture Maps](https://overturemaps.org) 에서 받은 성남시 경계 안 건물입니다. 원천은 OpenStreetMap(ODbL)과
+East Asian Buildings([doi:10.5281/zenodo.8174931](https://doi.org/10.5281/zenodo.8174931), CC BY 4.0)입니다.
+**대부분의 높이는 추정값**이므로 실제 층수와 다를 수 있습니다.
+
+다시 만들려면:
+
+```sh
+overturemaps download --bbox=127.02,37.32,127.21,37.49 -f geojsonseq --type=building -o buildings.geojsonl
+npx tsx scripts/build-basemap-buildings.ts buildings.geojsonl
+npm run map:build
+```
 
 ## 대피지도와의 관계
 
@@ -30,5 +38,5 @@ npm run dev         # http://localhost:5174
 
 ## 자료와 문서
 
-© OpenStreetMap contributors (ODbL) · Overture Maps · 지형 AWS Terrain Tiles.
+© OpenStreetMap contributors (ODbL) · Overture Maps Foundation · East Asian Buildings (CC BY 4.0) · 지형 AWS Terrain Tiles.
 원천별 조건은 [data/source/basemap/SOURCE.md](data/source/basemap/SOURCE.md), 규칙은 [docs/POLICY.md](docs/POLICY.md), 설계는 [docs/DESIGN.md](docs/DESIGN.md).

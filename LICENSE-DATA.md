@@ -13,6 +13,7 @@
 | RM | 성남시 리모델링 공공지원 사업 표 | 공공누리 표시 없음. 날짜와 링크 같은 사실값만 싣는다 | 출처 표시 |
 | N2 | 비전성남 2026-12-15 기사 | 무단전재·재배포 금지. 사실만 인용한다 | 출처 표시 |
 | L | 국가법령정보센터 | 법령은 저작권 보호 대상이 아니다(저작권법 7조). 조문은 길게 옮기지 않고 요약한다 | 출처 표시 |
-| B | 바탕 지도(건물·도로·지형) | ODbL 등. 건물 자료의 원 추출일·판 기록 없음 | © OpenStreetMap contributors, ODbL 1.0 / 지형: AWS Terrain Tiles |
+| B | 바탕 지도(건물·도로·지형) | 도로·땅·장소·건물 일부는 ODbL 1.0, 건물 일부는 East Asian Buildings CC BY 4.0. 건물은 Overture Maps 에서 받음 | © OpenStreetMap contributors, ODbL 1.0 / Overture Maps Foundation / East Asian Buildings(doi:10.5281/zenodo.8174931), CC BY 4.0, 성남시만 추려 가공함 / 지형: AWS Terrain Tiles |
+| J | 지번 좌표(상가정보, 성남시 시설물, 대피시설) | 이용허락범위 제한 없음 | 소상공인시장진흥공단, 성남시, 행정안전부 |
 
 코드 라이선스: 소유자가 정한다.

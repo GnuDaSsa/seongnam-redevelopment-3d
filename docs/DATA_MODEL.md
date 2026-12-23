@@ -186,6 +186,8 @@ export type LocationMethod =
   | 'buildings'       // 이름이 일치하는 건물 묶음의 중심
   | 'street'          // 짧은 골목길(번길)의 중간점
   | 'landmark'        // 원천 위치 글에 적힌 기준 시설
+  | 'lot'             // 대표 지번과 같은 필지의 공공자료 좌표(8.7)
+  | 'lot-near'        // 같은 동의 가까운 지번들로 어림한 좌표(8.7)
   | 'dong'            // 법정동까지만
 
 export interface ProjectLocation {
@@ -206,7 +208,9 @@ export interface ProjectLocation {
   buildingIds?: number[]
   areaCheck?: { osmM2: number; sourceM2: number; ratio: number }
   /** 원천끼리 위치가 달라 낮은 등급으로 둔 까닭 */
-  note?: 'source-location-conflict' | 'area-mismatch' | 'no-area-in-source' | 'admin-dong-only' | 'relation-geometry-missing'
+  /** lot-near 만: 같은 조건에서 잰 오차(m) */
+  lotError?: { p50: number; p90: number; samples: number }
+  note?: 'composition-inferred' | 'split-site' | 'source-location-conflict' | 'area-mismatch' | 'no-area-in-source' | 'admin-dong-only' | 'relation-geometry-missing'
   sources: SourceId[]
 }
 
@@ -542,7 +546,7 @@ export interface SourceInfo {
 
 ### 8.1 가진 자료로 할 수 있는 것
 
-지번이나 도로명을 좌표로 바꿔 주는 자료가 없다. C·M·G·A·R 어디에도 좌표가 없고, R 에는 필지번호(PNU)만 있다. 열쇠 없이 쓸 수 있는 것은 다음 넷이다.
+(8.7 에서 지번 좌표 자료 J 가 더해졌다. 아래는 그 전의 판단이다.) 지번이나 도로명을 좌표로 바꿔 주는 자료가 없다. C·M·G·A·R 어디에도 좌표가 없고, R 에는 필지번호(PNU)만 있다. 열쇠 없이 쓸 수 있는 것은 다음 넷이다.
 
 | 길 | 방법 | 실제로 되는 정도 |
 |---|---|---|
@@ -576,6 +580,8 @@ export interface SourceInfo {
 
 ### 8.4 실제 비율
 
+> 지번 좌표를 찾기 전의 셈이다. 지금 값은 8.7: outline 19 · point 47 · dong 4.
+
 | 등급 | C 51건 | 전체 70건 | 완료를 뺀 61건 |
 |---|---|---|---|
 | outline | 9 (18%) | 19 (27%) | 18 |
@@ -603,78 +609,91 @@ export interface SourceInfo {
 
 변환 스크립트는 `data/local/` 에 파일이 있으면 그것을 먼저 쓰는 구조로 둔다. 다만 로컬 전용 자료에서 나온 도형·좌표는 `public/data` 에 넣지 않고 `public/data-local/`(커밋 제외)로 내보낸다.
 
+### 8.7 개정(2026-12-23): 지번 좌표
+
+메인 세션이 [location-sources.md](research/location-sources.md) 를 보고 정했다. 8.1·8.2·8.4 와 다르면 이 절과 8.6 표가 우선한다.
+
+- 새 원천 `J`: `data/source/jibun-location/`. 소상공인시장진흥공단 상가정보와 성남시 시설물 자료의 지번·좌표. 모두 이용허락범위 제한 없음. 커밋한다.
+- `lot` 16건: 대표 지번과 같은 필지의 좌표. `lot-near` 13건: 가까운 지번들로 어림. 잰 오차 p90 이 250m 이하인 것만 올리고 `lotError` 를 싣는다.
+- 두 방법 모두 **대표 지번 근처의 점이고 구역 중심이 아니다.** 화면은 「대표 지번 위치」와 「근처 지번으로 어림한 위치」로 구분해 적는다.
+- `dong` 에 남는 4건: 산성(지번 원천 충돌, 근거 한 행), 도환중1(p90 542m), 양지동 379(p90 280m), 금광2 도심복합(지번 없음).
+- 태평3 은 C 4085 / G 4580 이 다르지만 두 추정점이 184m 떨어져 어림 오차 안이다. C 의 지번으로 점을 두고 `conflicts` 는 그대로 보여 준다.
+- 분당 17·22·38구역의 단지 구성은 세대수 합으로 고른 추정이다. 세대수가 가장 많은 단지의 지번에 점을 두고 `note: 'composition-inferred'`, 화면에 「단지 구성은 추정」을 적는다.
+- 23구역은 서현동과 분당동에 1.7km 떨어져 나뉜 결합 구역이다. 평균 내지 않는다. 서현동 92 에 점을 두고 `note: 'split-site'`, 분당동 113 은 글로 적는다.
+- 전체 70건: outline 19 · point 47 · dong 4. 동 표지는 산성동·중앙동·양지동·금광동에 1건씩.
+
 ### 8.6 70건 기준표
 
 검사에 그대로 쓴다. 칸: id, 화면 이름, 유형, 방식, 구·동, 현재 칸, 큰 단계, 위치 등급, 방법, 연결(O 의 way 번호·도로 이름·시설).
 
 | id | 화면 이름 | 유형 | 방식 | 구·동 | 현재 칸 | 큰 단계 | 등급 | 방법 | 연결 |
 |---|---|---|---|---|---|---|---|---|---|
-| `c-385991` | 산성 생활권 | redevelopment | association | 수정구 산성동 | committee | body | dong | dong | – |
-| `c-385990` | 상대원1·3 생활권 | redevelopment | association | 중원구 상대원동 | committee | body | dong | dong | – |
+| `c-385991` | 산성 생활권 | redevelopment | association | 수정구 산성동 | committee | body | point | lot-near | 산성동 74 |
+| `c-385990` | 상대원1·3 생활권 | redevelopment | association | 중원구 상대원동 | committee | body | point | lot | 상대원동 817 |
 | `c-385989` | 단대 생활권 | redevelopment | association | 수정구 단대동 | committee | body | point | street | 논골로47번길 |
-| `c-385988` | 태평2·4 생활권 | redevelopment | association | 수정구 태평동 | committee | body | dong | dong | – |
-| `c-385974` | 수진2 생활권 | redevelopment | association | 수정구 수진동 | committee | body | dong | dong | – |
+| `c-385988` | 태평2·4 생활권 | redevelopment | association | 수정구 태평동 | committee | body | point | lot-near | 태평동 1180 |
+| `c-385974` | 수진2 생활권 | redevelopment | association | 수정구 수진동 | committee | body | point | lot-near | 수진동 3603 |
 | `c-385971` | 금광2 도심복합 | urban-complex | public | 중원구 금광동 | developer | body | dong | dong | – |
-| `c-27033` | 신흥1 | redevelopment | public | 수정구 신흥동 | project-plan | approval | dong | dong | – |
+| `c-27033` | 신흥1 | redevelopment | public | 수정구 신흥동 | project-plan | approval | point | lot | 신흥동 4900 (G) |
 | `c-27032` | 신흥2 | redevelopment | public | 수정구 신흥동 | completion | done | point | buildings | 이름 「산성자이푸르지오」 동 |
-| `c-27031` | 신흥3 | redevelopment | public | 수정구 신흥동 | developer | body | dong | dong | – |
-| `c-27030` | 태평3 | redevelopment | public | 수정구 태평동 | developer | body | dong | dong | – |
+| `c-27031` | 신흥3 | redevelopment | public | 수정구 신흥동 | developer | body | point | lot-near | 신흥동 2890 (G) |
+| `c-27030` | 태평3 | redevelopment | public | 수정구 태평동 | developer | body | point | lot-near | 태평동 4085 |
 | `c-27029` | 수진1 | redevelopment | public | 수정구 수진동 | management-plan | approval | point | street | 수정로342번길 |
 | `c-27028` | 산성 | redevelopment | association | 수정구 산성동 | construction | works | dong | dong | – |
 | `c-27026` | 미도아파트 | reconstruction | association | 수정구 단대동 | diagnosis | plan | outline | complex | way 1567501604 |
-| `c-27025` | 신흥주공 | reconstruction | association | 수정구 신흥동 | transfer | done | dong | dong | – |
+| `c-27025` | 신흥주공 | reconstruction | association | 수정구 신흥동 | transfer | done | point | lot | 신흥동 6951 (G) |
 | `c-27006` | 단대 주거환경관리 | residential-environment | public | 수정구 단대동 | zone | zone | point | street | 산성대로383번길 |
-| `c-27005` | 중1 | redevelopment | public | 중원구 중앙동 | transfer | done | dong | dong | – |
+| `c-27005` | 중1 | redevelopment | public | 중원구 중앙동 | transfer | done | point | lot-near | 중앙동 2979 (G) |
 | `c-27004` | 금광1 | redevelopment | public | 중원구 금광동 | transfer | done | point | street | 광명로300번길 |
 | `c-27003` | 상대원2 | redevelopment | association | 중원구 상대원동 | relocation | works | outline | complex | way 1431055756 |
-| `c-27002` | 상대원3 | redevelopment | public | 중원구 상대원동 | developer | body | dong | dong | – |
+| `c-27002` | 상대원3 | redevelopment | public | 중원구 상대원동 | developer | body | point | lot | 상대원동 2780 |
 | `c-27001` | 은행주공 | reconstruction | association | 중원구 은행동 | relocation | works | outline | complex | way 240482776 |
 | `c-26048` | 성지·궁전 | reconstruction | association | 중원구 상대원동 | relocation | works | outline | complex | way 240976297, 240976295 |
 | `c-26018` | 도환중1 | redevelopment | association | 중원구 중앙동 | construction | works | dong | dong | – |
-| `c-26017` | 도환중2 | redevelopment | association | 중원구 중앙동 | association | body | dong | dong | – |
+| `c-26017` | 도환중2 | redevelopment | association | 중원구 중앙동 | association | body | point | lot | 중앙동 196 (G) |
 | `c-26016` | 삼익상대원 | reconstruction | association | 중원구 상대원동 | diagnosis | plan | point | street | 사기막골로31번길 |
 | `c-26015` | 삼익금광 | reconstruction | association | 중원구 금광동 | plan | plan | outline | complex | way 240829726 |
 | `c-26014` | 성남동 현대 | reconstruction | association | 중원구 성남동 | diagnosis | plan | point | building | way 468206327 |
 | `c-26013` | 단대 | redevelopment | public | 수정구 단대동 | transfer | done | outline | complex | way 240819359 |
 | `c-26012` | 중3 | redevelopment | public | 중원구 중앙동 | completion | done | point | complex-center | way 240829727 |
 | `c-26011` | 은행2 | residential-environment | public | 중원구 은행동 | completion | done | point | street | 은행로37번길 |
-| `c-26010` | 단대동 53-1 | street-housing | association | 수정구 단대동 | project-plan | approval | dong | dong | – |
-| `c-26009` | 삼두·은영 | street-housing | association | 중원구 하대원동 | completion | done | dong | dong | – |
-| `c-26008` | 하대원동 220-1 | street-housing | association | 중원구 하대원동 | project-plan | approval | dong | dong | – |
-| `c-26007` | 금광동 3335 | street-housing | association | 중원구 금광동 | project-plan | approval | dong | dong | – |
-| `c-26006` | 금광동 3289 | street-housing | association | 중원구 금광동 | project-plan | approval | dong | dong | – |
-| `c-26005` | 금광동 4232 | street-housing | association | 중원구 금광동 | project-plan | approval | dong | dong | – |
-| `c-26004` | 금광동 3936-1 | street-housing | association | 중원구 금광동 | project-plan | approval | dong | dong | – |
+| `c-26010` | 단대동 53-1 | street-housing | association | 수정구 단대동 | project-plan | approval | point | lot-near | 단대동 53-1 |
+| `c-26009` | 삼두·은영 | street-housing | association | 중원구 하대원동 | completion | done | point | lot-near | 하대원동 120-1 |
+| `c-26008` | 하대원동 220-1 | street-housing | association | 중원구 하대원동 | project-plan | approval | point | lot-near | 하대원동 220-1 |
+| `c-26007` | 금광동 3335 | street-housing | association | 중원구 금광동 | project-plan | approval | point | lot-near | 금광동 3335 |
+| `c-26006` | 금광동 3289 | street-housing | association | 중원구 금광동 | project-plan | approval | point | lot-near | 금광동 3289 |
+| `c-26005` | 금광동 4232 | street-housing | association | 중원구 금광동 | project-plan | approval | point | lot | 금광동 4232 |
+| `c-26004` | 금광동 3936-1 | street-housing | association | 중원구 금광동 | project-plan | approval | point | lot-near | 금광동 3936-1 |
 | `c-26003` | 금광동 4246 | street-housing | association | 중원구 금광동 | project-plan | approval | point | street | 산성대로396번길 |
-| `c-26002` | 금광동 2950 | street-housing | association | 중원구 금광동 | project-plan | approval | dong | dong | – |
-| `c-26001` | 금광동 4071 | street-housing | association | 중원구 금광동 | project-plan | approval | dong | dong | – |
+| `c-26002` | 금광동 2950 | street-housing | association | 중원구 금광동 | project-plan | approval | point | lot | 금광동 2950 |
+| `c-26001` | 금광동 4071 | street-housing | association | 중원구 금광동 | project-plan | approval | point | lot | 금광동 4071 |
 | `c-17054` | 양지동 427 | street-housing | association | 수정구 양지동 | unknown | unknown | point | street | 산성대로527번길 |
-| `c-17053` | 금광동 4022 | street-housing | association | 중원구 금광동 | unknown | unknown | dong | dong | – |
+| `c-17053` | 금광동 4022 | street-housing | association | 중원구 금광동 | unknown | unknown | point | lot-near | 금광동 4022 |
 | `c-17052` | 양지동 379 | street-housing | association | 수정구 양지동 | review | body | dong | dong | – |
 | `c-17051` | 하대원동 111-7 | street-housing | association | 중원구 하대원동 | review | body | point | street | 둔촌대로190번길 |
 | `c-17050` | 태평동 1824 관리지역 | management-area | public | 수정구 태평동 | zone | zone | point | landmark | 성남여자중학교 서쪽 |
 | `c-14004` | 중앙동 1644 관리지역 | management-area | public | 중원구 중앙동 | zone | zone | point | landmark | 단대오거리(역) 남쪽 |
-| `c-14003` | 23구역 시범단지2·장안타운4 | special-zone | public | 분당구 서현동 | developer | body | dong | dong | – |
+| `c-14003` | 23구역 시범단지2·장안타운4 | special-zone | public | 분당구 서현동 | developer | body | point | lot | 서현동 92 (분당동 113 은 글로) |
 | `c-14002` | 6구역 목련마을1·5 | special-zone | public | 분당구 야탑동 | developer | body | point | complex-center | way 968406393 |
 | `c-14001` | 32구역 양지마을 | special-zone | public | 분당구 수내동 | developer | body | outline | complex-group | way 473594245, 473594246, 473595457, 473595458, 476859539, 476859540, 476859541, 1376904945 |
 | `c-13074` | 31구역 샛별마을·분당동5 | special-zone | public | 분당구 분당동 | developer | body | outline | complex-group | way 472294301, 472309885, 478603024, 478610799, 986882702 |
 | `c-13073` | 은행동 현대 | reconstruction | association | 중원구 은행동 | diagnosis | plan | outline | complex | way 238973943 |
-| `c-13072` | 하대원동 119 | small-scale | association | 중원구 하대원동 | transfer | done | dong | dong | – |
-| `n-bd17` | 17구역 이매촌1 | special-zone | public | 분당구 이매동 | plan | plan | dong | dong | – |
-| `n-bd22` | 22구역 시범단지1 | special-zone | public | 분당구 서현동 | plan | plan | dong | dong | – |
+| `c-13072` | 하대원동 119 | small-scale | association | 중원구 하대원동 | transfer | done | point | lot | 하대원동 119 |
+| `n-bd17` | 17구역 이매촌1 | special-zone | public | 분당구 이매동 | plan | plan | point | lot | 이매동 100 (구성 추정) |
+| `n-bd22` | 22구역 시범단지1 | special-zone | public | 분당구 서현동 | plan | plan | point | lot | 서현동 91 (구성 추정) |
 | `n-bd33` | 33구역 파크타운 | special-zone | public | 분당구 수내동 | plan | plan | point | complex-center | way 476875401, 476884854, 476887056, 476909667, 1376904946, 1376904947 |
 | `n-bd34` | 34구역 푸른마을 | special-zone | public | 분당구 수내동 | plan | plan | point | complex-center | way 476925344, 476931356, 477264788, 478583024 |
-| `n-bd38` | 38구역 한솔마을2 | special-zone | public | 분당구 정자동 | plan | plan | dong | dong | – |
+| `n-bd38` | 38구역 한솔마을2 | special-zone | public | 분당구 정자동 | plan | plan | point | lot | 정자동 110 (구성 추정) |
 | `r-hansol5` | 한솔마을5단지 | remodeling | association | 분당구 정자동 | project-plan | approval | outline | complex | way 468719744 |
 | `r-mujigae4` | 무지개마을4단지 | remodeling | association | 분당구 구미동 | construction | works | outline | complex | way 469428744 |
-| `r-neuti3` | 느티마을3단지 | remodeling | association | 분당구 정자동 | construction | works | dong | dong | – |
-| `r-neuti4` | 느티마을4단지 | remodeling | association | 분당구 정자동 | construction | works | dong | dong | – |
+| `r-neuti3` | 느티마을3단지 | remodeling | association | 분당구 정자동 | construction | works | point | lot | 정자동 88 (R) |
+| `r-neuti4` | 느티마을4단지 | remodeling | association | 분당구 정자동 | construction | works | point | lot | 정자동 90 (R) |
 | `r-maehwa1` | 매화마을1단지 | remodeling | association | 분당구 야탑동 | project-plan | approval | outline | complex | way 428920280 |
 | `r-maehwa2` | 매화마을2단지 | remodeling | association | 분당구 야탑동 | project-plan | approval | outline | complex | way 985404356 |
 | `r-hansol6` | 한솔마을6단지 | remodeling | association | 분당구 정자동 | association | body | outline | complex | way 468707984 |
 | `g-seonkyung2` | 선경상대원2차 | reconstruction | association | 중원구 상대원동 | plan | plan | outline | complex | way 240972968 |
 | `g-cheonggu` | 청구아파트 | reconstruction | association | 수정구 신흥동 | plan | plan | outline | complex | way 770394947 |
-| `g-ilseong` | 일성아파트 | reconstruction | association | 중원구 상대원동 | plan | plan | dong | dong | – |
+| `g-ilseong` | 일성아파트 | reconstruction | association | 중원구 상대원동 | plan | plan | point | lot | 상대원동 178-6 (G) |
 | `g-hwangsong` | 시영(황송마을) | reconstruction | association | 중원구 금광동 | plan | plan | outline | complex | way 240972971 |
 | `g-doosan` | 두산아파트 | reconstruction | association | 수정구 신흥동 | plan | plan | outline | complex | way 240577847 |
 | `g-hanshin` | 한신아파트 | reconstruction | association | 수정구 신흥동 | plan | plan | outline | complex | way 770394951 |
@@ -767,7 +786,7 @@ export interface SourceInfo {
   "byType": { "redevelopment": 19, "reconstruction": 15, "street-housing": 14, "special-zone": 9, "remodeling": 7, "management-area": 2, "residential-environment": 2, "small-scale": 1, "urban-complex": 1 },
   "byGu": { "수정구": 22, "중원구": 32, "분당구": 16 },
   "byTrack": { "association": 46, "public": 24 },
-  "byGrade": { "outline": 19, "point": 18, "dong": 33, "none": 0 },
+  "byGrade": { "outline": 19, "point": 47, "dong": 4, "none": 0 },
   "byPhase": { "plan": 17, "zone": 3, "body": 17, "approval": 14, "works": 8, "done": 9, "unknown": 2 },
   "cityEvents": { "lines": 390, "skipped": 3, "split": 4, "deduped": 5, "events": 386 },
   "dongs": 13,

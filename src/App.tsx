@@ -12,7 +12,7 @@ export default function App() {
   return (
     <main className="base-app">
       <div ref={container} className="base-map" aria-label="성남시 3D 지도" />
-      <p className="base-credit">© OpenStreetMap 기여자</p>
+      <p className="base-credit">© OpenStreetMap 기여자(ODbL) · Overture Maps Foundation · East Asian Buildings(CC BY 4.0)</p>
     </main>
   )
 }

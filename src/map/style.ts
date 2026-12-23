@@ -38,11 +38,17 @@ function roadLayers(): LayerSpecification[] {
 
 /**
  * 건물 색. `feature-state` 의 `phase` 가 있으면 그 단계 색(계약 04 가 넣는다), 없으면 높이별 회청색.
+ * 회청색은 멀리서는 진하게, 가까이서는 밝게 바뀐다.
  */
-export const BUILDING_COLOR = [
+const byPhase = (low: string, mid: string, high: string, top: string) => [
   'match', ['coalesce', ['feature-state', 'phase'], ''],
   ...Object.entries(PHASE_COLORS).flat(),
-  ['interpolate', ['linear'], ['get', 'h'], 6, p.roofLow, 25, p.roofMid, 60, p.roofHigh, 120, p.roofTop],
+  ['interpolate', ['linear'], ['get', 'h'], 6, low, 25, mid, 60, high, 120, top],
+]
+export const BUILDING_COLOR = [
+  'interpolate', ['linear'], ['zoom'],
+  13, byPhase(p.farLow, p.farMid, p.farHigh, p.farTop),
+  14.8, byPhase(p.roofLow, p.roofMid, p.roofHigh, p.roofTop),
 ] as unknown as ExpressionSpecification
 
 export function baseLayers(): LayerSpecification[] {
@@ -60,7 +66,7 @@ export function baseLayers(): LayerSpecification[] {
       paint: {
         'fill-extrusion-color': BUILDING_COLOR,
         'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 12, 0, 13, ['get', 'h']],
-        'fill-extrusion-vertical-gradient': true,
+        'fill-extrusion-vertical-gradient': false,
       },
     },
     { id: 'veil', type: 'fill', source: 'city', 'source-layer': 'veil', paint: { 'fill-color': p.veil, 'fill-opacity': p.veilOpacity, 'fill-antialias': false } },
@@ -87,7 +93,7 @@ export function buildStyle(): StyleSpecification {
     version: 8,
     light: { anchor: 'map', position: [1.3, 210, 38], color: p.light, intensity: p.lightIntensity },
     sources: {
-      city: { type: 'vector', tiles: [`${base}tiles/city/{z}/{x}/{y}.pbf`], minzoom: 10, maxzoom: 14, bounds, attribution: '© OpenStreetMap contributors · Overture Maps' },
+      city: { type: 'vector', tiles: [`${base}tiles/city/{z}/{x}/{y}.pbf`], minzoom: 10, maxzoom: 14, bounds, attribution: '© OpenStreetMap contributors · Overture Maps Foundation · East Asian Buildings (CC BY 4.0)' },
       dem: { type: 'raster-dem', tiles: [`${base}tiles/dem/{z}/{x}/{y}.png`], tileSize: 256, encoding: 'terrarium', minzoom: 10, maxzoom: 12, bounds },
     },
     layers: [...baseLayers(), ...labelLayers()],

@@ -26,9 +26,5 @@ public/data-local/
 minslab/
 **/minslab/
 
-# ── 조건부: 원 출처·판을 확인하기 전까지 올리지 않는다 ──
-# 대피지도에서 가져온 건물 자료와 거기서 만든 건물 타일.
-# 소유자가 확인하면 아래 세 줄을 지우고 docs/decisions.md 에 적는다.
-data/source/basemap/drive-openmap.bin
-data/source/basemap/drive-infill.bin
-public/tiles/city/
+# ── 출처 기록이 없는 옛 건물 자료(지금은 Overture 로 바꿔 쓰지 않는다) ──
+data/source/basemap/drive-*.bin

@@ -96,7 +96,7 @@ export interface MapApi {
 - `conflicts`: DATA_MODEL 7절.
 - `policies`: DATA_MODEL 10절의 연결 규칙으로 `PolicyLink` 를 만들어 `public/data/policies.json` 에 `{ policies, links }` 로. 사업의 `policies` 에도 id 를 넣는다.
 - `project-shapes.geojson`: outline 등급의 단지 면만(31개). 속성은 `id`(`way/번호`), `projectId`, `osmName`. 점·동 등급은 도형이 없다.
-- `dongs.json`: 동 등급 사업이 있는 13개 동.
+- `dongs.json`: 동 등급 사업이 있는 4개 동(DATA_MODEL 8.7).
 - `sources.json`, `texts.json`: 02 의 것을 그대로 복사.
 - 끝에 `qa/baseline.json`(DATA_MODEL 11절 글자 그대로)과 견줘 다르면 0 이 아닌 코드로 끝낸다.
 

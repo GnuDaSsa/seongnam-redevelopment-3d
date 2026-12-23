@@ -69,7 +69,9 @@ body { overflow: hidden; color: var(--ink); font: var(--text-body); word-break: 
   right: 8px;
   bottom: max(8px, env(safe-area-inset-bottom));
   margin: 0;
+  max-width: calc(100% - 16px);
   padding: 2px 8px;
+  text-align: right;
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink-2);

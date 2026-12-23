@@ -81,9 +81,10 @@
 | 법령 | 사실 요약 | 법령은 저작권 보호 대상이 아니다. 그래도 조문을 길게 옮기지 않고 쉬운 말로 요약한다 | `data/curated/policies.json` |
 | B 바탕: OSM 도로·땅·경계·장소 | 커밋 | ODbL. 내려받은 날의 기록이 없어 `SOURCE.md` 에 「저장소에 넣은 날 2026-12-23, 내려받은 날 기록 없음」이라고 적는다 | 파일과 `SOURCE.md` |
 | B 바탕: 지형(AWS Terrain Tiles) | 커밋 | 공개 지형 자료. 출처 표시 | 파일과 `SOURCE.md` |
-| B 바탕: 건물 `drive-openmap.bin`, `drive-infill.bin` 과 여기서 만든 `public/tiles/city` | **조건부 → 지금은 로컬 전용** | 소유자의 「성남 드라이브」에서 온 것이고 화면 표시는 OpenStreetMap·Overture Maps 다. 둘 다 공개 이용 조건이지만, 파일 안에도 대피지도 문서에도 **언제 어느 판을 받아 만들었는지 기록이 없다.** 이 파일에는 건물 말고도 드라이브용 자료(도로 정보, 장소 1,763, 신호 등)가 함께 들어 있다 | 소유자가 원 자료의 출처·판을 확인하면 커밋으로 바꾼다. 그때까지 `.gitignore` |
+| B 바탕: 건물 `overture-buildings.json.gz` 와 여기서 만든 `public/tiles/city` | 커밋 | Overture Maps buildings. OpenStreetMap(ODbL-1.0)과 East Asian Buildings(doi:10.5281/zenodo.8174931, CC BY 4.0). 2026-12-23 받음. 세 곳의 이름을 화면과 자료에 표시한다 | 파일과 `SOURCE.md` |
+| 옛 건물 `drive-*.bin` | **넣지 않음** | 일부 윤곽·높이의 출처 기록이 없다 | 없음 |
 
-- 조건부 항목 때문에 공개 저장소를 받은 사람은 건물 타일 없이 시작한다. README 에 그 사실과, 바탕 타일을 만드는 방법을 적는다. 화면 캡처는 `qa/screenshots/` 로 올린다.
+- 건물 높이는 69%가 추정이다. 높이나 층수를 사업의 사실처럼 쓰지 않는다.
 - 코드 이용 조건과 자료 이용 조건을 따로 적는다. 코드의 라이선스는 소유자가 정한다. 자료는 `LICENSE-DATA.md` 에 원천별로.
 - 시청 자료의 사실값을 공개 저장소에 싣는 것 자체는 소유자가 공개 전에 한 번 확인한다(REVIEW_LOOP 0단계).
 

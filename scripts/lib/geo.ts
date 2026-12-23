@@ -97,45 +97,17 @@ export function nearCity(city: Ring[], margin: number) {
   }
 }
 
-export interface DriveBuilding { ring: Ring; height: number; kind: number; name: string; source: 'height' | 'levels' | 'model' | 'estimate' | 'infill' }
+export interface BaseBuilding { ring: Ring; height: number; heightSource: 'height'|'levels'|'estimate'; kind: string; name: string; source: 'osm'|'eab'; overtureId: string }
 
-/** 건물 원천은 저장소에 없을 수 있다(docs/POLICY.md 5절). */
-export const hasDriveBuildings = () => ['drive-openmap.bin', 'drive-infill.bin'].every((name) => existsSync(src(name)))
+const BUILDINGS = 'overture-buildings.json.gz'
+export const hasBaseBuildings = (): boolean => existsSync(src(BUILDINGS))
 
 /**
- * owner의 「성남 드라이브」 지도 뼈대에서 건물 윤곽·높이만 꺼낸다.
- * 원본 좌표계: 원점 (37.42N, 127.127E), x = 동쪽(m), z = 남쪽(m). 델타 인코딩(SN-delta-1 / SN-infill-1).
+ * scripts/build-basemap-buildings.ts 가 만든 바탕 건물. Overture id 순이며, 타일의 건물 번호는 이 배열의 i + 1 이다.
+ * 원천: OpenStreetMap(ODbL), East Asian Buildings(CC BY 4.0) — Overture Maps 로 받음.
  */
-export function loadDriveBuildings(): DriveBuilding[] {
-  const lonlat = (x: number, z: number): Pt => [+(127.127 + x / 88500).toFixed(6), +(37.42 - z / 111000).toFixed(6)]
-  const map = readGz<{ encoding: string; build: [number[], number, number, string, number][] }>('drive-openmap.bin')
-  const infill = readGz<{ format: string; base: number; rings: number[][]; height2: number[] }>('drive-infill.bin')
-  if (map.encoding !== 'SN-delta-1' || infill.format !== 'SN-infill-1' || infill.base !== map.build.length) throw new Error('지도 뼈대 판본이 맞지 않습니다.')
-  const out: DriveBuilding[] = map.build.map(([d, h, kind, name, src], i) => {
-    const scale = d[0]
-    let x = 0
-    let z = 0
-    const ring: Ring = []
-    for (let k = 1; k < d.length; k += 2) {
-      x += d[k]
-      z += d[k + 1]
-      ring.push(lonlat(x / scale, z / scale))
-    }
-    ring.push(ring[0])
-    const model = infill.height2[i]
-    return { ring, height: model ? model / 2 : h, kind, name, source: src === 1 ? 'height' : src === 2 ? 'levels' : model ? 'model' : 'estimate' }
-  })
-  infill.rings.forEach((d, i) => {
-    let x = 0
-    let z = 0
-    const ring: Ring = []
-    for (let k = 0; k < d.length; k += 2) {
-      x += d[k]
-      z += d[k + 1]
-      ring.push(lonlat(x / 4, z / 4))
-    }
-    ring.push(ring[0])
-    out.push({ ring, height: infill.height2[infill.base + i] / 2, kind: 4, name: '', source: 'infill' })
-  })
-  return out
+export function loadBaseBuildings(): BaseBuilding[] {
+  const file = readGz<{ format: string; buildings: (Omit<BaseBuilding, 'kind' | 'name' | 'overtureId'> & { id: string; name?: string; class?: string; subtype?: string })[] }>(BUILDINGS)
+  if (file.format !== 'overture-buildings-1') throw new Error('바탕 건물 판본이 맞지 않습니다.')
+  return file.buildings.map((b) => ({ ring: b.ring, height: b.height, heightSource: b.heightSource, kind: b.class ?? b.subtype ?? '', name: b.name ?? '', source: b.source, overtureId: b.id }))
 }
