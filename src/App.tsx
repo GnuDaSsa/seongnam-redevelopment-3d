@@ -36,7 +36,9 @@ const useScreenHeight = () => useSyncExternalStore(
   () => window.innerHeight,
 )
 
-const initialUi = (): Ui => ({ ...INITIAL_UI, ...fromHash(location.hash), sheet: innerHeight < 600 ? 'high' : 'mid' })
+const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize)
+/** 글자에 견주어 화면이 낮으면(기본 글자로 600px) 중간 시트에 카드가 안 들어가므로 크게 연다. */
+const initialUi = (): Ui => ({ ...INITIAL_UI, ...fromHash(location.hash), sheet: innerHeight < 37.5 * remPx() ? 'high' : 'mid' })
 
 // 범례를 접었는지는 이 기기에만 적어 둔다. 저장을 막은 브라우저에서는 넘어간다.
 const roomy = () => innerWidth >= 960 && innerHeight >= 700
@@ -68,7 +70,7 @@ export default function App() {
   const [topbarRef, topbar] = useSize()
   const [creditRef, credit] = useSize()
   const [panelRef, panelSize] = useSize()
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+  const rem = remPx()
   const heights = sheetHeights(screen, Math.max(100, topbar.height + credit.height + 8), rem)
   const sheet = heights[ui.sheet]
   // 시트를 크게 펼치면 지도가 거의 가려지므로 중간 높이의 여백을 그대로 둔다.

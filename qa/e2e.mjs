@@ -42,10 +42,9 @@ async function scenario(name, run) {
 }
 
 /** 새 context 와 page. 바깥 요청은 세고 막으며, 콘솔 오류를 모은다. */
-async function open(options, url = BASE) {
+async function open(options, url = BASE, origin = new URL(url).origin) {
   const context = await browser.newContext(options)
   context.setDefaultTimeout(8000)
-  const origin = new URL(url).origin
   await context.route((u) => /^(https?|wss?):$/.test(u.protocol) && u.origin !== origin, (route) => route.abort())
   context.on('request', (r) => {
     const u = new URL(r.url())
@@ -149,8 +148,8 @@ const sourceData = (page) => page.evaluate(async () => {
   }
 })
 /** 비동기 조건을 기다린다. waitForFunction 은 Promise 를 참으로 보므로 쓰지 않는다. */
-async function until(page, predicate) {
-  for (const end = Date.now() + 15000; !(await page.evaluate(predicate));) {
+async function until(page, predicate, arg) {
+  for (const end = Date.now() + 15000; !(await page.evaluate(predicate, arg));) {
     assert.ok(Date.now() < end, '지도 상태를 기다리다 시간이 넘었다')
     await new Promise((r) => setTimeout(r, 100))
   }
@@ -423,8 +422,245 @@ async function dongsOnMobile({ bottom }) {
   }
 }
 
+// ── UI 감사(docs/research/audit-ui.md)에서 고친 동작의 회귀 검사 ──
+/** 앱의 지도. 앱에 확인용 문을 두지 않으므로 React 가 들고 있는 ref 에서 읽는다. */
+const appMap = () => {
+  const el = document.querySelector('.base-map')
+  for (let f = el?.[Object.keys(el).find((k) => k.startsWith('__reactFiber'))]; f; f = f.return)
+    for (let hook = f.memoizedState; hook; hook = hook.next) if (hook.memoizedState?.current?.map?.project) return hook.memoizedState.current.map
+  return null
+}
+/** 새 context 에서 지도 손잡이(window.__qa)를 달고 연다. before 는 첫 요청 전에 부른다. */
+async function withApp(options, run, { before, url = BASE } = {}) {
+  const { context, page } = await open(options, 'about:blank', new URL(BASE).origin)
+  try {
+    await context.addInitScript(`window.__qa = ${appMap}`)
+    await before?.(context, page)
+    await page.goto(url)
+    await run(page, context)
+  } finally {
+    await context.close()
+  }
+}
+const mapIdle = async (page) => {
+  await until(page, () => !!window.__qa()?.loaded() && !window.__qa().isMoving())
+}
+const camera = (page) => page.evaluate(() => {
+  const m = window.__qa()
+  return { lng: m.getCenter().lng, lat: m.getCenter().lat, zoom: m.getZoom(), pitch: m.getPitch() }
+})
+const near = (a, b) => Math.abs(a.lng - b.lng) < 0.002 && Math.abs(a.lat - b.lat) < 0.002 && Math.abs(a.zoom - b.zoom) < 0.05
+const noDetail = async (page) => assert.equal(await page.locator('.detail').count(), 0, '상세가 남아 있다')
+
+const followSearch = (options, label) => scenario(`R1 검색 「정자동」 5곳이 가리지 않는 지도 안에, 지우면 첫 자리 (${label})`, () => withApp(options, async (page) => {
+  await ready(page)
+  await mapIdle(page)
+  const home = await camera(page)
+  const search = page.locator('input.search')
+  await search.fill('정자동')
+  await counted(page, '70곳 가운데 5곳')
+  const { projects } = data('projects.json')
+  const dongs = data('dongs.json')
+  const { features } = data('project-shapes.geojson')
+  const spots = projects.filter((p) => [p.location.dong, p.location.adminDong, p.name, p.officialName, ...Object.values(p.location.address)].some((t) => t?.includes('정자동')))
+    .flatMap((p) => {
+      if (p.location.grade === 'dong') return [dongs.find((d) => d.dong === p.location.dong).point]
+      const rings = features.filter((f) => p.location.shapeIds?.includes(String(f.id ?? f.properties.id))).flatMap((f) => f.geometry.coordinates.flat(f.geometry.type === 'MultiPolygon' ? 2 : 1))
+      return [p.location.anchor, ...rings]
+    })
+  assert.ok(spots.length >= 5, '대조할 자리')
+  await until(page, (start) => !window.__qa().isMoving() && Math.abs(window.__qa().getCenter().lat - start.lat) > 0.01, home)
+  await mapIdle(page)
+  const hidden = await page.evaluate((list) => {
+    const covers = [...document.querySelectorAll('.panel, .sheet, .topbar')].map((el) => el.getBoundingClientRect())
+    const box = window.__qa().getContainer().getBoundingClientRect()
+    return list.filter((c) => {
+      const p = window.__qa().project(c)
+      const x = box.x + p.x
+      const y = box.y + p.y
+      return x < 0 || y < 0 || x > innerWidth || y > innerHeight || covers.some((r) => x > r.left && x < r.right && y > r.top && y < r.bottom)
+    }).length
+  }, spots)
+  assert.equal(hidden, 0, `가려지거나 화면 밖인 자리 ${hidden}/${spots.length}`)
+  await search.fill('')
+  await until(page, (start) => !window.__qa().isMoving() && Math.abs(window.__qa().getCenter().lat - start.lat) < 0.002 && Math.abs(window.__qa().getZoom() - start.zoom) < 0.05, home)
+  assert.ok(near(await camera(page), home), '첫 화면 자리로 돌아오지 않았다')
+}))
+
+const controlGap = () => scenario('R2 390px: 지도 단추 사이 빈 곳은 지도가 받는다', () => withApp(MOBILE, async (page) => {
+  await ready(page)
+  await mapIdle(page)
+  const at = await page.evaluate(() => {
+    const all = document.querySelector('.map-controls').getBoundingClientRect()
+    const zoom = document.querySelector('.map-controls .map-zoom').getBoundingClientRect()
+    return { x: all.left + 8, y: zoom.top + zoom.height / 2, gap: zoom.left - all.left }
+  })
+  assert.ok(at.gap > 20, '빈 곳이 없어 검사할 수 없다')
+  assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y).tagName, at), 'CANVAS', '빈 곳의 맨 위가 지도가 아니다')
+  await page.evaluate(() => window.__qa().once('click', () => (window.__clicked = true)))
+  await page.touchscreen.tap(at.x, at.y)
+  await until(page, () => window.__clicked === true)
+}))
+
+const addresses = () => scenario('R3 주소와 뒤로 가기, 검색어는 주소·기록에 남지 않는다', () => withApp(DESKTOP, async (page, context) => {
+  await ready(page)
+  const steps = () => page.evaluate(() => history.length)
+  const first = await steps()
+  const search = page.locator('input.search')
+  await search.pressSequentially('정자동')
+  await counted(page, '70곳 가운데 5곳')
+  assert.equal(await steps(), first, '글자를 치면 기록이 는다')
+  const trace = await page.evaluate(() => decodeURIComponent(location.href) + JSON.stringify(history.state))
+  assert.ok(!trace.includes('정자') && !/[#&?]q=/.test(trace), '검색어가 주소나 기록에 있다')
+  await search.fill('')
+  await pick(page, 'c-27001')
+  assert.match(page.url(), /p=c-27001/)
+  await page.reload()
+  await page.locator('.detail h2', { hasText: '은행주공' }).waitFor()
+  await page.goBack()
+  await page.locator('.cards').waitFor()
+  await noDetail(page)
+  await page.getByRole('tab', { name: '제도' }).click()
+  await page.locator('.policy').first().waitFor()
+  await page.goBack()
+  await page.locator('.cards').waitFor()
+  assert.equal(await page.getByRole('tab', { name: '사업' }).getAttribute('aria-selected'), 'true')
+
+  const shared = await context.newPage()
+  await shared.goto(`${BASE}#p=c-27001`)
+  await shared.locator('.detail h2', { hasText: '은행주공' }).waitFor()
+  await shared.goBack()
+  await shared.locator('.cards').waitFor()
+  await noDetail(shared)
+  const wrong = await context.newPage()
+  await wrong.goto(`${BASE}#p=c-000000&dong=${encodeURIComponent('없는동')}`)
+  await ready(wrong)
+  await until(wrong, () => location.hash === '')
+  await noDetail(wrong)
+}))
+
+const narrowing = () => scenario('R4 「분당」 16곳·「중원구」 32곳·「값 다름」 6곳, 「모두 지우기」', () => withApp(DESKTOP, async (page) => {
+  await ready(page)
+  const search = page.locator('input.search')
+  await search.fill('분당')
+  await counted(page, '70곳 가운데 16곳')
+  await search.fill('중원구')
+  await counted(page, '70곳 가운데 32곳')
+  await search.fill('')
+  await page.getByRole('button', { name: '자료마다 다른 값 있음', exact: true }).click()
+  await counted(page, '70곳 가운데 6곳')
+  await search.fill('없는사업이름')
+  await page.getByRole('button', { name: '모두 지우기' }).click()
+  await ready(page)
+  assert.equal(await search.inputValue(), '')
+}))
+
+/** 가로 넘침, 늘 보이는 글끼리 겹침, 온전히 보이는 카드 */
+const fits = (label, viewport, bigText) => scenario(`R5 ${label}: 넘침·덮임 없음, 카드 1장 이상`, () => withApp({ ...DESKTOP, viewport }, async (page) => {
+  await ready(page)
+  await mapIdle(page)
+  await page.locator('.card').first().waitFor()
+  // 글꼴과 시트 높이가 자리를 잡아 두 번 이어 같아질 때까지 기다린다.
+  await page.evaluate(() => document.fonts.ready.then(() => true))
+  await settle(page)
+  const found = await page.evaluate(() => {
+    const boxes = ['.credit', '.legend', '.panel__foot'].map((s) => ({ name: s, el: document.querySelector(s) })).filter((b) => b.el?.checkVisibility())
+      .map((b) => ({ name: b.name, r: b.el.getBoundingClientRect() }))
+    const overlaps = boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => a.r.left < b.r.right - 1 && b.r.left < a.r.right - 1 && a.r.top < b.r.bottom - 1 && b.r.top < a.r.bottom - 1).map((b) => `${a.name}×${b.name}`))
+    const outsideScreen = boxes.filter(({ r }) => r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1).map((b) => b.name)
+    const whole = [...document.querySelectorAll('.card')].filter((card) => {
+      const r = card.getBoundingClientRect()
+      return [[r.left + 3, r.top + 3], [r.right - 3, r.top + 3], [r.left + 3, r.bottom - 3], [r.right - 3, r.bottom - 3]]
+        .every(([x, y]) => card.contains(document.elementFromPoint(x, y)) || (document.elementFromPoint(x, y) === card.closest('.cards')))
+    }).length
+    return { width: document.documentElement.scrollWidth, font: getComputedStyle(document.documentElement).fontSize, shown: boxes.length, overlaps, outsideScreen, whole }
+  })
+  if (bigText) assert.equal(found.font, '32px', '글자 크기 200% 가 걸리지 않았다')
+  assert.ok(found.width <= viewport.width, `가로 넘침 ${found.width}px`)
+  assert.ok(found.shown >= 2, '출처·안내 글이 보이지 않는다')
+  assert.deepEqual(found.overlaps, [], '서로 덮는다')
+  assert.deepEqual(found.outsideScreen, [], '화면 밖으로 나간다')
+  assert.ok(found.whole >= 1, '온전히 보이는 카드가 없다')
+}, { before: bigText ? largeText : undefined }))
+
+/** 사용자가 글자 크기를 키운 것처럼 처음부터 루트 글자를 200% 로 한다. */
+const largeText = (context) => context.route(BASE, async (route) => {
+  const response = await route.fetch()
+  await route.fulfill({ response, body: (await response.text()).replace('</head>', '<style>html { font-size: 200% }</style></head>') })
+})
+
+const tiltAndChooser = () => scenario('R6 입체→탑뷰 확대 유지, 겹친 점 고르기(화살표·Enter·Esc)', () => withApp(DESKTOP, async (page) => {
+  await ready(page)
+  await mapIdle(page)
+  const before = await camera(page)
+  await page.getByRole('button', { name: '기울여 보기(입체)' }).click()
+  await until(page, () => !window.__qa().isMoving() && window.__qa().getPitch() > 50)
+  await page.getByRole('button', { name: '위에서 보기(탑뷰)' }).click()
+  await until(page, () => !window.__qa().isMoving() && window.__qa().getPitch() < 1)
+  assert.ok(Math.abs((await camera(page)).zoom - before.zoom) < 0.01, '확대가 달라졌다')
+  await settle(page)
+  const anchors = data('projects.json').projects.filter((p) => p.location.grade === 'point').map((p) => p.location.anchor)
+  const at = await page.evaluate((list) => {
+    const m = window.__qa()
+    const px = list.map((c) => m.project(c))
+    return px.find((a) => px.filter((b) => Math.hypot(a.x - b.x, a.y - b.y) < 6).length > 1
+      && document.elementFromPoint(a.x, a.y)?.tagName === 'CANVAS' && !m.queryRenderedFeatures([a.x, a.y], { layers: ['project-badge'] }).length)
+  }, anchors)
+  assert.ok(at, '첫 화면에 겹친 점이 없다')
+  const chooser = page.getByRole('dialog', { name: '겹친 사업 고르기' })
+  const options = chooser.locator('li button')
+  const focused = (n) => options.nth(n).evaluate((el) => el === document.activeElement)
+  await page.mouse.click(at.x, at.y)
+  await chooser.waitFor()
+  assert.ok((await options.count()) >= 2, '고를 것이 둘 이상이어야 한다')
+  assert.ok(await focused(0), '첫 항목에 초점이 없다')
+  await page.keyboard.press('ArrowDown')
+  assert.ok(await focused(1), '아래 화살표')
+  await page.keyboard.press('ArrowUp')
+  assert.ok(await focused(0), '위 화살표')
+  await page.keyboard.press('Escape')
+  await chooser.waitFor({ state: 'detached' })
+  await noDetail(page)
+  await page.mouse.click(at.x, at.y)
+  await chooser.waitFor()
+  await page.keyboard.press('ArrowDown')
+  const name = await options.nth(1).locator('.chooser__name').innerText()
+  await page.keyboard.press('Enter')
+  await page.locator('.detail h2', { hasText: name }).waitFor()
+}))
+
+const skipAndEscape = () => scenario('R7 첫 Tab 은 건너뛰기, 상세에서 Esc 는 목록', () => withApp(DESKTOP, async (page) => {
+  await ready(page)
+  await page.keyboard.press('Tab')
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), '지도 단추로 건너뛰기')
+  await page.keyboard.press('Enter')
+  assert.ok(await page.evaluate(() => !!document.activeElement.closest('.app__controls')), '지도 단추로 가지 않았다')
+  await pick(page, 'c-27001')
+  await page.keyboard.press('Escape')
+  await page.locator('.cards').waitFor()
+  await noDetail(page)
+}))
+
+const tileFailure = () => {
+  let broken = true
+  return scenario('R7 바탕 타일 실패 안내와 「다시 시도」', () => withApp(DESKTOP, async (page) => {
+    const alert = page.getByRole('alert').filter({ hasText: '지도를 읽지 못했습니다' })
+    await alert.waitFor()
+    broken = false
+    const again = page.waitForResponse((r) => r.url().includes('/tiles/city/') && r.ok())
+    await alert.getByRole('button', { name: '다시 시도' }).click()
+    await again
+    await mapIdle(page)
+    await alert.waitFor({ state: 'detached' })
+  }, { before: (context) => context.route('**/tiles/city/**', (route) => (broken ? route.abort() : route.fallback())) }))
+}
+
 /** context 를 동시에 3개까지만 연다. mobileShots 는 안에서 하나를 더 열므로 마지막에 혼자 돌린다. */
-const queue = [mapJob, firstScreen, details, mobile, policies, filtering, keyboard, sourcesDialog, still]
+const queue = [mapJob, firstScreen, details, mobile, policies, filtering, keyboard, sourcesDialog, still,
+  () => followSearch(DESKTOP, '1440'), () => followSearch(MOBILE, '390'), controlGap, addresses, narrowing,
+  () => fits('글자 200% 1440×900', { width: 1440, height: 900 }, true), () => fits('글자 200% 390×844', { width: 390, height: 844 }, true),
+  ...[[960, 640], [320, 568], [844, 390], [720, 450]].map(([width, height]) => () => fits(`${width}×${height}`, { width, height })),
+  tiltAndChooser, skipAndEscape, tileFailure]
 try {
   await Promise.all([0, 1, 2].map(async () => { while (queue.length) await queue.shift()() }))
   await mobileShots()
