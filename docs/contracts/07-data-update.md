@@ -1,6 +1,6 @@
 # 07 자료 갱신 (`npm run data:update`)
 
-소유자 결정: 매주 확인하고, 승인한 뒤 반영한다. 명령은 작업 폴더까지만 바꾼다. 커밋·PR 은 사람(메인 세션)이 한다.
+소유자 결정: 매주 확인하고, 승인한 뒤 반영한다. `data:update` 는 작업 폴더까지만 바꾼다. PR 은 매주 도는 `scripts/weekly-update.mjs` 가 만들고, 병합은 사람이 한다.
 
 ## 소유 파일
 
@@ -40,3 +40,12 @@
 
 - 새 사업·새 단지는 `data/curated/` 에 넣어야 지도에 나온다.
 - 건수가 바뀌면 `qa/baseline.json`, `src/model/expected.ts` 등 기대값과 문서를 함께 고치고 `npm run verify`.
+
+## 매주 돌리기 (`node scripts/weekly-update.mjs`)
+
+- 전용 사본 `UPDATE_DIR`(기본: 작업 폴더 옆 `.seongnam-redevelopment-update`)에서 `origin/main` 을 받아 돈다. 로컬 전용 원천만 `MAIN_DIR` 에서 복사한다. 기록은 `UPDATE_DIR/logs/`.
+- 비교 기준은 마지막으로 승인된 판(`UPDATE_DIR/state/approved.json`, 처음 한 번 `MAIN_DIR` 에서 가져온다). PR 이 합쳐진 것을 확인하면 새 판을 승인 판으로 올리고 `MAIN_DIR` 의 시청 `projects.json` 하나를 바꾼다(옛 판은 `data/local/history/`). 닫힌 PR 의 판은 버린다. `data-update` PR 이 열려 있으면 「승인 대기」로 끝낸다.
+- 0: 기록만. 10·11: `verify:quick` 뒤 `data-update/<날짜>` 브랜치와 PR(11·검사 실패는 draft). 21~26·30: 같은 까닭의 열린 이슈가 없으면 이슈. 그 밖의 실행 오류: 두 번 이어지면 이슈.
+- 자동 병합·`main` push·force push 는 하지 않는다. 공개되는 글에서는 로컬 경로·전화번호·전자우편을 거른다.
+- `--dry-run`: 비교까지만 하고 만들 PR·이슈를 보여 준다. 사본은 만들거나 맞춘다.
+- `--print-plist`: 매주 월요일 10:00 launchd 설정을 출력한다(설치하지 않는다). 시험한 뒤 `~/Library/LaunchAgents/com.gnudassa.seongnam-redevelopment-update.plist` 에 저장하고 `launchctl bootstrap gui/$(id -u) <파일>`.
