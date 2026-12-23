@@ -8,5 +8,5 @@ export default defineConfig({
   plugins: [react()],
   build: { chunkSizeWarningLimit: 1300, target: 'es2022' },
   optimizeDeps: { exclude: ['maplibre-gl'] },
-  test: { environment: 'node', include: ['src/**/*.test.ts'] },
+  test: { environment: 'node', include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'] },
 })

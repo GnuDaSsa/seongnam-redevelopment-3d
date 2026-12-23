@@ -38,7 +38,11 @@
 
 ## 갱신 방법
 
-1. 원천을 `data/source/<원천>/` 에 새로 받고 `SOURCE.md` 의 날짜를 고친다.
-2. `npm run data:normalize` → `npm run data:build` → `npm run map:build` → `npm run font:build` 순서로 돌린다.
-3. 건수가 바뀌면 까닭을 `docs/decisions.md` 에 적은 뒤 `qa/baseline.json` 을 고친다.
+시청 자료(C)와 리모델링 표(RM)는 매주 확인하고 승인한 뒤 반영한다. 자세한 것은 [07 자료 갱신](contracts/07-data-update.md).
+
+1. `npm run data:update -- --dry-run` 으로 바뀐 것을 본다.
+2. `npm run data:update` 로 반영한다(바뀐 것이 없으면 `-- --touch` 로 확인한 날만). 멈추면(종료 코드 21~26) 원문을 확인한다.
+3. 건수가 바뀌면 까닭을 `docs/decisions.md` 에 적은 뒤 `qa/baseline.json` 과 기대값을 고친다.
 4. `npm run verify` 를 통과시킨다.
+
+다른 원천(M·G·A·R·O·L·N2·B·J)은 손으로 받는다. `data/source/<원천>/` 에 새로 받아 `SOURCE.md` 와 `sources.json` 의 날짜를 고치고 `data:normalize` → `data:build` → (바탕 지도를 바꿨으면 `map:build`) → `font:build`.

@@ -1,7 +1,7 @@
 // 원천 → data/normalized/projects.json. 원천 문장은 분류에만 쓰고 저장하지 않는다.
 import { classifyHistory, eventDay, kindOf, readLine, type ClassifyStats } from '../../src/model/classify.ts'
 import type { Maybe, ProjectEvent, SourceId, Units } from '../../src/model/types.ts'
-import { has, loadOverrides, loadSources, parseCsv, readJson, readText, writeJson, type Address, type NormalProject, type Override } from './shared.ts'
+import { has, loadOverrides, loadSources, parseCsv, readJson, readText, writeJson, num, readScale, readAddress, developerOf, type Address, type NormalProject, type Override } from './shared.ts'
 
 const C_FILE = 'data/source/seongnam-city-projects/projects.json'
 const G_FILE = 'data/source/gg-general-redevelopment/seongnam.csv'
@@ -15,6 +15,8 @@ if (missingRaw.length) {
 
 interface CityRow { id: string | number; name: string; location: string; area: string; scale: string[]; period: string; developer: string; history: string[]; url: string }
 interface Extra {
+  /** 이 사업의 원천을 다시 확인한 날. 없으면 파일의 checkedOn */
+  checkedOn?: string
   id: string; officialName: string; source: SourceId; url: string; unitsUnspecified?: number
   events: { kind: ProjectEvent['kind']; date: string | null; reportedOn?: string; result?: 'passed' }[]
 }
@@ -46,47 +48,6 @@ function pick<T>(label: string, ...found: [T | undefined, SourceId][]): Maybe<T>
     ...(rest.length ? { alternates: rest.map(([v, s]) => ({ value: v, source: s, asOf: sourceAsOf(s) })) } : {}),
   }
 }
-
-const num = (text: string | undefined) => {
-  const found = /\d[\d,]*(\.\d+)?/.exec(text ?? '')
-  return found ? Number(found[0].replace(/,/g, '')) : undefined
-}
-
-/** DATA_MODEL 9절: 규모 글 읽기 */
-function readScale(lines: string[]) {
-  const out: { far: number[]; sale?: number; rental?: number; planned?: number; officetel?: number } = { far: [] }
-  for (const line of lines) {
-    // 결합구역은 빗금으로 두 값을 적는다. 둘 다 싣는다.
-    if (/^\s*용적[률율]/.test(line)) out.far.push(...[...line.matchAll(/([\d.]+)\s*%/g)].map((m) => Number(m[1])))
-    const sale = /^\s*분양(?:\(세대\))?\s*([\d,]+)/.exec(line)
-    if (sale) out.sale = num(sale[1])
-    const rental = /^\s*임대(?:\(세대\))?\s*([\d,]+)/.exec(line)
-    if (rental) out.rental = num(rental[1])
-    const planned = /총\s*([\d,]+)\s*세대/.exec(line) ?? /(?:계획세대수?|공급규모)\s*:?\s*([\d,]+)/.exec(line)
-    if (planned) out.planned = num(planned[1])
-    const officetel = /주거용\s*오피스텔\s*([\d,]+)\s*실/.exec(line)
-    if (officetel) out.officetel = num(officetel[1])
-  }
-  return out
-}
-
-/** 원천의 위치 글을 지번·도로명·기준 시설로 나눈다. */
-function readAddress(text: string): Address {
-  const out: Address = {}
-  const lots = [...text.matchAll(/(?<![가-힣])([가-힣]{1,4}동)\s*(\d+(?:-\d+)?)(?![\d-]|동)/g)]
-  if (lots.length) out.lot = lots.map((m) => `${m[1]} ${m[2]}`).join(', ')
-  const roads = [...text.matchAll(/(?<![가-힣])([가-힣]+(?:로|길)(?:\s*\d+번?길)?)\s*(\d+(?:-\d+)?)(?![\d번길-])/g)]
-  if (roads.length) out.road = roads.map((m) => `${m[1].replace(/\s+/g, '')} ${m[2]}`).join(', ')
-  const mark = /(성남여중|단대오거리)\s*([동서남북])측/.exec(text)
-  if (mark) {
-    out.landmark = mark[1] === '성남여중' ? '성남여자중학교' : mark[1]
-    out.direction = mark[2] as Address['direction']
-  }
-  return out
-}
-
-const developerOf = (text: string): 'association' | 'LH' | 'trust' | 'city' | 'other' | undefined =>
-  !text ? undefined : /LH|주택공사/.test(text) ? 'LH' : /신탁/.test(text) ? 'trust' : /조합|추진위/.test(text) ? 'association' : /市|시장|성남시/.test(text) ? 'city' : 'other'
 
 const emptyUnits = (): Units => ({ existing: none(), planned: none(), sale: none(), rental: none(), unspecified: none(), officetel: none() })
 
@@ -214,7 +175,7 @@ function extraProject(o: Override, p: Extra): NormalProject {
     sourceStages: [],
     events,
     links: [{ source: p.source, url: p.url }],
-    checkedOn: extraFile.checkedOn,
+    checkedOn: p.checkedOn ?? extraFile.checkedOn,
   }
 }
 

@@ -41,6 +41,7 @@
     "font:build": "tsx scripts/build-font.ts",
     "data:normalize": "tsx scripts/data/normalize.ts",
     "data:build": "tsx scripts/data/build.ts",
+    "data:update": "tsx scripts/data/update.ts",
     "qa": "node qa/e2e.mjs",
     "verify": "node qa/verify.mjs",
     "verify:quick": "node qa/verify.mjs --quick"
