@@ -1,0 +1,248 @@
+{
+  "checkedOn": "2026-12-23",
+  "projects": [
+    {
+      "id": "r-hansol5",
+      "officialName": "정자동 한솔마을5단지",
+      "name": "한솔마을5단지",
+      "type": "remodeling",
+      "gu": "분당구",
+      "dong": "정자동",
+      "source": "RM",
+      "url": "https://www.seongnam.go.kr/ct-cn050103",
+      "events": [
+        {
+          "kind": "association-established",
+          "date": "2010-09"
+        },
+        {
+          "kind": "project-plan-approved",
+          "date": "2021-02"
+        }
+      ]
+    },
+    {
+      "id": "r-mujigae4",
+      "officialName": "구미동 무지개마을4단지",
+      "name": "무지개마을4단지",
+      "type": "remodeling",
+      "gu": "분당구",
+      "dong": "구미동",
+      "source": "RM",
+      "url": "https://www.seongnam.go.kr/ct-cn050103",
+      "events": [
+        {
+          "kind": "association-established",
+          "date": "2015-09"
+        },
+        {
+          "kind": "project-plan-approved",
+          "date": "2021-04"
+        },
+        {
+          "kind": "construction-started",
+          "date": "2023-11"
+        }
+      ]
+    },
+    {
+      "id": "r-neuti3",
+      "officialName": "정자동 느티마을3단지",
+      "name": "느티마을3단지",
+      "type": "remodeling",
+      "gu": "분당구",
+      "dong": "정자동",
+      "source": "RM",
+      "url": "https://www.seongnam.go.kr/ct-cn050103",
+      "events": [
+        {
+          "kind": "association-established",
+          "date": "2014-12"
+        },
+        {
+          "kind": "project-plan-approved",
+          "date": "2022-04"
+        },
+        {
+          "kind": "construction-started",
+          "date": "2023-12"
+        }
+      ]
+    },
+    {
+      "id": "r-neuti4",
+      "officialName": "정자동 느티마을4단지",
+      "name": "느티마을4단지",
+      "type": "remodeling",
+      "gu": "분당구",
+      "dong": "정자동",
+      "source": "RM",
+      "url": "https://www.seongnam.go.kr/ct-cn050103",
+      "events": [
+        {
+          "kind": "association-established",
+          "date": "2014-12"
+        },
+        {
+          "kind": "project-plan-approved",
+          "date": "2022-04"
+        },
+        {
+          "kind": "construction-started",
+          "date": "2024-01"
+        }
+      ]
+    },
+    {
+      "id": "r-maehwa1",
+      "officialName": "야탑동 매화마을1단지",
+      "name": "매화마을1단지",
+      "type": "remodeling",
+      "gu": "분당구",
+      "dong": "야탑동",
+      "source": "RM",
+      "url": "https://www.seongnam.go.kr/ct-cn050103",
+      "events": [
+        {
+          "kind": "association-established",
+          "date": "2011-01"
+        },
+        {
+          "kind": "project-plan-approved",
+          "date": "2022-05"
+        }
+      ]
+    },
+    {
+      "id": "r-maehwa2",
+      "officialName": "야탑동 매화마을2단지",
+      "name": "매화마을2단지",
+      "type": "remodeling",
+      "gu": "분당구",
+      "dong": "야탑동",
+      "source": "RM",
+      "url": "https://www.seongnam.go.kr/ct-cn050103",
+      "events": [
+        {
+          "kind": "association-established",
+          "date": "2021-05"
+        },
+        {
+          "kind": "project-plan-approved",
+          "date": "2025-10"
+        }
+      ]
+    },
+    {
+      "id": "r-hansol6",
+      "officialName": "정자동 한솔마을6단지",
+      "name": "한솔마을6단지",
+      "type": "remodeling",
+      "gu": "분당구",
+      "dong": "정자동",
+      "source": "RM",
+      "url": "https://www.seongnam.go.kr/ct-cn050103",
+      "events": [
+        {
+          "kind": "association-established",
+          "date": "2026-01"
+        }
+      ]
+    },
+    {
+      "id": "n-bd17",
+      "officialName": "17구역(이매촌1)",
+      "name": "17구역 이매촌1",
+      "type": "special-zone",
+      "gu": "분당구",
+      "dong": "이매동",
+      "source": "N2",
+      "url": "https://snvision.seongnam.go.kr/23849",
+      "unitsUnspecified": 1734,
+      "events": [
+        {
+          "kind": "committee-review",
+          "date": null,
+          "reportedOn": "2026-12-15",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "id": "n-bd22",
+      "officialName": "22구역(시범단지1)",
+      "name": "22구역 시범단지1",
+      "type": "special-zone",
+      "gu": "분당구",
+      "dong": "서현동",
+      "source": "N2",
+      "url": "https://snvision.seongnam.go.kr/23849",
+      "unitsUnspecified": 4200,
+      "events": [
+        {
+          "kind": "committee-review",
+          "date": null,
+          "reportedOn": "2026-12-15",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "id": "n-bd33",
+      "officialName": "33구역(파크타운)",
+      "name": "33구역 파크타운",
+      "type": "special-zone",
+      "gu": "분당구",
+      "dong": "수내동",
+      "source": "N2",
+      "url": "https://snvision.seongnam.go.kr/23849",
+      "unitsUnspecified": 3025,
+      "events": [
+        {
+          "kind": "committee-review",
+          "date": null,
+          "reportedOn": "2026-12-15",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "id": "n-bd34",
+      "officialName": "34구역(푸른마을)",
+      "name": "34구역 푸른마을",
+      "type": "special-zone",
+      "gu": "분당구",
+      "dong": "수내동",
+      "source": "N2",
+      "url": "https://snvision.seongnam.go.kr/23849",
+      "unitsUnspecified": 2598,
+      "events": [
+        {
+          "kind": "committee-review",
+          "date": null,
+          "reportedOn": "2026-12-15",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "id": "n-bd38",
+      "officialName": "38구역(한솔마을2)",
+      "name": "38구역 한솔마을2",
+      "type": "special-zone",
+      "gu": "분당구",
+      "dong": "정자동",
+      "source": "N2",
+      "url": "https://snvision.seongnam.go.kr/23849",
+      "unitsUnspecified": 1872,
+      "events": [
+        {
+          "kind": "committee-review",
+          "date": null,
+          "reportedOn": "2026-12-15",
+          "result": "passed"
+        }
+      ]
+    }
+  ]
+}
