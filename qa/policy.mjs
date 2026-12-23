@@ -4,10 +4,13 @@
  * 출력에는 걸린 위치와 종류만 적고 원문·이름·번호는 찍지 않는다(공개 로그).
  */
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync, gzipSync } from 'node:zlib'
+import { copyCheck } from './lib/copy-check.mjs'
+import { fontProblems } from './lib/font-size.mjs'
 
 const root = realpathSync(fileURLToPath(new URL('..', import.meta.url)))
 const at = (p) => join(root, p)
@@ -29,11 +32,6 @@ const check = (ok, message) => { checks++; if (!ok) failures.add(`[${current}] $
 const each = (value, visit, path = '') => {
   if (Array.isArray(value)) return value.forEach((v, i) => each(v, visit, `${path}[${v?.id ?? i}]`))
   if (value && typeof value === 'object') { visit(value, path); for (const [k, v] of Object.entries(value)) each(v, visit, `${path}.${k}`) }
-}
-const strings = (value, out = []) => {
-  if (typeof value === 'string') out.push(value)
-  else if (value && typeof value === 'object') Object.values(value).forEach((v) => strings(v, out))
-  return out
 }
 
 const projectFile = json('public/data/projects.json')
@@ -84,7 +82,7 @@ for (const [f, data] of parsed) each(data, (o, path) => {
 
 rule('1.6·3.x 금지 낱말과 추정 칸')
 const BANNED = ['투자 유망', '유망', '호재', '저평가', '시세', '수익률', '수익', '프리미엄', '분담금', '사업성', '매수', '매도', '추천', '재건축 가능', '재개발 가능', '예상 준공', '지연']
-const FIXED = '공개 자료를 모아 보여 주는 참고용 지도입니다. 투자 판단 자료가 아닙니다.'
+const FIXED = '공개 자료를 모은 참고용 지도이며 투자 판단 자료가 아닙니다.'
 const wordFiles = [...files('src').filter((f) => /\.(tsx?|css|html|json)$/.test(f)), ...dataFiles, 'index.html']
 for (const f of wordFiles) {
   const lines = read(f).replaceAll(FIXED, '').replaceAll('투자 판단', '').split('\n')
@@ -129,6 +127,21 @@ for (const f of ['src/components/Panel.tsx', 'src/components/SourcesDialog.tsx']
 const tables = policyFile.policies.filter((p) => p.table)
 check(tables.length > 0 && tables.every((p) => p.table.warning.includes('정해지는 것은 아닙니다')), '조례 기간 표의 주의 문장이 없다')
 check(screen.includes('{table.warning}'), '기간 표의 주의 문장을 화면에 그리지 않는다')
+check(read('src/components/Panel.tsx').includes('점선 윤곽은 법정 경계가 아닙니다'), 'src/components/Panel.tsx: 「점선 윤곽은 법정 경계가 아닙니다」 문장이 없다')
+
+// docs/contracts/08-review-r1.md: 자료·모형 고침이 되돌아가지 않는지
+rule('1.9 검토 반영 자료(계약 08)')
+for (const p of projects) check(['association', 'public', 'undecided'].includes(p.stage.track), `${p.id}: 모르는 시행 방식 값`)
+for (const [id, date] of [['c-27031', '2024-04-29'], ['c-27002', '2026-03-11'], ['c-27033', '2021-01-11'], ['c-27029', '2021-01-11']]) {
+  check(projects.find((p) => p.id === id)?.stage.steps.find((s) => s.id === 'developer')?.date?.value === date, `${id}: 사업시행자 지정 칸 날짜가 ${date} 가 아니다`)
+}
+const plan2030 = policyFile.links.filter((l) => l.policyId === 'plan-2030')
+check(plan2030.length === 17, `plan-2030 연결 ${plan2030.length}건(17건이어야 한다)`)
+for (const id of ['g-seonkyung2', 'g-cheonggu', 'g-ilseong', 'g-hwangsong', 'g-doosan', 'g-hanshin', 'g-nongol']) {
+  check(plan2030.find((l) => l.projectId === id)?.source === 'G', `${id}: plan-2030 연결(원천 G)이 없다`)
+}
+const far = projects.find((p) => p.id === 'c-13072')?.farLimit
+check(far && ![far, ...(far.alternates ?? [])].some((v) => v.value === 30.96), 'c-13072: 용적률 칸에 건폐율 값이 있다')
 
 // ── 2. 경계와 위치 ──
 rule('2.2·2.4·2.5 등급별 도형')
@@ -227,37 +240,42 @@ const top = tryGit(['rev-parse', '--show-toplevel'])?.trim()
 const isRepo = !!top && realpathSync(top) === root
 const hasCommits = isRepo && tryGit(['rev-parse', '--verify', '-q', 'HEAD']) !== null
 
-// 5.2 원문 대조 준비: 원천이 로컬에 있을 때만
+// 5.2 원문 대조 준비: 원천이 로컬에 있을 때만. 판정은 lib/copy-check.mjs, 이름은 자료에서 읽는다.
 const CITY = 'data/source/seongnam-city-projects/projects.json'
-const squash = (t) => t.replace(/\s+/g, '')
-const history = []
-if (existsSync(at(CITY))) {
-  for (const row of json(CITY)) for (const line of row.history ?? []) {
-    const bare = line.replace(/\d{2,4}\s*[.년]\s*(?:\d{1,2}\s*[.월]?\s*)?(?:\d{1,2}\s*[.일]?)?/g, '').replace(/^[\s\-–~·•*○◦ㅇ□▶:()]+|[\s\-–~·:]+$/g, '').trim()
-    if (bare.length > 12) history.push({ id: row.id, length: bare.length, text: squash(bare) })
-  }
-}
+const texts = json('public/data/texts.json')
+const names = [
+  ...policyFile.policies.map((p) => p.name),
+  ...sources.flatMap((s) => [s.title, s.provider]),
+  ...projects.flatMap((p) => [p.name, p.officialName, p.location.gu, p.location.dong, p.location.adminDong, ...Object.values(p.location.address)]),
+  ...[...Object.values(texts.types), ...Object.values(texts.steps)].map((t) => t.name),
+].filter(Boolean)
+const copy = existsSync(at(CITY)) ? copyCheck(json(CITY).flatMap((row) => (row.history ?? []).map((text) => ({ id: row.id, text }))), names) : null
+/** 걸린 곳과 길이만 적는다. 원문은 찍지 않는다. */
 const copied = (text, where) => {
-  const flat = squash(text)
-  for (const h of history) check(!flat.includes(h.text), `${where}: 원천 이력 문장(시청 사업 ${h.id}, ${h.length}자)`)
+  for (const h of copy?.find(text) ?? []) check(false, `${where}: 원천 이력 글(시청 사업 ${h.id}, 겹침 ${h.length}자 / 줄 ${h.lineLength}자)`)
+}
+/** 자료는 문자열 하나씩 견준다. 이어 붙이면 칸과 칸 사이가 문장이 된다. */
+const copiedData = (value, where, path = '') => {
+  if (typeof value === 'string') copied(value, `${where}${path}`)
+  else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) copiedData(v, where, `${path}.${v?.id ?? k}`)
 }
 /** 5.2 가 정한 자료 폴더. 그 밖(문서·코드)에 옮겨 적은 것은 파일 이름만 경고로 알린다. */
 const DATA_DIRS = /^(public\/data|data\/curated|data\/normalized)\//
 const quoted = new Set()
 rule('5.2 원천 이력 문장')
-if (history.length) for (const [f, data] of parsed) copied(strings(data).join('\n'), f)
-else skipped.push('5.2 원천 이력 문장 대조: 시청 원본이 이 환경에 없음')
+if (copy) for (const [f, data] of parsed) copiedData(data, f)
+else skipped.push('5.2 원천 이력 문장 대조: 원본 없음, 건너뜀')
 
 rule('5.3 허용한 칸만')
 const words = (s) => s.split(/\s+/)
 const MAYBE = 'state value source asOf alternates reason'
 const TYPES = 'redevelopment reconstruction street-housing small-scale management-area residential-environment special-zone urban-complex remodeling'
-const STEPS = 'plan diagnosis zone committee association developer review project-plan management-plan relocation construction completion transfer'
+const STEPS = 'plan diagnosis zone committee association developer council review project-plan management-plan relocation construction completion transfer'
 const UNITS = 'units existing planned sale rental unspecified officetel'
 const EVENT = 'events kind date precision endDate ongoing reportedOn change planned result planRef party noticeNo source grade'
 const POLICY = `policies id kind name summary effective ${MAYBE} facts label article table caption warning columns rows url checkedOn appliesTo`
 const SOURCE = 'id title provider url retrieved asOf license grade inRepo rows'
-const TEXTS = `types name intro steps plain ${TYPES} ${STEPS}`
+const TEXTS = `types name intro steps stepsByType plain ${TYPES} ${STEPS}`
 const KEYS = {
   'public/data/projects.json': `generated asOf counts total byType ${TYPES} byGrade outline point dong none byPhase plan zone body approval works done unknown
     projects id name officialName type subtype location grade method gu adminDong address lot road landmark direction anchor shapeIds buildingIds areaCheck osmM2 sourceM2 ratio lotError p50 p90 samples note sources
@@ -310,16 +328,21 @@ else {
     privateIn(text, where)
     check(!text.includes(G_HEADER), `${where}: 경기도 원천 CSV 의 머리줄`)
     check(!(/"history"\s*:\s*\[/.test(text) && /"attachments"\s*:\s*\[/.test(text)), `${where}: 시청 원본 모양의 JSON`)
-    if (!history.length) return
+    if (!copy) return
     if (!DATA_DIRS.test(path)) {
-      const flat = squash(text)
-      if (history.some((h) => flat.includes(h.text))) quoted.add(path)
+      if (copy.find(text).length) quoted.add(path)
       return
     }
-    if (/\.(geo)?json$/.test(path)) { try { copied(strings(JSON.parse(text)).join('\n'), where); return } catch { /* 깨진 JSON 은 글로 본다 */ } }
+    if (/\.(geo)?json$/.test(path)) { try { copiedData(JSON.parse(text), where); return } catch { /* 깨진 JSON 은 글로 본다 */ } }
     copied(text, where)
   }
-  for (const f of tracked) if (existsSync(at(f))) inspect(readFileSync(at(f)), f, f)
+  // 이력에서는 여기서 본 것과 내용이 같은 것만 건너뛴다(고치고 아직 커밋하지 않은 파일의 커밋본은 다시 본다).
+  const seen = new Set()
+  for (const f of tracked) if (existsSync(at(f))) {
+    const buffer = readFileSync(at(f))
+    seen.add(createHash('sha1').update(`blob ${buffer.length}\0`).update(buffer).digest('hex'))
+    inspect(buffer, f, f)
+  }
 
   if (hasCommits) {
     if (git(['rev-parse', '--is-shallow-repository']).trim() === 'true') skipped.push('5.1 전체 이력: 얕은 복제라 받은 커밋만 검사함')
@@ -327,7 +350,6 @@ else {
 
     // 이력의 모든 내용(지금 파일과 같은 것은 위에서 봤다)
     const objects = git(['-c', 'core.quotePath=false', 'rev-list', '--all', '--objects']).split('\n').filter(Boolean).map((l) => [l.slice(0, 40), l.slice(41)])
-    const seen = new Set(git(['ls-files', '-s']).split('\n').filter(Boolean).map((l) => l.split(/\s+/)[1]))
     const names = new Map(objects.filter(([id, path]) => path && !seen.has(id)))
     const batch = git(['cat-file', '--batch'], { input: Buffer.from([...names.keys()].join('\n')), encoding: null })
     for (let offset = 0; offset < batch.length;) {
@@ -348,7 +370,7 @@ else {
       const [id, author, committer, , message] = entry.trim().split('\0')
       for (const email of new Set([author, committer])) check(/^noreply@|@users\.noreply\.github\.com$/.test(email), `커밋 ${id}: 작성자 이메일이 noreply 주소가 아니다(기기 이름·개인 주소가 공개된다)`)
       privateIn(message ?? '', `커밋 ${id} 글`)
-      if (history.length) copied(message ?? '', `커밋 ${id} 글`)
+      copied(message ?? '', `커밋 ${id} 글`)
     }
   } else skipped.push('5.1 전체 이력: 커밋이 없음')
 }
@@ -364,13 +386,8 @@ for (const f of ['qa/reviews/r1.json', 'qa/verify.json', '.env', CITY, 'data/sou
 rule('4.3·6.1 분석 도구와 작은 글자')
 check(!/sendBeacon|google-analytics|googletagmanager/.test(screen), '사용 기록을 보내는 코드가 있다')
 for (const f of files('src').filter((f) => /\.(css|tsx?)$/.test(f) && !f.includes('.test.'))) {
-  read(f).split('\n').forEach((line, i) => {
-    for (const m of line.matchAll(/(?:font-size:\s*|fontSize:\s*|'text-size':\s*|font:\s*(?:[\w-]+\s+)*?|--text[\w-]*:\s*(?:\d+\s+)?)(\d+(?:\.\d+)?)(?:px)?(?=[\s/;,}'"]|$)/g)) {
-      const size = Number(m[1])
-      // 100~900 은 글꼴 굵기다.
-      if (size < 100) check(size >= 13, `${f}:${i + 1}: 글자 크기 ${size}px`)
-    }
-  })
+  checks++
+  for (const { line, reason } of fontProblems(read(f))) check(false, `${f}:${line}: ${reason}`)
 }
 
 rule('6.9 첫 화면 JS')

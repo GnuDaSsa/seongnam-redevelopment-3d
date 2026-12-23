@@ -5,7 +5,7 @@
  * 포트는 QA_PORT 로 바꾼다. 결과는 qa/verify.json (저장소에는 올리지 않는다).
  */
 import { spawn } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
+import { readdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -41,12 +41,16 @@ async function browser() {
   }
 }
 
+// qa/lib 의 시험은 vitest 가 보지 않는다. 폴더를 넘기는 법은 Node 판마다 달라 파일을 하나씩 넘긴다.
+const libTests = readdirSync(new URL('./lib/', import.meta.url)).filter((f) => f.endsWith('.test.mjs')).map((f) => `qa/lib/${f}`)
+
 // 같은 묶음은 서로 기대지 않으므로 동시에 돌린다. 묶음 하나가 실패하면 다음 묶음으로 가지 않는다.
 const groups = [
   [
     ['타입 검사', () => run(bin('tsc'), ['-b'])],
     ['린트', () => run(bin('oxlint'), ['src', 'scripts', 'vite.config.ts', '--deny-warnings'])],
     ['단위 테스트', () => run(bin('vitest'), ['run'])],
+    ['검사 함수 테스트', () => run(process.execPath, ['--test', ...libTests])],
   ],
   [['빌드', () => run(bin('vite'), ['build'])]],
   [['정책 검사', () => run(process.execPath, ['qa/policy.mjs'])], ...(quick ? [] : [['브라우저 검증', browser]])],
