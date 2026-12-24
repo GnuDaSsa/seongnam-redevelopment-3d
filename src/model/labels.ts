@@ -39,7 +39,7 @@ const STEP_LABEL: Record<StepId, string> = {
 }
 
 const STEP_BY_TYPE: Partial<Record<ProjectType, Partial<Record<StepId, string>>>> = {
-  'special-zone': { plan: '기본계획·선도지구', zone: '특별정비구역 지정' },
+  'special-zone': { plan: '기본계획·구역 준비', zone: '특별정비구역 지정' },
   'management-area': { plan: '후보지 선정', zone: '관리계획 승인' },
   'urban-complex': { plan: '후보지', zone: '복합지구 지정', 'project-plan': '복합사업계획 승인' },
   remodeling: { 'project-plan': '사업계획승인', completion: '사용검사' },

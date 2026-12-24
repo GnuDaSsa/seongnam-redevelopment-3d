@@ -117,3 +117,11 @@ describe('방식과 새 칸', () => {
     expect(result.changed[0].facts.join()).toContain('council')
   })
 })
+
+describe('구역 해제', () => {
+  it('칸이 그대로여도 해제를 알린다', () => {
+    const result = compare(input(replaced(row(1, [...BASE, '- 2025. 5. 6. : 정비구역 해제 고시']))))
+    expect(exitCode(result)).toBe(EXIT.changed)
+    expect(result.changed[0].facts).toContain('상태: 진행 → 해제')
+  })
+})

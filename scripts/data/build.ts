@@ -1,7 +1,7 @@
 // data/normalized + data/curated → public/data. 공개 저장소의 파일만으로 돌아간다.
 import { hasBaseBuildings, inRing, loadBaseBuildings, loadBoundaries, readGz, type Pt } from '../lib/geo.ts'
 import { eventDay } from '../../src/model/classify.ts'
-import { assertTrackKnown, PHASES, stageOf } from '../../src/model/stage.ts'
+import { assertTrackKnown, PHASES, stageConflict, stageOf } from '../../src/model/stage.ts'
 import type { Conflict, LocationGrade, Maybe, Phase, Policy, PolicyLink, Project, ProjectFile, ProjectType } from '../../src/model/types.ts'
 import { center, createLocator, loadLinks } from './locate.ts'
 import { has, loadOverrides, loadSources, parseCsv, readJson, readText, writeJson, writeText, type NormalFile, type NormalProject, type Override } from './shared.ts'
@@ -49,7 +49,7 @@ function conflictsOf(o: Override, p: NormalProject, phase: Phase | null): Confli
     const stages = ahead.filter((s) => !done.includes(s))
     if (stages.length) {
       const latest = p.events.map(eventDay).sort().at(-1) ?? cityAsOf
-      out.push({ field: 'stage', values: [{ source: 'C', asOf: latest, text: phase }, ...stages], shown: 'C' })
+      out.push(stageConflict(phase, latest, stages))
     }
   }
   if (locationConflicts.has(o.id) && p.gLot) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assertTrackKnown, stageOf } from './stage.ts'
+import { assertTrackKnown, stageConflict, stageOf } from './stage.ts'
 import type { EventKind, ProjectEvent } from './types.ts'
 
 const ev = (kind: EventKind, value: string, more: Partial<ProjectEvent> = {}): ProjectEvent => ({ kind, date: { value, precision: 'day' }, source: 'C', grade: 'page', ...more })
@@ -119,5 +119,32 @@ describe('해제·취소 뒤의 단계', () => {
     const s = stageOf('reconstruction', [ev('zone-designated', '2020-01-01'), ev('developer-designated', '2021-01-01')], AS_OF)
     expect([s.track, s.step]).toEqual(['public', 'developer'])
     expect(s.steps.map((x) => x.id)).toEqual(['plan', 'diagnosis', 'zone', 'developer', 'project-plan', 'management-plan', 'relocation', 'construction', 'completion', 'transfer'])
+  })
+})
+
+describe('예정 사건, 해제 뒤, 충돌의 글', () => {
+  it('예정이거나 기준일 뒤의 사건은 방식을 정하지 않는다', () => {
+    for (const more of [ev('developer-designated', '2026-01-01', { planned: true }), ev('developer-designated', '2027-01-01'), ev('association-established', '2027-01-01')]) {
+      const s = stageOf('special-zone', [more], AS_OF)
+      expect([s.track, s.step]).toEqual(['undecided', null])
+    }
+  })
+  it('해제는 변경 고시나 시행자 지정으로 풀리지 않는다', () => {
+    const cancelled = [ev('zone-designated', '2020-01-01'), ev('zone-cancelled', '2022-01-01')]
+    for (const more of [ev('zone-designated', '2023-01-01', { change: 'major' }), ev('zone-designated', '2023-01-01', { change: 'correction' }), ev('developer-designated', '2023-01-01'), ev('zone-designated', '2023-01-01', { planned: true })])
+      expect(stageOf('redevelopment', [...cancelled, more], AS_OF).status).toBe('halted')
+    expect(stageOf('management-area', [ev('area-plan-approved', '2020-01-01'), ev('zone-cancelled', '2021-01-01'), ev('area-plan-approved', '2022-01-01')], AS_OF).status).toBe('active')
+  })
+  it('가로주택·소규모의 지정 시행에는 시행자 칸', () => {
+    for (const type of ['street-housing', 'small-scale'] as const) {
+      const s = stageOf(type, [ev('developer-designated', '2020-01-01')], AS_OF)
+      expect([s.track, s.step]).toEqual(['public', 'developer'])
+      expect(s.steps.map((x) => x.id)).not.toContain('association')
+    }
+  })
+  it('단계 충돌에는 우리말 단계 이름을 적는다', () => {
+    const c = stageConflict('body', '2026-01-01', [{ source: 'M', asOf: '2026-05-18', text: '사업시행인가' }])
+    expect(c.values[0].text).toBe('추진 주체 구성')
+    expect(c.values.map((v) => v.text).join()).not.toMatch(/[a-z]/)
   })
 })

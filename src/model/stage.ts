@@ -1,6 +1,7 @@
 // 현재 단계 판정. docs/DATA_MODEL.md 4절·6절.
 import { eventDay } from './classify.ts'
-import type { DiagnosisResult, EventKind, Phase, ProjectEvent, ProjectType, StageState, StepId, Track } from './types.ts'
+import { PHASE_LABEL } from './labels.ts'
+import type { Conflict, DiagnosisResult, EventKind, Phase, Project, ProjectEvent, ProjectType, StageState, StepId, Track } from './types.ts'
 
 export const PHASE_OF_STEP: Record<StepId, Phase> = {
   plan: 'plan', diagnosis: 'plan',
@@ -23,7 +24,8 @@ function withoutRevoked(events: readonly ProjectEvent[]): readonly ProjectEvent[
 
 /** 방식 고르기(DATA_MODEL 4절). publicDeveloper: 원천의 시행자 글이 LH·주택공사·市 */
 export function trackOf(type: ProjectType, all: readonly ProjectEvent[], publicDeveloper: boolean): Track {
-  const events = withoutRevoked(all)
+  // 예정은 아직 일어난 일이 아니다. 기준일 뒤의 사건은 부르는 쪽에서 거른다.
+  const events = withoutRevoked(all.filter((e) => !e.planned))
   if (ALWAYS_PUBLIC.has(type) || publicDeveloper || events.some((e) => e.kind === 'developer-designated')) return 'public'
   if (type !== 'redevelopment' && type !== 'special-zone') return 'association'
   return events.some((e) => e.kind === 'promotion-committee-approved' || e.kind === 'association-established') ? 'association' : 'undecided'
@@ -44,7 +46,7 @@ export function stepsFor(type: ProjectType, track: Track): StepId[] {
         : ['plan', 'diagnosis', 'zone', 'committee', 'association', 'project-plan', 'management-plan', ...AFTER_APPROVAL]
     case 'street-housing':
     case 'small-scale':
-      return ['association', 'review', 'project-plan', ...AFTER_APPROVAL]
+      return [track === 'public' ? 'developer' : 'association', 'review', 'project-plan', ...AFTER_APPROVAL]
     case 'management-area':
       return ['plan', 'zone']
     case 'residential-environment':
@@ -100,9 +102,9 @@ const reached = (event: ProjectEvent, asOf: string) => {
 }
 
 export function stageOf(type: ProjectType, events: readonly ProjectEvent[], asOf: string, publicDeveloper = false): StageState {
-  const track = trackOf(type, events, publicDeveloper)
-  const order = stepsFor(type, track)
   const past = events.filter((e) => reached(e, asOf)).sort((a, b) => eventDay(a).localeCompare(eventDay(b)))
+  const track = trackOf(type, past, publicDeveloper)
+  const order = stepsFor(type, track)
 
   const byStep = new Map<StepId, ProjectEvent[]>()
   const changes = new Map<StepId, number>()
@@ -119,7 +121,8 @@ export function stageOf(type: ProjectType, events: readonly ProjectEvent[], asOf
   // 멈춤 뒤에 다시 지정한 일이 없을 때만 halted
   // 시행자 지정 취소는 사업이 멈췄다는 뜻이 아니다. 구역 해제만 멈춤이다.
   const stop = past.map((e) => e.kind === 'zone-cancelled').lastIndexOf(true)
-  const halted = stop >= 0 && !past.slice(stop + 1).some((e) => e.kind === 'zone-designated' || e.kind === 'developer-designated')
+  // 다시 지정해야 풀린다. 변경 고시와 시행자 지정은 해제를 되돌리지 않는다.
+  const halted = stop >= 0 && !past.slice(stop + 1).some((e) => (e.kind === 'zone-designated' || e.kind === 'area-plan-approved') && !e.change)
 
   const diagnosis = [...past].reverse().find((e) => (e.kind === 'preliminary-survey' || e.kind === 'safety-diagnosis') && e.result)?.result as DiagnosisResult | undefined
 
@@ -138,4 +141,24 @@ export function stageOf(type: ProjectType, events: readonly ProjectEvent[], asOf
       return { id, state, ...(date ? { date } : {}), changes: changes.get(id) ?? 0 }
     }),
   }
+}
+
+/** 시청보다 다른 자료의 단계가 앞설 때 화면에 적을 값. 내부 부호 대신 우리말 이름을 쓴다. */
+export function stageConflict(phase: Phase, asOf: string, ahead: Conflict['values']): Conflict {
+  return { field: 'stage', values: [{ source: 'C', asOf, text: PHASE_LABEL[phase] }, ...ahead], shown: 'C' }
+}
+
+/** 칸에 이름이나 날짜로 나오지 않는 일. 한 칸에 일이 여럿이면 칸은 하나만 보여 주므로 나머지는 여기로 온다. */
+export function offLine({ type, events, stage }: Pick<Project, 'type' | 'events' | 'stage'>): ProjectEvent[] {
+  const shown = new Set<ProjectEvent>()
+  for (const step of stage.steps) {
+    const own = events.filter((e) => stepOf(e, type) === step.id && !e.planned)
+    for (const e of own) if (e.change) shown.add(e)
+    const first = own.filter((e) => !e.change)
+    const main = step.state === 'current' ? first.at(-1)
+      : step.state === 'done' ? step.date ? first.find((e) => e.kind === 'basic-plan' && e.date?.value === step.date?.value) ?? first.find((e) => e.date?.value === step.date?.value) : first.at(-1)
+        : undefined
+    if (main) shown.add(main)
+  }
+  return events.filter((e) => !shown.has(e))
 }

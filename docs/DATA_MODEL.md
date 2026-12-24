@@ -330,7 +330,8 @@ export interface SourceInfo {
 | 재개발 · 공공 시행 | plan → zone → developer → project-plan → management-plan → relocation → construction → completion → transfer |
 | 재건축 · 조합 | plan → diagnosis → zone → committee → association → project-plan → management-plan → relocation → construction → completion → transfer |
 | 재건축 · 지정 시행(공공·신탁) | plan → diagnosis → zone → developer → project-plan → management-plan → relocation → construction → completion → transfer |
-| 가로주택정비 · 소규모주택정비 | association → review → project-plan → relocation → construction → completion → transfer |
+| 가로주택정비 · 소규모주택정비 · 조합 | association → review → project-plan → relocation → construction → completion → transfer |
+| 가로주택정비 · 소규모주택정비 · 지정 시행(공공·신탁) | developer → review → project-plan → relocation → construction → completion → transfer |
 | 소규모주택정비 관리지역 | plan → zone |
 | 주거환경개선·관리 | plan → zone → project-plan → construction → completion |
 | 노후계획도시 특별정비 · 지정 시행 | plan → zone → developer → project-plan → management-plan → relocation → construction → completion → transfer |
@@ -343,7 +344,7 @@ export interface SourceInfo {
 
 | 칸 | 기본 이름 | 유형에 따라 바꾸는 이름 |
 |---|---|---|
-| `plan` | 기본계획 반영 | 특별정비: 「기본계획·선도지구」, 관리지역: 「후보지 선정」, 도심복합: 「후보지」 |
+| `plan` | 기본계획 반영 | 특별정비: 「기본계획·구역 준비」, 관리지역: 「후보지 선정」, 도심복합: 「후보지」 |
 | `diagnosis` | 재건축진단(옛 안전진단) | |
 | `zone` | 정비구역 지정 | 특별정비: 「특별정비구역 지정」, 관리지역: 「관리계획 승인」, 도심복합: 「복합지구 지정」 |
 | `committee` | 추진위원회 승인 | |
@@ -358,7 +359,7 @@ export interface SourceInfo {
 | `completion` | 준공인가 | 리모델링: 「사용검사」 |
 | `transfer` | 이전고시 | |
 
-- 방식 고르기(2026-12-24 개정, 이슈 #5·#6). 위에서부터 먼저 맞는 것.
+- 방식 고르기(2026-12-24 개정, 이슈 #5·#6). 방식은 기준일까지 일어난 사건만으로 정한다(예정·미래 사건 제외). 위에서부터 먼저 맞는 것.
   1. 도심복합·주거환경·관리지역은 늘 `public`.
   2. 사업시행자 지정 사건이 있거나, C 의 시행자 글·G 의 사업시행자가 LH·주택공사·市 이면 `public`.
   3. 재개발·특별정비에 추진위원회 승인이나 조합설립인가 사건이 있으면 `association`.
@@ -530,7 +531,7 @@ export interface SourceInfo {
 4. **재건축 진단**: 결과가 `maintain` 이거나 현지조사가 `survey-not-needed` 이면 `diagnosis` 칸에 닿지 않는다. 가장 최근 결과를 `stage.diagnosis` 에 두고 화면에 그대로 보여 준다(삼익금광: 2022-06 현지조사 「안전진단 불필요」). 이것만으로 사업이 멈췄다고 적지 않는다.
 5. **상태 `status`**
    - `completed`: 현재 칸이 `completion` 또는 `transfer`.
-   - `halted`: zone-cancelled 가 있고 그 뒤에 다시 지정한 사건이 없다. designation-cancelled 는 멈춤이 아니다(4절). 51건에는 없다(성호시장의 「시행자 지정 취소」는 미루는 12건 쪽이다).
+   - `halted`: zone-cancelled 가 있고 그 뒤에 변경이 아닌 새 zone-designated(관리지역은 area-plan-approved)가 없다. 시행자 지정과 변경 고시로는 풀리지 않는다. designation-cancelled 는 멈춤이 아니다(4절). 51건에는 없다(성호시장의 「시행자 지정 취소」는 미루는 12건 쪽이다).
    - `unknown`: 사건이 하나도 없다(v1 자료에는 없다). 지도·목록에 「단계 자료 없음」.
    - 그 밖은 `active`.
 6. **예정일**: 원천에 「예정」이라고 적혔거나 날짜가 기준일보다 뒤면 `planned`. 단계를 올리지 않는다. 예정일이 지났는데 실적 사건이 없으면 「예정일 지남 · 실적 확인 안 됨」이라고만 적는다. 싣는 51건의 이력에는 예정 문구가 없다.

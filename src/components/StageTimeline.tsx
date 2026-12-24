@@ -1,7 +1,7 @@
 import { stepPlain, type Texts } from '../data/load.ts'
 import { DIAGNOSIS_LABEL, eventName, eventWhen, formatDate } from '../format.ts'
 import { stepLabel } from '../model/labels.ts'
-import { stepOf } from '../model/stage.ts'
+import { offLine, stepOf } from '../model/stage.ts'
 import type { Project, ProjectEvent } from '../model/types.ts'
 
 const EventLines = ({ events }: { events: ProjectEvent[] }) => (
@@ -15,8 +15,7 @@ const STATE_NAME = { done: '지남', current: '지금', next: '남음', 'no-reco
 export function StageTimeline({ project, texts }: { project: Project; texts: Texts }) {
   const { type, events, stage } = project
   if (!events.length) return <p className="notice">단계 자료가 없습니다. 성남시 페이지의 추진 현황이 비어 있습니다.</p>
-  const onLine = new Set(stage.steps.map((s) => s.id))
-  const others = events.filter((e) => { const step = stepOf(e, type); return !step || !onLine.has(step) || e.planned })
+  const others = offLine(project)
   const phase = stage.phase ?? 'unknown'
 
   return (

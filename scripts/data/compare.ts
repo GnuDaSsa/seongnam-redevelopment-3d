@@ -142,6 +142,8 @@ export function compare(input: Input): Result {
     if (info) {
       const s0 = stageOf(info.type, [...oldEvents, ...info.added], prevAsOf, info.publicDeveloper)
       const s1 = stageOf(info.type, [...newEvents, ...info.added], nextAsOf, info.publicDeveloper)
+      // 해제는 칸이 그대로여도 알린다.
+      if ((s0.status === 'halted') !== (s1.status === 'halted')) change.facts.push(s1.status === 'halted' ? '상태: 진행 → 해제' : '상태: 해제 → 다시 지정')
       if (s0.step !== s1.step) {
         change.facts.push(`단계: ${stageText(s0)} → ${stageText(s1)}`)
         const rank = (s: StageState) => (s.phase ? PHASES.indexOf(s.phase) : -1)
