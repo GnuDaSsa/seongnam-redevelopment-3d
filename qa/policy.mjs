@@ -5,7 +5,7 @@
  */
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
+import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync, gzipSync } from 'node:zlib'
@@ -126,7 +126,8 @@ for (const words of ['법정 경계 아님', '투자 판단 자료가 아닙니�
 for (const f of ['src/components/Panel.tsx', 'src/components/SourcesDialog.tsx']) check(read(f).includes(FIXED), `${f}: 참고용 고정 문장이 없다`)
 const tables = policyFile.policies.filter((p) => p.table)
 check(tables.length > 0 && tables.every((p) => p.table.warning.includes('정해지는 것은 아닙니다')), '조례 기간 표의 주의 문장이 없다')
-check(screen.includes('{table.warning}'), '기간 표의 주의 문장을 화면에 그리지 않는다')
+// 변수 이름은 따지지 않는다. 실제로 보이는지는 브라우저 시나리오(#27)가 본다.
+check(/\btable\??\.warning\b/.test(screen), '기간 표의 주의 문장을 화면에 그리지 않는다')
 check(read('src/components/Panel.tsx').includes('점선 윤곽은 법정 경계가 아닙니다'), 'src/components/Panel.tsx: 「점선 윤곽은 법정 경계가 아닙니다」 문장이 없다')
 
 // docs/contracts/08-review-r1.md: 자료·모형 고침이 되돌아가지 않는지
@@ -321,7 +322,9 @@ if (!isRepo) skipped.push('5.1·5.5·5.7 추적 파일·이력 검사: git 저�
 else {
   const tracked = git(['ls-files', '-z']).split('\0').filter(Boolean)
   for (const f of tracked) check(!forbidden(f), `추적 파일에 금지 경로: ${f}`)
-  if (!hasCommits) for (const line of git(['status', '--porcelain', '--untracked-files=all']).split('\n').filter(Boolean)) check(!forbidden(line.slice(3)), `커밋 전 목록에 금지 경로(무시되지 않음): ${line.slice(3)}`)
+  // 무시되지 않은 미추적 파일은 다음 add 로 올라가므로 추적 파일과 똑같이 본다. 링크는 내용이 올라가지 않는다.
+  const untracked = git(['ls-files', '-z', '--others', '--exclude-standard']).split('\0').filter((f) => f && lstatSync(at(f), { throwIfNoEntry: false })?.isFile())
+  for (const f of untracked) check(!forbidden(f), `미추적 파일에 금지 경로(무시되지 않음): ${f}`)
 
   /** 로컬 전용 원천은 이름을 바꿔 올려도 잡는다. */
   const G_HEADER = ['시군명', '사업단계', '사업유형', '정비구역명'].join(',')
@@ -346,7 +349,7 @@ else {
   }
   // 이력에서는 여기서 본 것과 내용이 같은 것만 건너뛴다(고치고 아직 커밋하지 않은 파일의 커밋본은 다시 본다).
   const seen = new Set()
-  for (const f of tracked) if (existsSync(at(f))) {
+  for (const f of [...tracked, ...untracked]) if (existsSync(at(f))) {
     const buffer = readFileSync(at(f))
     seen.add(createHash('sha1').update(`blob ${buffer.length}\0`).update(buffer).digest('hex'))
     inspect(buffer, f, f, true)

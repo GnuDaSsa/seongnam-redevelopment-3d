@@ -4,6 +4,7 @@
  * 지도 안의 도형 수는 확인용 쪽 dev-map.html 로 센다(배포 빌드에 없으므로 Vite 개발 서버를 잠깐 띄운다).
  */
 import assert from 'node:assert/strict'
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
@@ -29,12 +30,21 @@ const dev = await createServer({ root, logLevel: 'silent', cacheDir: 'node_modul
 await dev.listen()
 const DEV = dev.resolvedUrls.local[0]
 
-/** 시나리오 하나. 실패해도 나머지를 돌린 뒤 모아서 알린다. */
-async function scenario(name, run) {
+/** 지금 도는 시나리오의 콘솔 오류와 예외 */
+const running = new AsyncLocalStorage()
+
+/**
+ * 시나리오 하나. 실패해도 나머지를 돌린 뒤 모아서 알린다.
+ * 그 안에서 연 모든 context 에 콘솔 오류·예외가 없어야 통과한다. 일부러 오류를 내는 시나리오만
+ * consoleExpected 에 까닭을 적어 콘솔 오류를 뺀다(예외는 그때도 실패).
+ */
+async function scenario(name, run, { consoleExpected } = {}) {
   count++
   const start = Date.now()
+  const found = { console: [], thrown: [] }
   try {
-    await run()
+    await running.run(found, run)
+    assert.deepEqual([...new Set([...found.thrown, ...(consoleExpected ? [] : found.console)])].slice(0, 3), [], '콘솔 오류·예외')
     console.log(`  통과  ${name}  ${((Date.now() - start) / 1000).toFixed(1)}s`)
   } catch (error) {
     failures.push(`${name}: ${String(error.message).split('\n').slice(0, 4).join(' / ')}`)
@@ -51,11 +61,20 @@ async function open(options, url = BASE, origin = new URL(url).origin) {
     const u = new URL(r.url())
     if (/^(https?|wss?):$/.test(u.protocol) && u.origin !== origin) outside.push(u.origin)
   })
-  const page = await context.newPage()
+  // 새 쪽까지 잡게 context 에 건다.
   const errors = []
+  const seen = running.getStore()
+  context.on('console', (m) => {
+    if (m.type() !== 'error') return
+    errors.push(m.text().slice(0, 200))
+    seen?.console.push(m.text().slice(0, 200))
+  })
+  context.on('weberror', (e) => {
+    errors.push(e.error().message.slice(0, 200))
+    seen?.thrown.push(e.error().message.slice(0, 200))
+  })
+  const page = await context.newPage()
   let requested = Date.now()
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 200)))
-  page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)))
   page.on('request', () => (requested = Date.now()))
   page.quietFor = () => Date.now() - requested
   page.errors = errors
@@ -662,7 +681,8 @@ const tileFailure = () => {
     await again
     await mapIdle(page)
     await alert.waitFor({ state: 'detached' })
-  }, { before: (context) => context.route('**/tiles/city/**', (route) => (broken ? route.abort() : route.fallback())) }))
+  }, { before: (context) => context.route('**/tiles/city/**', (route) => (broken ? route.abort() : route.fallback())) }),
+  { consoleExpected: '타일 요청을 일부러 끊는다' })
 }
 
 // ── 계약 08 화면 완료 조건(#1 #2 #3 #4 #6 #11 #12) ──
@@ -1051,7 +1071,7 @@ const policyWords = () => scenario('#15 #17 #20 법 카드의 쉬운 뜻·주택
   }
   assert.ok((await card('law-old-town').textContent()).includes('땅 넓이에 견준 건물 지상층 바닥 넓이의 비율'), '용적률의 뜻')
   await card('law-housing').locator('summary').click()
-  await has(card('law-housing'), '2026년 9월 8일', '허가와 승인', '30세대 이상이면 사업계획승인', '제66조, 제15조, 시행령 제27조')
+  await has(card('law-housing'), '2026년 9월 8일', '허가와 승인', '시장의 허가 대상', '30세대 이상이면 사업계획승인 대상', '제66조, 제15조, 시행령 제27조')
   await inspectScreen(page, '법 카드')
   await page.getByRole('tab', { name: '사업' }).click()
   await pick(page, 'c-27031')
@@ -1126,6 +1146,143 @@ const skipFromHigh = () => scenario('#24 높은 시트의 건너뛰기: 중간�
   }
 })
 
+// ── 계약 10 완료 조건(#25 #26 #27 #31 #33) ──
+const reviewNote = () => scenario('#25 「연결 확인 중」 표시와 한 줄 설명(그런 제도가 있을 때만)', () => withApp(MOBILE, async (page) => {
+  const note = '이 제도가 이 사업에 적용되는지 저희가 아직 확인하지 못했습니다.'
+  const { links } = data('policies.json')
+  const review = links.find((l) => l.status === 'review')?.projectId
+  assert.ok(review, '확인 중인 연결이 없어 검사할 수 없다')
+  const plain = data('projects.json').projects.find((p) => p.policies.length && !links.some((l) => l.projectId === p.id && l.status === 'review')).id
+  for (const [id, flagged] of [[review, true], [plain, false]]) {
+    await page.goto(`${BASE}#p=${id}`)
+    await page.locator('.detail h2', { hasText: data('projects.json').projects.find((p) => p.id === id).name }).waitFor()
+    await sheetTo(page, 'high')
+    const flags = page.locator('.chip__flag')
+    assert.deepEqual(await flags.allInnerTexts(), flagged ? links.filter((l) => l.projectId === id && l.status === 'review').map(() => '연결 확인 중') : [], id)
+    assert.deepEqual(await page.locator('.policies__unchecked').allInnerTexts(), flagged ? [note] : [], id)
+    assert.ok(!(await page.locator('.detail').textContent()).includes('검토 필요'), '「검토 필요」 가 남아 있다')
+    if (flagged) {
+      await page.locator('.policies__unchecked').scrollIntoViewIfNeeded()
+      await seen(page, '.policies__unchecked', '설명 한 줄')
+      await mobileLayout(page, '확인 중 상세')
+    }
+  }
+}))
+
+const threeTracks = () => scenario('#26 재건축·가로주택·소규모의 시행 방식: 처음은 조합, 공공은 시행자 지정', () => withApp(DESKTOP, async (page) => {
+  const { projects } = data('projects.json')
+  const { stepsFor } = await dev.ssrLoadModule('/src/model/stage.ts')
+  const { stepLabel } = await dev.ssrLoadModule('/src/model/labels.ts')
+  for (const type of ['reconstruction', 'street-housing', 'small-scale']) {
+    await page.goto(`${BASE}#tab=policies&proc=${type}`)
+    const chips = page.locator('.procedure__track')
+    await chips.waitFor()
+    for (const [track, name] of [['association', '조합 방식'], ['public', '공공·지정 시행']]) {
+      const chip = chips.getByRole('button', { name, exact: true })
+      if (track === 'association') assert.equal(await chip.getAttribute('aria-pressed'), 'true', `${type}: 처음 방식`)
+      else await chip.click()
+      const names = await page.locator('.procedure__name').allInnerTexts()
+      assert.deepEqual(names, stepsFor(type, track).map((s) => stepLabel(s, type)), `${type} ${name}: 절차 칸`)
+      assert.equal(names.includes('사업시행자 지정'), track === 'public', `${type} ${name}: 사업시행자 지정`)
+      assert.equal(names.includes('조합설립인가'), track === 'association', `${type} ${name}: 조합설립인가`)
+      const counted = await page.locator('.procedure li').evaluateAll((items) => items.map((li) => Number(li.textContent.match(/지금 이 단계인 사업 (\d+)곳/)?.[1])))
+      assert.deepEqual(counted, stepsFor(type, track).map((s) => projects.filter((p) => p.type === type && p.stage.step === s && p.stage.track === track).length), `${type} ${name}: 건수`)
+    }
+  }
+}))
+
+const ageTable = () => scenario('#27 기간 표는 조례 카드 안에 하나, 주의 문장이 보이고 390·360 에서 넘치지 않는다', async () => {
+  const { warning, rows } = data('policies.json').policies.find((p) => p.table).table
+  for (const width of [390, 360]) {
+    await withApp({ ...MOBILE, viewport: { width, height: 844 } }, async (page) => {
+      await page.goto(`${BASE}#tab=policies`)
+      const box = page.locator('#policy-ordinance-seongnam .policy__table')
+      await box.waitFor()
+      await sheetTo(page, 'high')
+      assert.equal(await page.locator('.age-table').count(), 1, '표가 한 개가 아니다')
+      assert.equal(await box.locator('.age-table tbody tr').count(), rows.length, '표의 줄')
+      await box.getByText(warning).evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      assert.equal(await box.locator(':scope > .warn').innerText(), warning, '주의 문장')
+      await seen(page, '#policy-ordinance-seongnam .policy__table > .warn', '주의 문장')
+      const over = await box.evaluate((el) => {
+        const body = el.closest('.panel__body')
+        const table = el.querySelector('table')
+        return { page: document.documentElement.scrollWidth - innerWidth, body: body.scrollWidth - body.clientWidth, table: Math.round(table.getBoundingClientRect().right - el.getBoundingClientRect().right) }
+      })
+      assert.ok(over.page <= 0 && over.body <= 1 && over.table <= 1, `${width}px: 가로로 넘친다 ${JSON.stringify(over)}`)
+      await inspectScreen(page, '기간 표')
+      if (width === 390) await shot(page, 'mobile-age-table')
+    })
+  }
+})
+
+const prepName = () => scenario('#31 특별정비 첫 칸은 「기본계획·구역 준비」, 선도지구 4곳은 사건·제도로 보인다', () => withApp(DESKTOP, async (page) => {
+  const { projects } = data('projects.json')
+  const lead = data('policies.json').links.filter((l) => l.policyId === 'program-lead-district').map((l) => l.projectId)
+  assert.equal(lead.length, 4, '선도지구 연결')
+  // 사건 표시는 끝에 판정해, 나머지 검사가 첫 사업에서 멈추지 않게 한다.
+  const unseen = []
+  for (const id of lead) {
+    await page.goto(`${BASE}#p=${id}`)
+    await page.locator('.detail h2', { hasText: projects.find((p) => p.id === id).name }).waitFor()
+    assert.equal(await page.locator('.timeline__name').first().innerText(), '기본계획·구역 준비', id)
+    const all = await page.locator('.detail').textContent()
+    if (!/선도지구 (선정|지정)/.test(all)) unseen.push(id)
+    await page.locator('.detail .chip', { hasText: '분당 선도지구' }).waitFor()
+    assert.ok(!all.includes('기본계획·선도지구'), `${id}: 옛 칸 이름`)
+  }
+  await page.goto(`${BASE}#p=n-bd17`)
+  await page.locator('.now__step', { hasText: '기본계획·구역 준비' }).waitFor()
+  assert.deepEqual(unseen, [], '상세에 「선도지구 선정·지정」 사건이 보이지 않는 사업')
+}))
+
+const policyView = () => scenario('#33 상세를 내려 본 뒤 제도 칩·제도 탭: 제목 「제도 안내」, 첫 자리, 상세 유지', async () => {
+  const titled = async (page, where) => {
+    await page.locator('.policies').waitFor()
+    assert.equal(await page.locator('.sheet__title').innerText(), '제도 안내', `${where}: 시트 제목`)
+    assert.match(await page.locator('.sheet__handle').getAttribute('aria-label'), /^제도 안내\./, `${where}: 읽는 이름`)
+  }
+  const scrolled = async (page) => {
+    await page.locator('.panel__body').evaluate((el) => { el.scrollTop = el.scrollHeight })
+    assert.ok(await page.locator('.panel__body').evaluate((el) => el.scrollTop > 100), '상세를 내리지 못했다')
+  }
+  const fromTop = async (page, where) => assert.equal(await page.locator('.panel__body').evaluate((el) => el.scrollTop), 0, `${where}: 맨 위에서 시작하지 않는다`)
+  const detail = (page) => page.locator('.detail h2', { hasText: '은행주공' }).waitFor()
+  await withApp(MOBILE, async (page) => {
+    await page.goto(`${BASE}#p=c-27001`)
+    await detail(page)
+    await sheetTo(page, 'high')
+    await scrolled(page)
+    const chip = page.locator('.detail .chip').first()
+    const name = (await chip.innerText()).trim()
+    await chip.click()
+    await titled(page, '제도 칩')
+    await settle(page)
+    await seen(page, '.policy:focus h4', '누른 제도 카드')
+    assert.equal(await page.locator('.policy:focus h4').innerText(), name)
+    await page.getByRole('tab', { name: '사업' }).click()
+    await detail(page)
+    // 휴대전화의 상세에는 탭 줄이 없다. 탭으로 들어온 것과 같은 화면은 주소로 연다.
+    await sheetTo(page, 'high')
+    await scrolled(page)
+    await page.goto(`${BASE}#tab=policies&p=c-27001`)
+    await titled(page, '제도 탭')
+    await fromTop(page, '제도 탭')
+    await page.getByRole('tab', { name: '사업' }).click()
+    await detail(page)
+  })
+  await withApp(DESKTOP, async (page) => {
+    await ready(page)
+    await pick(page, 'c-27001')
+    await scrolled(page)
+    await page.getByRole('tab', { name: '제도' }).click()
+    await page.locator('.policies').waitFor()
+    await fromTop(page, '데스크톱 제도 탭')
+    await page.getByRole('tab', { name: '사업' }).click()
+    await detail(page)
+  })
+})
+
 /** context 를 동시에 3개까지만 연다. mobileShots 는 안에서 하나를 더 열므로 마지막에 혼자 돌린다. */
 const queue = [mapJob, firstScreen, details, mobile, policies, filtering, keyboard, sourcesDialog, still,
   () => followSearch(DESKTOP, '1440'), () => followSearch(MOBILE, '390'), controlGap, addresses, narrowing,
@@ -1133,7 +1290,8 @@ const queue = [mapJob, firstScreen, details, mobile, policies, filtering, keyboa
   ...[[960, 640], [320, 568], [844, 390], [720, 450]].map(([width, height]) => () => fits(`${width}×${height}`, { width, height })),
   tiltAndChooser, skipAndEscape, tileFailure,
   lensAtMid, plainNow, plainDesktop, boundaryLine, filterRow, openTrack, keepFilters, lowTab, focusKept,
-  foldedFind, trackedSteps, policyWords, policyEscape, chooserFocus, skipFromHigh]
+  foldedFind, trackedSteps, policyWords, policyEscape, chooserFocus, skipFromHigh,
+  reviewNote, threeTracks, ageTable, prepName, policyView]
 try {
   await Promise.all([0, 1, 2].map(async () => { while (queue.length) await queue.shift()() }))
   await mobileShots()

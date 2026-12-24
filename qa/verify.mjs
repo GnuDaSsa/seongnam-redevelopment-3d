@@ -44,31 +44,31 @@ async function browser() {
 // qa/lib 의 시험은 vitest 가 보지 않는다. 폴더를 넘기는 법은 Node 판마다 달라 파일을 하나씩 넘긴다.
 const libTests = readdirSync(new URL('./lib/', import.meta.url)).filter((f) => f.endsWith('.test.mjs')).map((f) => `qa/lib/${f}`)
 
-// 같은 묶음은 서로 기대지 않으므로 동시에 돌린다. 묶음 하나가 실패하면 다음 묶음으로 가지 않는다.
-const groups = [
-  [
-    ['타입 검사', () => run(bin('tsc'), ['-b'])],
-    ['린트', () => run(bin('oxlint'), ['src', 'scripts', 'vite.config.ts', '--deny-warnings'])],
-    ['단위 테스트', () => run(bin('vitest'), ['run'])],
-    ['검사 함수 테스트', () => run(process.execPath, ['--test', ...libTests])],
-  ],
-  [['빌드', () => run(bin('vite'), ['build'])]],
-  [['정책 검사', () => run(process.execPath, ['qa/policy.mjs'])], ...(quick ? [] : [['브라우저 검증', browser]])],
-]
 const results = []
 const began = Date.now()
-for (const group of groups) {
-  await Promise.all(group.map(async ([name, stage]) => {
-    const t = Date.now()
-    const { ok, output } = await stage()
-    const seconds = +((Date.now() - t) / 1000).toFixed(1)
-    results.push({ name, ok, seconds })
-    const detail = !ok || ['정책 검사', '브라우저 검증'].includes(name) ? `\n${output.trim().split('\n').slice(-40).map((l) => `      ${l}`).join('\n')}` : ''
-    console.log(`${ok ? '통과' : '실패'}  ${name}  ${seconds}s${detail}`)
-  }))
-  if (results.some((r) => !r.ok)) break
+async function step(name, stage) {
+  const t = Date.now()
+  const { ok, output } = await stage()
+  const seconds = +((Date.now() - t) / 1000).toFixed(1)
+  results.push({ name, ok, seconds })
+  const detail = !ok || ['정책 검사', '브라우저 검증'].includes(name) ? `\n${output.trim().split('\n').slice(-60).map((l) => `      ${l}`).join('\n')}` : ''
+  console.log(`${ok ? '통과' : '실패'}  ${name}  ${seconds}s${detail}`)
+  return ok
 }
-const passed = results.length === groups.flat().length && results.every((r) => r.ok)
+
+// 서로 기대지 않는 것은 동시에 돌린다. 정책·브라우저만 빌드 결과(dist)를 기다리고, 오래 걸리는 단위 테스트는 기다리지 않는다.
+const after = quick ? 1 : 2
+await Promise.all([
+  step('타입 검사', () => run(bin('tsc'), ['-b'])),
+  step('린트', () => run(bin('oxlint'), ['src', 'scripts', 'vite.config.ts', '--deny-warnings'])),
+  step('단위 테스트', () => run(bin('vitest'), ['run'])),
+  step('검사 함수 테스트', () => run(process.execPath, ['--test', ...libTests])),
+  step('빌드', () => run(bin('vite'), ['build'])).then((built) => built && Promise.all([
+    step('정책 검사', () => run(process.execPath, ['qa/policy.mjs'])),
+    ...(quick ? [] : [step('브라우저 검증', browser)]),
+  ])),
+])
+const passed = results.length === 5 + after && results.every((r) => r.ok)
 writeFileSync(fileURLToPath(new URL('./verify.json', import.meta.url)), `${JSON.stringify({ at: new Date().toISOString(), mode: quick ? 'quick' : 'full', passed, results }, null, 2)}\n`)
 console.log(`${passed ? '전체 통과' : '검증 실패'} · ${((Date.now() - began) / 1000).toFixed(1)}s`)
 process.exit(passed ? 0 : 1)
