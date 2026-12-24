@@ -356,8 +356,9 @@ export default function App() {
       onOpenFilter={() => { if (ui.sheet === 'low') dispatch({ do: 'sheet', sheet: 'mid' }) }}
     />
   )
-  const panel = <Panel tab={ui.tab} view={selected ? selected.id : ui.tab} onTab={(tab) => dispatch({ do: 'tab', tab })}>{content}</Panel>
-  const sheetTitle = selected ? selected.name : ui.tab === 'policies' ? '제도 안내' : data ? countText(listed.length, projects.length) : TITLE
+  const panel = <Panel tab={ui.tab} view={ui.tab === 'projects' && selected ? selected.id : ui.tab} onTab={(tab) => dispatch({ do: 'tab', tab })}>{content}</Panel>
+  // 고른 사업은 제도 탭에서도 남는다. 보이는 화면을 고를 때는 탭을 먼저 본다.
+  const sheetTitle = ui.tab === 'policies' ? '제도 안내' : selected ? selected.name : data ? countText(listed.length, projects.length) : TITLE
 
   return (
     <main className={mobile ? 'app app--sheet' : 'app app--side'} style={{ '--sheet': `${sheet}px`, '--topbar-h': `${topbar.height}px`, '--credit-h': `${credit.height}px` } as CSSProperties}>

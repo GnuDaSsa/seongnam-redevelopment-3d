@@ -4,8 +4,9 @@ import { stepsFor } from '../model/stage.ts'
 import type { Project, ProjectType, StepId, Track } from '../model/types.ts'
 
 const PUBLIC_ONLY: ProjectType[] = ['urban-complex', 'residential-environment', 'management-area']
-/** 시행 방식을 고를 수 있는 유형과 처음에 보이는 방식 */
-const FIRST_TRACK: Partial<Record<ProjectType, Track>> = { redevelopment: 'association', 'special-zone': 'public' }
+/** 시행 방식을 고를 수 있는 유형이면 처음에 보이는 방식. 두 방식의 절차가 같으면 고를 것이 없다. */
+const firstTrack = (type: ProjectType): Track | undefined =>
+  PUBLIC_ONLY.includes(type) || stepsFor(type, 'association').join() === stepsFor(type, 'public').join() ? undefined : type === 'special-zone' ? 'public' : 'association'
 
 export function ProcedureGuide({ type, picked, texts, projects, onType, onTrack, onShow }: {
   type: ProjectType
@@ -16,7 +17,7 @@ export function ProcedureGuide({ type, picked, texts, projects, onType, onTrack,
   onTrack(track: Track): void
   onShow(type: ProjectType, step: StepId, track?: Track): void
 }) {
-  const first = FIRST_TRACK[type]
+  const first = firstTrack(type)
   const track: Track = PUBLIC_ONLY.includes(type) ? 'public' : !first ? 'association' : picked ?? first
   return (
     <section aria-labelledby="procedure-title">

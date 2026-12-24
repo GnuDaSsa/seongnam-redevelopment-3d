@@ -26,6 +26,21 @@ export function PolicyCard({ policy, related, onShow }: { policy: Policy; relate
           </dl>
         </details>
       )}
+      {policy.table && (
+        <div className="policy__table">
+          <h5 id={`table-${policy.id}`}>노후·불량 건축물 기간</h5>
+          <p className="warn">{policy.table.warning}</p>
+          <table className="age-table" aria-labelledby={`table-${policy.id}`}>
+            <caption>{policy.table.caption}</caption>
+            <thead><tr>{policy.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+            <tbody>
+              {policy.table.rows.map((row) => (
+                <tr key={row[0]}>{row.map((cell, i) => (i === 0 ? <th key={i} scope="row">{koreanDates(cell)}</th> : <td key={i}>{cell}</td>))}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       {policy.kind === 'law' && <p className="sub">이 법의 절차를 따르는 유형: {policy.appliesTo.map((t) => TYPE_LABEL[t]).join(', ')}</p>}
       {related > 0 && <button type="button" className="button button--primary" onClick={() => onShow(policy.id)}>관련 사업 {related}곳 지도에서 보기</button>}
       <p className="policy__foot">

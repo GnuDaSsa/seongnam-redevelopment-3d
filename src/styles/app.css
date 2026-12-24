@@ -24,7 +24,7 @@
 .icon-button { display: inline-grid; place-items: center; width: 44px; padding: 0; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: var(--radius-chip); text-align: left; }
 .chip[aria-pressed='true'], .chip--chosen { border-color: var(--navy); background: var(--navy-soft); color: var(--navy); font-weight: 600; }
-.chip__flag { padding: 0 8px; border-radius: var(--radius-chip); background: var(--warn-soft); color: var(--warn); font: var(--text-note); }
+.chip__flag { flex: none; white-space: nowrap; padding: 0 8px; border-radius: var(--radius-chip); background: var(--warn-soft); color: var(--warn); font: var(--text-note); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ── 패널 ── */
@@ -172,14 +172,18 @@
 .policy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 8px; }
 .app .policy__kind { color: var(--gold-deep); font: var(--text-note); font-weight: 700; }
 .policy .fold { width: 100%; }
+.policy__table { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.app .policy h5 { margin: 6px 0 0; font: var(--text-body); font-weight: 700; }
 .facts { display: flex; flex-direction: column; gap: 8px; margin: 0; }
 .facts dt { color: var(--ink-2); font: var(--text-note); }
 .facts dd { margin: 0; }
 .policy__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
-.age-table { width: 100%; border-collapse: collapse; }
+.age-table { width: 100%; border-collapse: collapse; overflow-wrap: anywhere; }
 .age-table caption { padding-bottom: 8px; text-align: left; font-weight: 600; }
-.age-table th, .age-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
+.age-table th, .age-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
 .age-table th:first-child { text-align: left; }
+/* 「24년」이 두 줄로 갈라지지 않게 한다. 머리글은 좁으면 줄을 바꾼다. */
+.age-table td { white-space: nowrap; }
 .age-table thead th { background: var(--surface-2); font-weight: 600; }
 
 /* ── 범례·조작 단추·지도 출처 자리 ── */

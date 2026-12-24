@@ -150,11 +150,12 @@ export function ProjectDetail({ project: p, asOf, policies, links, texts, onMore
               <li key={id}>
                 <button type="button" className="chip" onClick={() => onPolicy(id)}>
                   {policies.find((x) => x.id === id)?.name}
-                  {links.some((l) => l.projectId === p.id && l.policyId === id && l.status === 'review') && <span className="chip__flag">검토 필요</span>}
+                  {links.some((l) => l.projectId === p.id && l.policyId === id && l.status === 'review') && <span className="chip__flag">연결 확인 중</span>}
                 </button>
               </li>
             ))}
           </ul>
+          {links.some((l) => l.projectId === p.id && l.status === 'review') && <p className="sub policies__unchecked">이 제도가 이 사업에 적용되는지 저희가 아직 확인하지 못했습니다.</p>}
         </section>
       )}
 
